@@ -93,6 +93,18 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   getTestCategories: () => request('/test-categories/'),
+  createTestCategory: (payload) =>
+    request('/test-categories/', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  updateTestCategory: (id, payload) =>
+    request(`/test-categories/${id}/`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+  deleteTestCategory: (id) =>
+    request(`/test-categories/${id}/`, { method: 'DELETE' }),
   getTestPackages: (params = {}) => {
     const query = new URLSearchParams(params).toString();
     return request(`/test-packages/${query ? `?${query}` : ''}`);

@@ -361,7 +361,10 @@ class TestListView(generics.ListAPIView):
                 | Q(test_code__icontains=search)
             )
         if category:
-            qs = qs.filter(category__name__icontains=category)
+            if category.isdigit():
+                qs = qs.filter(category_id=int(category))
+            else:
+                qs = qs.filter(category__name__icontains=category)
         return qs.order_by('name')
 
     def list(self, request, *args, **kwargs):
@@ -442,10 +445,57 @@ class TestUpdateView(generics.UpdateAPIView):
         return Response(TestSerializer(instance, context=self.get_serializer_context()).data)
 
 
-class TestCategoryListView(generics.ListAPIView):
-    queryset = TestCategory.objects.all()
+DEFAULT_TEST_CATEGORIES = (
+    'Clinical Pathology',
+    'Haematology',
+    'Clinical Biochemistry',
+    'Histopathology',
+    'Microbiology',
+    'Serology',
+    'Biochemical Genetics',
+    'Cytogenetics',
+    'Molecular Diagnostics',
+)
+
+
+def ensure_default_test_categories():
+    for name in DEFAULT_TEST_CATEGORIES:
+        TestCategory.objects.get_or_create(name=name)
+
+
+class TestCategoryListView(generics.ListCreateAPIView):
     serializer_class = TestCategorySerializer
-    permission_classes = [permissions.IsAuthenticated]
+    pagination_class = None
+
+    def get_permissions(self):
+        if self.request.method == 'GET':
+            return [permissions.IsAuthenticated()]
+        return [IsAdmin()]
+
+    def get_queryset(self):
+        ensure_default_test_categories()
+        return (
+            TestCategory.objects
+            .annotate(test_count=Count('tests'))
+            .order_by('name')
+        )
+
+
+class TestCategoryDetailView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = TestCategorySerializer
+    permission_classes = [IsAdmin]
+    http_method_names = ['get', 'patch', 'delete']
+
+    def get_queryset(self):
+        return TestCategory.objects.annotate(test_count=Count('tests'))
+
+    def perform_destroy(self, instance):
+        if instance.tests.exists():
+            from rest_framework.exceptions import ValidationError
+            raise ValidationError(
+                {'detail': 'Remove or reassign tests in this category before deleting it.'}
+            )
+        instance.delete()
 
 
 class TestPackageListView(generics.ListCreateAPIView):

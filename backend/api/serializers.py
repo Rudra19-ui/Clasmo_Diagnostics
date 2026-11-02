@@ -473,18 +473,39 @@ class ChangePasswordSerializer(serializers.Serializer):
 
 
 class TestCategorySerializer(serializers.ModelSerializer):
+    test_count = serializers.SerializerMethodField()
+
     class Meta:
         model = TestCategory
-        fields = ['id', 'name']
+        fields = ['id', 'name', 'test_count']
+
+    def get_test_count(self, obj):
+        counted = getattr(obj, 'test_count', None)
+        if counted is not None:
+            return counted
+        return obj.tests.count()
+
+    def validate_name(self, value):
+        name = (value or '').strip()
+        if not name:
+            raise serializers.ValidationError('Enter a category name.')
+        if len(name) > 100:
+            raise serializers.ValidationError('Category name must be 100 characters or less.')
+        qs = TestCategory.objects.filter(name__iexact=name)
+        if self.instance is not None:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise serializers.ValidationError('A category with this name already exists.')
+        return name
 
 
 class TestRenameSerializer(serializers.ModelSerializer):
-    """Admin-only update of catalog test name, prices, and report notes."""
+    """Admin-only update of catalog test name, prices, notes, and category."""
 
     class Meta:
         model = Test
         fields = [
-            'name', 'price', 'mrp',
+            'name', 'price', 'mrp', 'category',
             'report_note', 'report_comments', 'clinical_significance',
         ]
 

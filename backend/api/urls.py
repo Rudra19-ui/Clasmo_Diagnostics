@@ -12,6 +12,7 @@ urlpatterns = [
     path('tests/', views.TestListView.as_view(), name='tests'),
     path('tests/<int:pk>/', views.TestUpdateView.as_view(), name='test-update'),
     path('test-categories/', views.TestCategoryListView.as_view(), name='test-categories'),
+    path('test-categories/<int:pk>/', views.TestCategoryDetailView.as_view(), name='test-category-detail'),
     path('test-packages/', views.TestPackageListView.as_view(), name='test-packages'),
     path('report-formats/', views.ReportFormatListView.as_view(), name='report-formats'),
     path('registrations/', views.RegistrationSearchView.as_view(), name='registrations'),

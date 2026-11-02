@@ -169,40 +169,45 @@ export function ComboChart({
 }) {
   const barMax = Math.max(...rows.map((row) => Number(row[barKey] || 0)), 1);
   const lineMax = Math.max(...rows.map((row) => Number(row[lineKey] || 0)), 1);
+  const manyDays = rows.length > 10;
 
   return (
-    <div className="elab-combo-chart">
-      {rows.length === 0 && <p className="elab-chart-empty-text">No data</p>}
-      {rows.map((row) => {
-        const barValue = Number(row[barKey] || 0);
-        const lineValue = Number(row[lineKey] || 0);
-        const barPct = (barValue / barMax) * 100;
-        // Keep markers inside the plot area (never overlapping x-axis labels).
-        const linePct = Math.min(100, (lineValue / lineMax) * 100);
-        const pointBottom = lineValue > 0 ? `calc(${linePct}% - 5px)` : '0px';
-        return (
-          <div key={row[labelKey]} className="elab-combo-group">
-            <div className="elab-combo-plot">
-              <div className="elab-combo-bar-wrap">
-                <div
-                  className={`elab-combo-bar${barValue <= 0 ? ' is-empty' : ''}`}
-                  style={{ height: barValue > 0 ? `${Math.max(barPct, 2)}%` : '0%' }}
-                  title={`${barLabel}: ₹ ${formatMoney(barValue)}`}
-                />
-              </div>
-              <div
-                className="elab-combo-line-point"
-                style={{ bottom: pointBottom }}
-                title={`${lineLabel}: ${lineValue}`}
-              />
-            </div>
-            <div className="elab-combo-label">{row[labelKey]}</div>
-          </div>
-        );
-      })}
+    <div className={`elab-combo-shell${manyDays ? ' is-dense' : ''}`}>
       <div className="elab-combo-legend">
         <span><i className="elab-legend-bar" /> {barLabel}</span>
         <span><i className="elab-legend-line" /> {lineLabel}</span>
+      </div>
+      <div className="elab-combo-chart">
+        {rows.length === 0 && <p className="elab-chart-empty-text">No data</p>}
+        {rows.map((row) => {
+          const barValue = Number(row[barKey] || 0);
+          const lineValue = Number(row[lineKey] || 0);
+          const barPct = (barValue / barMax) * 100;
+          // Keep markers inside the plot area (never overlapping x-axis labels).
+          const linePct = Math.min(100, (lineValue / lineMax) * 100);
+          const pointBottom = lineValue > 0 ? `calc(${linePct}% - 5px)` : null;
+          return (
+            <div key={row[labelKey]} className="elab-combo-group">
+              <div className="elab-combo-plot">
+                <div className="elab-combo-bar-wrap">
+                  <div
+                    className={`elab-combo-bar${barValue <= 0 ? ' is-empty' : ''}`}
+                    style={{ height: barValue > 0 ? `${Math.max(barPct, 2)}%` : '0%' }}
+                    title={`${barLabel}: ₹ ${formatMoney(barValue)}`}
+                  />
+                </div>
+                {pointBottom != null ? (
+                  <div
+                    className="elab-combo-line-point"
+                    style={{ bottom: pointBottom }}
+                    title={`${lineLabel}: ${lineValue}`}
+                  />
+                ) : null}
+              </div>
+              <div className="elab-combo-label">{row[labelKey]}</div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

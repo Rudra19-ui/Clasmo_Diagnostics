@@ -12,7 +12,6 @@ const MODULE_PERMISSIONS = ROLE_PERMISSION_SCHEMA.filter(
 );
 
 const LAB_ROLE_CODES = [
-  ROLES.SUPER_ADMIN,
   ROLES.ADMIN,
   ROLES.HR,
   ROLES.PATHOLOGIST,
@@ -85,9 +84,13 @@ export default function RoleManagement() {
   );
 
   const visibleRoles = useMemo(() => {
-    if (isSuperAdmin) return roles;
-    // Admin login: hide Admin role card (and its user count).
-    return roles.filter((role) => role.code !== ROLES.ADMIN);
+    // Super Admin is never managed from this list.
+    let list = roles.filter((role) => role.code !== ROLES.SUPER_ADMIN);
+    if (!isSuperAdmin) {
+      // Admin login: hide Admin role card (and its user count).
+      list = list.filter((role) => role.code !== ROLES.ADMIN);
+    }
+    return list;
   }, [roles, isSuperAdmin]);
 
   const labRoles = useMemo(
@@ -157,9 +160,10 @@ export default function RoleManagement() {
       if (!isSuperAdmin && zoneList.length === 1 && !filterZoneId) {
         setFilterZoneId(String(zoneList[0].id));
       }
-      const filteredRoles = isSuperAdmin
-        ? roleData
-        : roleData.filter((role) => role.code !== ROLES.ADMIN);
+      let filteredRoles = roleData.filter((role) => role.code !== ROLES.SUPER_ADMIN);
+      if (!isSuperAdmin) {
+        filteredRoles = filteredRoles.filter((role) => role.code !== ROLES.ADMIN);
+      }
       if (!selectedRoleCode && filteredRoles.length) {
         setSelectedRoleCode(filteredRoles[0].code);
         setRoleDraft({
@@ -168,8 +172,8 @@ export default function RoleManagement() {
           permissions: { ...filteredRoles[0].permissions },
         });
       } else if (
-        selectedRoleCode === ROLES.ADMIN
-        && !isSuperAdmin
+        (selectedRoleCode === ROLES.SUPER_ADMIN
+          || (selectedRoleCode === ROLES.ADMIN && !isSuperAdmin))
         && filteredRoles.length
       ) {
         setSelectedRoleCode(filteredRoles[0].code);

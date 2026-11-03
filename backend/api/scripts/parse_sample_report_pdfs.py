@@ -36,6 +36,11 @@ TABLE_HEADER_MARKERS = {
     'RESULT',
     'UNITS',
     'BIOLOGICAL REFERENCE RANGE',
+    'BIOLOGICAL REFERENCE RANGES',
+    'BIO. REF. RANGES',
+    'BIO. REF. RANGE',
+    'BIO REF RANGES',
+    'BIO REF RANGE',
     'RANGE',
     'METHOD',
 }
@@ -178,6 +183,8 @@ def is_table_header(line: str) -> bool:
         return True
     if u.startswith('BIOLOGICAL REFERENCE'):
         return True
+    if u.startswith('BIO. REF.') or u.startswith('BIO REF'):
+        return True
     return False
 
 
@@ -189,9 +196,8 @@ def skip_table_headers(lines: list[str], start: int) -> tuple[int, bool]:
         if not line:
             i += 1
             continue
-        upper = line.upper()
-        if upper in TABLE_HEADER_MARKERS or upper.startswith('BIOLOGICAL REFERENCE'):
-            if upper == 'METHOD':
+        if is_table_header(line):
+            if line.upper() == 'METHOD':
                 has_method_col = True
             i += 1
             continue
@@ -212,6 +218,95 @@ def is_result_token(line: str) -> bool:
     return True
 
 
+_UNIT_RE = re.compile(
+    r'^(?:'
+    r'%|ratio|index|'
+    r'(?:u|µ|μ)?(?:IU|iu)/m[lL]|'
+    r'mIU/m[lL]|'
+    r'(?:mg|g|ng|pg|ug|µg|μg|mcg)/(?:d[lL]|m[lL]|L|l)|'
+    r'(?:mmol|umol|µmol|μmol|nmol)/(?:L|l|d[lL]|m[lL])|'
+    r'(?:cells?|cu\.?\s*mm|mm3|/cmm|/µl|/μl|/ul)|'
+    r'(?:sec(?:onds?)?|mins?|hours?|hrs?|days?)|'
+    r'(?:OD\s*Ratio|S/?CO|Index)|'
+    r'(?:fL|pg|mm/?hr|mm\s*of\s*Hg|mEq/L|U/L|IU/L|KU/L|AU/mL|copies/mL)|'
+    r'(?:gm/d[lL]|g%|fl|x10\^?\d+/?[lLµμ]?[lL]?)|'
+    r'(?:m[lL]|ML)/(?:day|d|24\s*h(?:rs?)?)|'
+    r'(?:mg|g)/(?:day|d|24\s*h(?:rs?)?)'
+    r')$',
+    re.I,
+)
+_RANGE_VALUE_RE = re.compile(
+    r'^(?:'
+    r'[<>]=?\s*\d'
+    r'|\d+(?:[.,]\d+)?\s*[-–—to]+\s*\d'
+    r'|\d+(?:[.,]\d+)?\s*[-–—]\s*\d'
+    r'|negative|positive|non[\s-]?reactive|reactive|nil|absent|present'
+    r'|not detected|detected|borderline|equivocal'
+    r')',
+    re.I,
+)
+_RANGE_LABEL_RE = re.compile(
+    r'^(?:'
+    r'children|adults?|males?|females?|pregnant|postmenopausal|contraceptives|'
+    r'follicular(?:\s+phase)?|luteal(?:\s+phase)?|midcycle(?:\s+peak)?|'
+    r'reference\s+group|healthy|neonate|newborn|infant|'
+    r'\d+\s*[-–—to]+\s*\d+\s*(?:years?|yrs?|months?|days?)|'
+    r'[<>]?\s*\d+\s*(?:years?|yrs?|months?|days?)|'
+    r'0\s*[-–—]\s*\d+\s*(?:years?|yrs?)'
+    r')',
+    re.I,
+)
+
+
+def looks_like_unit(line: str) -> bool:
+    s = clean_line(line)
+    if not s or len(s) > 40:
+        return False
+    if _UNIT_RE.match(s):
+        return True
+    # Compact unit tokens often include parentheses or trailing spaces
+    compact = re.sub(r'[\s().]+', '', s)
+    return bool(_UNIT_RE.match(s.strip()) or re.match(
+        r'^(mg|g|ng|pg|ug|µg|μg|mIU|IU|U|mmol|umol|µmol|μmol|nmol|sec|%|fL|gm)/?[A-Za-zµμ]*%?$',
+        compact,
+        re.I,
+    ))
+
+
+def looks_like_range_value(line: str) -> bool:
+    s = clean_line(line)
+    if not s:
+        return False
+    return bool(_RANGE_VALUE_RE.match(s))
+
+
+def looks_like_range_label(line: str) -> bool:
+    s = clean_line(line)
+    if not s or len(s) > 60:
+        return False
+    return bool(_RANGE_LABEL_RE.match(s))
+
+
+def looks_like_new_parameter(lines: list[str], i: int) -> bool:
+    """True if lines[i] starts another parameter (name then Method:)."""
+    if i >= len(lines):
+        return False
+    line = clean_line(lines[i])
+    if not line or detect_section_start(line) or is_table_header(line):
+        return False
+    if re.match(r'^Method:', line, re.I):
+        return False
+    # Peek ahead for Method: within next few non-empty lines
+    for j in range(i + 1, min(i + 4, len(lines))):
+        nxt = clean_line(lines[j])
+        if not nxt:
+            continue
+        if re.match(r'^Method:', nxt, re.I) or ' Method:' in nxt:
+            return True
+        break
+    return False
+
+
 def consume_parameter_name(lines: list[str], i: int) -> tuple[str, str, int, bool]:
     """Return name, method, next index, hit_section."""
     parts: list[str] = []
@@ -229,32 +324,48 @@ def consume_parameter_name(lines: list[str], i: int) -> tuple[str, str, int, boo
         if re.match(r'^Method:', line, re.I):
             method = clean_line(re.sub(r'^Method:\s*', '', line, flags=re.I))
             i += 1
-            continue
+            # After Method, next tokens are result/unit/range — stop name.
+            return ' '.join(parts).strip(), method, i, False
         inline_name, inline_method = parse_method_from_name(line)
         if inline_method:
             method = inline_method
+            parts.append(inline_name)
+            i += 1
+            return ' '.join(parts).strip(), method, i, False
         if parts and is_result_token(line):
-            # Continuation of name vs start of result — names rarely start with digits.
-            if re.match(r'^[\d<>=]', line) or line.upper() in {
-                'NON REACTIVE',
-                'REACTIVE',
-                'NEGATIVE',
-                'POSITIVE',
-                'NO MICRO-ORGANISM SEEN',
-            }:
+            # Stop when unit / range / numeric result begins.
+            if (
+                looks_like_unit(line)
+                or looks_like_range_value(line)
+                or looks_like_range_label(line)
+                or re.match(r'^[\d<>=.+-]', line)
+                or line.upper() in {
+                    'NON REACTIVE',
+                    'REACTIVE',
+                    'NEGATIVE',
+                    'POSITIVE',
+                    'NO MICRO-ORGANISM SEEN',
+                }
+                or line in {'.', '-'}
+            ):
                 break
         if ':' in inline_name and not parts:
             key, _, val = inline_name.partition(':')
             if val.strip():
                 return clean_line(key), method, i, False
-        if parts and is_result_token(line) and not re.search(r'[a-z]', line) is None:
-            if re.match(r'^[\d.+-]', line) or line in {'.', '-'}:
-                break
+        # Long prose is not a parameter name (narrative under the table).
+        if len(inline_name) > 120 or (
+            len(inline_name) > 80 and inline_name.count(' ') >= 10
+        ):
+            if not parts:
+                return '', method, i, True
+            break
         parts.append(inline_name)
         i += 1
         if i < len(lines) and re.match(r'^Method:', clean_line(lines[i]), re.I):
             method = clean_line(re.sub(r'^Method:\s*', '', clean_line(lines[i]), flags=re.I))
             i += 1
+            return ' '.join(parts).strip(), method, i, False
     return ' '.join(parts).strip(), method, i, False
 
 
@@ -321,18 +432,90 @@ def parse_table_rows(lines: list[str]) -> tuple[list[dict], int]:
             )
             break
 
-        result = clean_line(lines[i])
-        i += 1
-        unit = ref = method_col = ''
+        result = unit = ref = method_col = ''
+        # Demo sample reports often omit RESULT. Detect:
+        #   NAME / Method / UNIT / RANGE
+        # vs filled reports:
+        #   NAME / RESULT / UNIT / RANGE
         if i < len(lines) and is_result_token(lines[i]):
-            unit = clean_line(lines[i])
-            i += 1
-        if i < len(lines) and is_result_token(lines[i]):
-            ref = clean_line(lines[i])
-            i += 1
-        if has_method_col and i < len(lines) and is_result_token(lines[i]):
-            method_col = clean_line(lines[i])
-            i += 1
+            first = clean_line(lines[i])
+            second = clean_line(lines[i + 1]) if i + 1 < len(lines) and is_result_token(lines[i + 1]) else ''
+            third = clean_line(lines[i + 2]) if i + 2 < len(lines) and is_result_token(lines[i + 2]) else ''
+
+            blank_result_layout = (
+                looks_like_unit(first)
+                and (
+                    looks_like_range_value(second)
+                    or looks_like_range_label(second)
+                    or (not second and detect_section_start(lines[i + 1]) if i + 1 < len(lines) else False)
+                )
+            )
+            # UNIT only then next parameter / section (range may be missing)
+            if looks_like_unit(first) and (
+                not second
+                or looks_like_new_parameter(lines, i + 1)
+                or (i + 1 < len(lines) and detect_section_start(lines[i + 1]))
+            ):
+                blank_result_layout = True
+
+            if blank_result_layout:
+                unit = first
+                i += 1
+            elif looks_like_range_value(first) and not looks_like_unit(first):
+                # No unit column — range only
+                ref = first
+                i += 1
+            else:
+                result = first
+                i += 1
+                if i < len(lines) and is_result_token(lines[i]):
+                    maybe_unit = clean_line(lines[i])
+                    if looks_like_unit(maybe_unit) or not looks_like_new_parameter(lines, i):
+                        unit = maybe_unit
+                        i += 1
+
+            # Collect reference range (single line or labelled multi-line block)
+            range_parts: list[str] = []
+            while i < len(lines):
+                token = clean_line(lines[i])
+                if not token:
+                    i += 1
+                    continue
+                if detect_section_start(token) or is_table_header(token):
+                    break
+                if re.match(r'^Method:', token, re.I):
+                    break
+                if looks_like_new_parameter(lines, i):
+                    break
+                if (
+                    looks_like_range_value(token)
+                    or looks_like_range_label(token)
+                    or (range_parts and len(token) < 80 and not looks_like_unit(token))
+                ):
+                    range_parts.append(token)
+                    i += 1
+                    # Stop after a simple single-line range when next is clearly new param
+                    if len(range_parts) == 1 and looks_like_range_value(range_parts[0]):
+                        if i < len(lines) and (
+                            looks_like_new_parameter(lines, i)
+                            or detect_section_start(lines[i])
+                            or not looks_like_range_label(clean_line(lines[i]))
+                        ):
+                            # Keep going only if next is another range label
+                            nxt = clean_line(lines[i]) if i < len(lines) else ''
+                            if not looks_like_range_label(nxt):
+                                break
+                    continue
+                break
+            if range_parts:
+                ref = ' | '.join(range_parts)
+
+            if has_method_col and i < len(lines) and is_result_token(lines[i]):
+                maybe_method = clean_line(lines[i])
+                if not looks_like_new_parameter(lines, i) and not looks_like_unit(maybe_method):
+                    method_col = maybe_method
+                    i += 1
+
         if not method and method_col:
             method = method_col
 
@@ -446,6 +629,15 @@ def parse_page_text(text: str, *, source: str, page: int) -> dict | None:
 
         test_name = choose_test_name(inv, title)
         if not test_name:
+            return None
+        # Skip patient-header / blank pages that never contain a real assay title.
+        bad_name = _norm(test_name)
+        if bad_name in {
+            'mr jhon doe', 'mr john doe', 'mrs jhon doe', 'mrs john doe',
+            'jhon doe', 'john doe', 'pt name', 'demo report',
+        } or bad_name.startswith('mr jhon') or bad_name.startswith('mr john'):
+            return None
+        if 'test description' not in (text or '').lower():
             return None
 
         # Table + sections
@@ -596,35 +788,54 @@ def extract_pdf(path: Path) -> tuple[list[dict], int, list[str]]:
 
 
 def main() -> int:
-    pdf1 = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_PDF1
-    pdf2 = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_PDF2
+    pdf_args = [Path(p) for p in sys.argv[1:]] if len(sys.argv) > 1 else [DEFAULT_PDF1, DEFAULT_PDF2]
+    missing = [str(p) for p in pdf_args if not p.is_file()]
+    if missing:
+        print(json.dumps({'error': 'missing_pdfs', 'paths': missing}, indent=2))
+        return 1
 
     existing: list[dict] = []
     if OUT_JSON.is_file():
         existing = json.loads(OUT_JSON.read_text(encoding='utf-8'))
 
-    rows1, pages1, fail1 = extract_pdf(pdf1)
-    rows2, pages2, fail2 = extract_pdf(pdf2)
-    all_new = rows1 + rows2
+    all_new: list[dict] = []
+    failures: list[str] = []
+    page_counts: dict[str, int] = {}
+    total_pages = 0
+    for pdf in pdf_args:
+        rows, pages, fail = extract_pdf(pdf)
+        all_new.extend(rows)
+        failures.extend(fail)
+        page_counts[pdf.name] = pages
+        total_pages += pages
+
     merged, merge_failures = merge_rows(existing, all_new)
-    failures = fail1 + fail2 + merge_failures
+    failures.extend(merge_failures)
 
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
-    shutil.copy2(pdf1, PDF_DEST1)
-    shutil.copy2(pdf2, PDF_DEST2)
+    # Keep legacy dest copies for the first two inputs when present.
+    if len(pdf_args) >= 1:
+        shutil.copy2(pdf_args[0], PDF_DEST1)
+    if len(pdf_args) >= 2:
+        shutil.copy2(pdf_args[1], PDF_DEST2)
+
+    # Also archive this upload batch under a dedicated folder.
+    batch_dir = WORKSPACE / 'backend/api/data/report_formats/uploaded_batch_nov2026'
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    for pdf in pdf_args:
+        shutil.copy2(pdf, batch_dir / pdf.name)
 
     test_names = [r['test_name'] for r in merged if r.get('test_name')]
-    new_test_names = sorted({_norm(r.get('test_name', '')) for r in all_new if r.get('test_name')})
 
     summary = {
-        'pdf_part1': str(PDF_DEST1.relative_to(WORKSPACE)),
-        'pdf_part2': str(PDF_DEST2.relative_to(WORKSPACE)),
-        'page_counts': {'part1': pages1, 'part2': pages2, 'total': pages1 + pages2},
+        'pdfs': [str(p) for p in pdf_args],
+        'archived_to': str(batch_dir.relative_to(WORKSPACE)),
+        'page_counts': {**page_counts, 'total': total_pages},
         'pages_parsed': len(all_new),
         'tests_in_final_json': len(merged),
-        'tests_extracted_from_pdfs': len({ _norm(r.get('test_name','')) for r in all_new }),
+        'tests_extracted_from_pdfs': len({_norm(r.get('test_name', '')) for r in all_new}),
         'test_names': test_names,
         'parse_failures': failures,
     }
@@ -633,11 +844,12 @@ def main() -> int:
 
     print(json.dumps({
         'tests_in_final_json': len(merged),
-        'pages': summary['page_counts'],
+        'tests_from_this_batch': summary['tests_extracted_from_pdfs'],
+        'pages': summary['page_counts']['total'],
         'failures': len(failures),
         'sample_tests': [
             {'test_name': merged[i]['test_name'], 'params': len(merged[i].get('parameters') or [])}
-            for i in range(min(2, len(merged)))
+            for i in range(min(5, len(merged)))
         ],
     }, indent=2))
     return 0

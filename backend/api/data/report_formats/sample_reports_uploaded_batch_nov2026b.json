@@ -1,0 +1,571 @@
+[
+  {
+    "test_name": "Albumin, Serum",
+    "match_names": [
+      "Albumin, Serum",
+      "MR. JHON DOE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Albumin, Serum",
+        "unit": "gm/dl",
+        "method": "(PHOTOMETRY)",
+        "reference_range_male": "3.2 - 5.2",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Absolute Eosinophil Count (Aec)",
+    "match_names": [
+      "Absolute Eosinophil Count (Aec)",
+      "MR. JHON DOE",
+      "Absolute Eosinophil Count (AEC)"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "AEC",
+        "unit": "/cmm",
+        "method": "Electrical Impedance",
+        "reference_range_male": "50 - 550",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Peripheral Blood Eosinophilia Counts/µL of Blood Normal level of eosinophils",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "50-550",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "Eosinophilia",
+        "unit": "",
+        "method": "",
+        "reference_range_male": ">500-1,500",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "Hypereosinophilia",
+        "unit": "",
+        "method": "",
+        "reference_range_male": ">1,500 recorded on ≥2 determinations with minimum interval of 4 wks",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "(unless immediate designation is required to initiate therapy because of eosinophil-related organ dysfunction)",
+        "unit": "disorders, pulmonary syndromes, rheumatologic diseases, myeloproliferative neoplasms and secondary to other malignancies.",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Absolute eosinophil count is increased in allergic or atopic disease, infectious disorders (including parasites), medications, immunologic reactions, skin",
+        "sort_order": 5
+      }
+    ]
+  },
+  {
+    "test_name": "Cholesterol Hdl",
+    "match_names": [
+      "Cholesterol Hdl",
+      "MR. JHON DOE",
+      "Cholesterol HDL"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CHOLESTEROL HDL",
+        "unit": "mg/dl",
+        "method": "PHOTOMETRY",
+        "reference_range_male": "35.3 - 89.5",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Hdl Cholesterol - Direct",
+    "match_names": [
+      "Hdl Cholesterol - Direct",
+      "MR. JHON DOE",
+      "HDL CHOLESTEROL - DIRECT"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CHOLESTEROL HDL",
+        "unit": "mg/dl",
+        "method": "PHOTOMETRY",
+        "reference_range_male": "40 - 60",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Blood Urea Nitrogen (BUN)",
+    "match_names": [
+      "Blood Urea Nitrogen (BUN)",
+      "MR. JHON DOE",
+      "BLOOD UREA NITROGEN (BUN)"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Blood Urea Nitrogen",
+        "unit": "mg/dl",
+        "method": "CALCULATED",
+        "reference_range_male": "7 - 25",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "cycle disorders (UCD) are a group of inherited disorders of nitrogen detoxification that result when any of the enzymes in the urea cycle (carbamoylphosphate synthetase I: CPS I; ornithine transcarbamylase: OTC; argininosuccinic acid synthetase; argininosuccinic acid lyase; arginase; or the cofactor producer, N-acetyl glutamate synthetase: NAGS), have deficient or reduced activity. The role of the urea cycle is to metabolize and clear waste nitrogen, and defects in any of the steps of the pathway can result in an accumulation of ammonia, which can be toxic to the nervous system. The urea cycle is also responsible for endogenous production of the amino acids citrulline, ornithine, and arginine. Infants with a complete urea cycle enzyme deficiency typically appear normal at birth, but present with in the neonatal period as ammonia levels rise with lethargy, seizures, hyper- or hypoventilation, and ultimately coma or death. Individuals with partial enzyme deficiency may present later in life, typically following an acute illness or other stressor. Symptoms may be less severe and may present with episodes of psychosis, lethargy, cyclical vomiting, and behavioral abnormalities. Patients with impaired ornithine metabolism due to ornithine aminotransferase (OAT) deficiency may present with childhood onset myopia progressing to vision loss in the 4th to 6th decades of life. Patients may or may not have accompanying hyperammonemia, but display marked elevations in plasma ornithine."
+  },
+  {
+    "test_name": "Adenosine Deaminase (Ada) For Fluids",
+    "match_names": [
+      "Adenosine Deaminase (Ada) For Fluids",
+      "MR. JHON DOE",
+      "Adenosine Deaminase (ADA) For Fluids"
+    ],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "ADA FLUID",
+        "unit": "IU/L",
+        "method": "(ENZYMATIC)",
+        "reference_range_male": "0 - 30",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Abo Group & Rh Type (Blood Group)",
+    "match_names": [
+      "Abo Group & Rh Type (Blood Group)",
+      "MR. JHON DOE",
+      "ABO Group & RH Type (Blood Group)"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "ABO BLOOD GROUP RH FACTOR. IMAGE",
+        "unit": "the blood.",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Blood is made up of red blood cells, white blood cells and platelets in a liquid called plasma. Your blood group is identified by antibodies and antigens in",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Creatinine - Serum",
+    "match_names": [
+      "Creatinine - Serum",
+      "MR. JHON DOE",
+      "CREATININE - SERUM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CREATININE",
+        "unit": "mg/dL",
+        "method": "Enzymatic",
+        "reference_range_male": "0.7 - 1.3",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Creatinine is a waste product produced by muscles from the breakdown of a compound called creatine. Creatinine is removed from the body by the kidneys, which filter almost all of it from the blood and release it into the urine. This test measures the amount of creatinine in the blood and/or urine. Creatine is part of the cycle that produces energy needed to contract muscles. Both creatine and creatinine are produced by the body at a relatively constant rate. Since almost all creatinine is filtered from the blood by the kidneys and released into the urine, blood levels are usually a good indicator of how well the kidneys are working. The amount of creatinine you produce depends on your body size and your muscle mass. For this reason, creatinine levels are usually slightly higher in men than in women and children. The kidneys are a pair of bean-shaped organs that are located at the bottom of the ribcage in the right and left sides of the back. Within them are about a million tiny blood filtering units called nephrons. In each nephron, blood is continually filtered through a microscopic cluster of looping blood vessels, called glomerulus. The glomerulus allows the passage of water and small molecules but retains blood cells and larger molecules. Attached to each glomerulus is a tiny tube (tubule) that collects the fluid and molecules that pass through the glomerulus and then reabsorbs what still can be used by the body. The remaining waste forms urine. Results from a blood creatinine test may be used in combination with results from other tests, such as a 24-hour urine creatinine test, to calculate values that are used to evaluate kidney function."
+  },
+  {
+    "test_name": "Bilirubin (Total + Direct + Indirect)",
+    "match_names": [
+      "Bilirubin (Total + Direct + Indirect)",
+      "MR. JHON DOE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "BILIRUBIN - TOTAL",
+        "unit": "mg/dl",
+        "method": "DIAZO",
+        "reference_range_male": "0 - 1.2",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "BILIRUBIN -DIRECT",
+        "unit": "mg/dl",
+        "method": "DIAZO",
+        "reference_range_male": "0 - 0.4",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "BILIRUBIN (INDIRECT)",
+        "unit": "",
+        "method": "CALCULATED",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      }
+    ],
+    "clinical_significance": "Bilirubin is one of the most commonly used tests to assess liver function. Approximately 85% of the total bilirubin produced is derived from the heme moiety of hemoglobin, while the remaining 15% is produced from the red blood cell precursors destroyed in the bone marrow and from the catabolism of other heme-containing proteins. After production in peripheral tissues, bilirubin is rapidly taken up by hepatocytes where it is conjugated with glucuronic acid to produce mono- and diglucuronide, which are excreted in the bile. A number of inherited and acquired diseases affect 1 or more of the steps involved in the production, uptake, storage, metabolism, and excretion of bilirubin. Bilirubinemia is a frequent and direct result of these disturbances. Jaundice can occur as a result of problems at each step in the metabolic pathway. Disorders may be classified as those due to: increased bilirubin production (eg, hemolysis and ineffective erythropoiesis), decreased bilirubin excretion (eg, obstruction and hepatitis), and abnormal bilirubin metabolism (eg, hereditary and neonatal jaundice). The most commonly occurring form of unconjugated hyperbilirubinemia is that seen in newborns and referred to as physiological jaundice. Elevated unconjugated bilirubin in the neonatal period may result in brain damage (kernicterus). Treatment options are phototherapy and, if severe, exchange transfusion. The rare genetic disorders, Crigler-Najjar syndromes type I and type II, are caused by a low or absent activity of bilirubin UDP-glucuronyl-transferase. In type I, the enzyme activity is totally absent, the excretion rate of bilirubin is greatly reduced and the serum concentration of unconjugated bilirubin is greatly increased. Patients with this disease may die in infancy owing to the development of kernicterus. The increased production of bilirubin, that accompanies the premature breakdown of erythrocytes and ineffective erythropoiesis, results in hyperbilirubinemia in the absence of any liver abnormality."
+  },
+  {
+    "test_name": "Adenosine Deaminase (Ada) For Csf",
+    "match_names": [
+      "Adenosine Deaminase (Ada) For Csf",
+      "MR. JHON DOE",
+      "Adenosine Deaminase (ADA) FOR CSF"
+    ],
+    "sample_type": "OTHER",
+    "parameters": [
+      {
+        "parameter_name": "ADA CSF",
+        "unit": "IU/L",
+        "method": "ENZYMATIC",
+        "reference_range_male": "0 - 11",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Anti Cyclic Citrullinated Peptide Antibody (Anti-CCP)",
+    "match_names": [
+      "Anti Cyclic Citrullinated Peptide Antibody (Anti-CCP)",
+      "MR. JHON DOE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Anti CCP",
+        "unit": "U/mL",
+        "method": "CLIA",
+        "reference_range_male": "0 - 20",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Rheumatoid arthritis (RA) is a systemic autoimmune disease characterized by chronic joint inflammation that ultimately leads to joint destruction. RA affects approximately 1% of the world's population. The diagnosis of RA is established primarily on clinical criteria and serologic findings. Historically, rheumatoid factor (RF), which is an antibody specific for the Fc portion of human IgG, has been considered a marker for RA. RF is one of the diagnostic criteria for RA established by the American College of Rheumatology. Although 50% to 90% of patients with RA are RF-positive, the specificity of the RF test is relatively poor. RF is found in many patients with other autoimmune diseases, infectious diseases, and some healthy individuals. To improve specificity, autoantibodies such as antiperinuclear factor (APF) and antikeratin antibodies (AKA) were identified, with a specificity close to 90% for RA. However, testing for these autoantibodies has not become widely used. It was later determined that APF and AKA react with citrullinated forms of filaggrin, an unusual amino acid formed by posttranslational modification of arginine residues by the enzyme peptidyl arginine deaminase. Synthetic cyclic citrullinated peptide (CCP) variants serve as the substrate for detecting anti-CCP antibodies serologically. Studies have shown that anti- CCP antibodies have much improved specificity for RA compared to RF."
+  },
+  {
+    "test_name": "Activated Partial Thromboplastin Time (Aptt/Pttk)",
+    "match_names": [
+      "Activated Partial Thromboplastin Time (Aptt/Pttk)",
+      "MR. JHON DOE",
+      "Activated Partial Thromboplastin Time (APTT/PTTK)"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "Patient Value",
+        "unit": "sec",
+        "method": "(Photo Optical Clot Detection)",
+        "reference_range_male": "22 - 34",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Control Value",
+        "unit": "- 28",
+        "method": "Photo optical Clot Detection",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "sec",
+        "sort_order": 2
+      }
+    ]
+  },
+  {
+    "test_name": "Alkaline Phosphatase (Alp)",
+    "match_names": [
+      "Alkaline Phosphatase (Alp)",
+      "MR. JHON DOE",
+      "Alkaline Phosphatase (ALP)"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Alkaline Phosphatase",
+        "unit": "U/L",
+        "method": "FS IFCC",
+        "reference_range_male": "53 - 128",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Alkaline phosphatase in serum consists of 4 structural genotypes",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "the liver-bone-kidney type, the intestinal type, the placental type, and the variant from",
+        "sort_order": 2
+      }
+    ]
+  },
+  {
+    "test_name": "Hemoglobin",
+    "match_names": [
+      "Hemoglobin",
+      "MR. JHON DOE",
+      "HEMOGLOBIN"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Hemoglobin",
+        "unit": "g/dL",
+        "method": "SLS-Hemoglobin",
+        "reference_range_male": "11 - 16",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "A hemoglobin test is a blood test often used to check for anemia, a condition in which your body does not make enough healthy red blood cells. If you have anemia, the cells in your body don't get all the oxygen they need. Hemoglobin levels are usually measured as part of a complete blood count (CBC). A CBC is a group of tests that measure the number and type of cells in your blood."
+    }
+  },
+  {
+    "test_name": "Globulin",
+    "match_names": [
+      "Globulin",
+      "MR. JHON DOE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": []
+  },
+  {
+    "test_name": "Gamma Glutamyl Transferase (GGT)",
+    "match_names": [
+      "Gamma Glutamyl Transferase (GGT)",
+      "MR. JHON DOE",
+      "GAMMA GLUTAMYL TRANSFERASE (GGT)"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Gamma GT",
+        "unit": "U/L",
+        "method": "G glutamyl carboxy nitroanilide",
+        "reference_range_male": "5 - 55",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "The liver contains the highest levels of GGT, while the blood and some other organs contain minimal quantities. High levels of GGT in the blood could indicate that the enzyme is leaking out of the liver cells and into the blood, suggesting damage to the liver or bile ducts. A typical range for GGT levels in adults and children is between 0 and 30 international units per liter (IU/L). Newborn infants will have significantly higher levels right after birth. A person with a normal GGT test probably does not have liver disease. When someone who is in treatment for alcohol use disorder has a normal reading, this likely means that they have not had an alcoholic drink recently. GGT levels will rise according to the amount of liver damage a person has."
+  },
+  {
+    "test_name": "Dc (Differential Count) - 5 Part",
+    "match_names": [
+      "Dc (Differential Count) - 5 Part",
+      "MR. JHON DOE",
+      "DC (Differential Count) - 5 part"
+    ],
+    "sample_type": "EDTA",
+    "parameters": []
+  },
+  {
+    "test_name": "Cholesterol Total",
+    "match_names": [
+      "Cholesterol Total",
+      "MR. JHON DOE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Total Cholesterol",
+        "unit": "mg/dl",
+        "method": "(CHOD-PAP)",
+        "reference_range_male": "0 - 200",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Borderline high -220-260 High: > 260 A cholesterol test is a blood test that measures the amount of cholesterol and triglycerides (a type of fat) in your blood. Cholesterol is a waxy, fat-like substance that's found in your blood and every cell of your body. Your body needs some cholesterol to make hormones, vitamin D, and substances that help you digest foods. Your liver makes all the cholesterol your body needs and removes excess amounts. Cholesterol is also found in foods from animal sources, such as meat, egg yolks, poultry, and dairy products. Foods high in dietary fat can increase the cholesterol in your blood. If there's too much cholesterol in your blood, your liver can't remove it all."
+    }
+  },
+  {
+    "test_name": "Hb, Tlc, D Lc, ESR",
+    "match_names": [
+      "Hb, Tlc, D Lc, ESR",
+      "MR. JHON DOE",
+      "HB, TLC, D LC, ESR"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Hemoglobin",
+        "unit": "g/dL",
+        "method": "",
+        "reference_range_male": "11 - 17",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Total Leucocytes Count",
+        "unit": "4 - 11",
+        "method": "WBC",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "10^3/uL",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "Lymphocyte Percentage",
+        "unit": "%",
+        "method": "",
+        "reference_range_male": "16 - 44",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "Eosinophils",
+        "unit": "%",
+        "method": "",
+        "reference_range_male": "1 - 6",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "Monocytes Percentage",
+        "unit": "%",
+        "method": "",
+        "reference_range_male": "2 - 10",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "Neutrophils Percentage",
+        "unit": "%",
+        "method": "",
+        "reference_range_male": "40 - 77",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "Basophils Percentage",
+        "unit": "ESR",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "%",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "mm at end of Ist hr 0 - 20",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 8
+      }
+    ]
+  },
+  {
+    "test_name": "FT4 (Thyroxine- Free)",
+    "match_names": [
+      "FT4 (Thyroxine- Free)",
+      "MR. JHON DOE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Thyroxine - Free (FT4)",
+        "unit": "ng/dL",
+        "method": "CLIA",
+        "reference_range_male": "0.89 - 1.76 | Adults (21 - 87 Yrs) Pregnancy | 0.7 - 2.0 : First Trimester | 0.5 - 1.6 : 2nd and 3rd Tri",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "C Reactive Protein (CRP) Quantitative",
+    "match_names": [
+      "C Reactive Protein (CRP) Quantitative",
+      "MR. JHON DOE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CRP",
+        "unit": "mg/L",
+        "method": "(Immunoturbidimetry)",
+        "reference_range_male": "0 - 6",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  }
+]

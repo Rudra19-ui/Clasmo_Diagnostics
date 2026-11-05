@@ -147,6 +147,75 @@ def extract_field(text: str, label: str) -> str:
     return clean_line(m.group(1)) if m else ''
 
 
+def extract_footer_paired_fields(text: str) -> dict[str, str]:
+    """Parse CLASMO demo footers where labels are listed, then ': value' lines.
+
+    Example:
+      PT Name / Ref By Dr / Booking Id / Barcode Id / INV
+      : MR. JHON DOE / : SELF / : 30 10001 - 1 / : 8792819237 / : ALBUMIN, SERUM
+    """
+    fields: dict[str, str] = {}
+    block = text
+    if END_MARK in text:
+        block = text.split(END_MARK, 1)[1]
+
+    # Primary patient/INV block
+    m = re.search(
+        r'PT Name\s*\nRef By Dr\s*\nBooking Id\s*\nBarcode Id\s*\nINV\s*\n'
+        r':\s*(.+)\n:\s*(.+)\n:\s*(.+)\n:\s*(.+)\n:\s*(.+)\n',
+        block,
+        re.I,
+    )
+    if m:
+        fields['PT Name'] = clean_line(m.group(1))
+        fields['Ref By Dr'] = clean_line(m.group(2))
+        fields['Booking Id'] = clean_line(m.group(3))
+        fields['Barcode Id'] = clean_line(m.group(4))
+        fields['INV'] = clean_line(m.group(5))
+
+    # Age / dates block (optional)
+    m2 = re.search(
+        r'Age\s*\nRegistered on\s*\nReceived on\s*\nReported on\s*\n'
+        r':\s*(.+)\n:\s*(.+)\n:\s*(.+)\n:\s*(.+)\n',
+        block,
+        re.I,
+    )
+    if m2:
+        fields['Age'] = clean_line(m2.group(1))
+        fields['Registered on'] = clean_line(m2.group(2))
+        fields['Received on'] = clean_line(m2.group(3))
+        fields['Reported on'] = clean_line(m2.group(4))
+
+    sample = extract_field(block, 'SAMPLE')
+    if sample:
+        fields['SAMPLE'] = sample
+    return fields
+
+
+def alias_names_for_test(test_name: str, inv: str = '', title: str = '') -> list[str]:
+    """Build match aliases including short forms in parentheses / INV codes."""
+    names: list[str] = []
+    for candidate in (test_name, inv, title):
+        c = clean_line(candidate)
+        if not c:
+            continue
+        # Skip patient-name contamination
+        if re.search(r'\b(jhon|john)\s+doe\b', c, re.I):
+            continue
+        if c not in names:
+            names.append(c)
+        # Parenthetical short name: "... (Anti-CCP)" / "... (AEC)"
+        for m in re.finditer(r'\(([^)]+)\)', c):
+            short = clean_line(m.group(1))
+            if short and short not in names and len(short) <= 40:
+                names.append(short)
+        # Compact acronym-style tokens (ANTI CCP, CRP, etc.)
+        upper = c.upper()
+        if upper != c and upper not in names and len(upper) <= 60:
+            names.append(upper)
+    return names
+
+
 def split_report_body(text: str) -> str:
     if END_MARK in text:
         text = text.split(END_MARK)[0]
@@ -231,7 +300,9 @@ _UNIT_RE = re.compile(
     r'(?:fL|pg|mm/?hr|mm\s*of\s*Hg|mEq/L|U/L|IU/L|KU/L|AU/mL|copies/mL)|'
     r'(?:gm/d[lL]|g%|fl|x10\^?\d+/?[lLµμ]?[lL]?)|'
     r'(?:m[lL]|ML)/(?:day|d|24\s*h(?:rs?)?)|'
-    r'(?:mg|g)/(?:day|d|24\s*h(?:rs?)?)'
+    r'(?:mg|g)/(?:day|d|24\s*h(?:rs?)?)|'
+    r'(?:ug|µg|μg|ng|pg)\s*FEU/m[lL]|'
+    r'Risk\s*Cutoff'
     r')$',
     re.I,
 )
@@ -610,8 +681,12 @@ def parse_sections(lines: list[str], start: int) -> dict[str, str]:
 
 def parse_page_text(text: str, *, source: str, page: int) -> dict | None:
     try:
-        inv = extract_field(text, 'INV')
-        sample_type = extract_field(text, 'SAMPLE')
+        footer = extract_footer_paired_fields(text)
+        inv = footer.get('INV') or extract_field(text, 'INV')
+        sample_type = footer.get('SAMPLE') or extract_field(text, 'SAMPLE')
+        # Never treat patient name as INV
+        if inv and re.search(r'\b(jhon|john)\s+doe\b', inv, re.I):
+            inv = ''
         body = split_report_body(text)
         lines = [clean_line(x) for x in body.splitlines()]
         lines = [x for x in lines if x]
@@ -652,6 +727,22 @@ def parse_page_text(text: str, *, source: str, page: int) -> dict | None:
         report_note = sections.pop('report_note', '')
         report_comments = sections.pop('report_comments', '')
         clinical_significance = sections.pop('clinical_significance', '')
+        # Narrative under table without a heading (common in these demo PDFs)
+        if not clinical_significance and sec_start < len(table_lines):
+            leftover = []
+            for idx in range(sec_start, len(table_lines)):
+                s = clean_line(table_lines[idx])
+                if not s or is_table_header(s):
+                    continue
+                if detect_section_start(s):
+                    break
+                if looks_like_new_parameter(table_lines, idx):
+                    break
+                leftover.append(s)
+            if leftover:
+                joined = clean_line(' '.join(leftover))
+                if len(joined) > 80:
+                    clinical_significance = joined
         extra = {k: v for k, v in sections.items() if k not in {'report_note', 'report_comments', 'clinical_significance'}}
 
         if not params:
@@ -670,11 +761,7 @@ def parse_page_text(text: str, *, source: str, page: int) -> dict | None:
                     )
                     break
 
-        match_names = []
-        for candidate in (test_name, inv, title):
-            c = clean_line(candidate)
-            if c and c not in match_names:
-                match_names.append(c)
+        match_names = alias_names_for_test(test_name, inv=inv, title=title)
 
         row = {
             'test_name': test_name,

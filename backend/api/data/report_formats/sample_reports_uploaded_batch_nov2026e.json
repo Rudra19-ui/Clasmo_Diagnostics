@@ -1,0 +1,3665 @@
+[
+  {
+    "test_name": "sickle cell",
+    "match_names": [
+      "sickle cell",
+      "SICKLE CELL"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "sickle cell",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Sickle cell",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Yes. A person can have a mixture of normal and faulty hemoglobin in their red blood cells without having sickle cell disease. This condition is called \"sickle cell trait.\" People with sickle cell trait have enough normal hemoglobin in their red blood cells to prevent the cells from sickling. One in 12 African Americans in the United States has sickle cell trait. It's important to remember that people with sickle cell trait do not have sickle cell disease. They also usually do not develop sickle cell disease, except in unusual circumstances. However, people with sickle cell trait can genetically pass the trait to their children. If two people with sickle cell trait have children together, there is a 1 in 4 chance that their children will have sickle cell anemia"
+  },
+  {
+    "test_name": "Salmonella Typhi (TYPHI DOT IgG)",
+    "match_names": [
+      "Salmonella Typhi (TYPHI DOT IgG)",
+      "TYPHI DOT IgG",
+      "SALMONELLA TYPHI (TYPHI DOT IGG)",
+      "TYPHI DOT IGG"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Typhi D",
+        "unit": "OD Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "The Typhidot test is simple, requires no specialized equipment or training, and serves as a useful complement to blood culture and Widal test in diagnosing typhoid fever."
+  },
+  {
+    "test_name": "Direct Coomb'S Test (Dct)",
+    "match_names": [
+      "Direct Coomb'S Test (Dct)",
+      "Dct",
+      "DIRECT COOMB'S TEST (DCT)",
+      "DCT"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Direct Coomb'S Test (Dct)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "COOMB'S TEST , DIRECT",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "A clumping of the red blood cells during the test indicates an abnormal result. Agglutination (clumping) of your blood cells during a direct Coombs test means that you have antibodies on the red blood cells and that you may have a condition that causes the destruction of red blood cells by your immune system, called hemolysis. The conditions that may cause you to have antibodies on red blood cells are: autoimmune hemolytic anemia, when your immune system reacts to your red blood cells transfusion reaction, when your immune system attacks donated blood erythroblastosis fetalis, or different blood types between mother and infant chronic lymphocytic leukemia and some other leukemias systemic lupus erythematosus, an autoimmune disease and the most common type of lupus mononucleosis infection with mycoplasma, a type of bacteria that many antibiotics can’t kill syphilis"
+  },
+  {
+    "test_name": "Pus For Afb Stain & Gram Stain",
+    "match_names": [
+      "Pus For Afb Stain & Gram Stain",
+      "PUS FOR AFB STAIN & GRAM STAIN"
+    ],
+    "sample_type": "PUS",
+    "parameters": [
+      {
+        "parameter_name": "PUS AFB PUS FOR GRAM STAIN",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Protein S",
+    "match_names": [
+      "Protein S",
+      "PROTEIN S"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "PROTEIN S",
+        "unit": "Duration",
+        "method": "ELISA",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "%",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Value 1 (%) Value 2 (%)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "12-60%",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      }
+    ],
+    "clinical_significance": "Protein S is a vitamin K-dependent glycoprotein present in platelets and synthesized within the liver and endothelial cells. Protein S works as part of the natural anticoagulant system by acting as a cofactor to activated protein C (APC) in the proteolytic inactivation of procoagulant factors Va and VIIIa. In addition, protein S has direct APC-independent anticoagulant activity by inhibiting formation of the prothrombin and tenase complexes, possibly due to its high affinity for anionic phospholipid membranes. In human plasma, protein S forms a complex with the compliment regulatory protein, C4b-binding protein (C4bBP). Of the total plasma protein S, approximately 60% circulates bound to C4bBP while the remaining 40% circulates as \"free\" protein S. Only free protein S has anticoagulant function. C4bBP is composed of 6 or 7 alpha-chains and 1 or no beta-chain (C4bBP-beta). Different C4bBP isoforms are present in plasma, but only C4bBP-beta binds protein S. Congenital protein S deficiency is an autosomal dominant disorder that is present in 2% to 6% of patients with venous thrombosis. Patients with protein S deficiency have an approximately 10-fold increased risk of venous thrombosis. In addition they may also experience recurrent miscarriage, complications of pregnancy (preeclampsia, abruptio placentae, intrauterine growth restriction, and stillbirth) and possibly arterial thrombosis. Three types of protein S deficiency have been described according to the levels of total protein S antigen, free protein S antigen, and protein S activity in plasma. Types I and III protein S deficiency are much more common than type II (dysfunctional) protein S deficiency. Type III protein S deficiency appears to be partly due to mutations within the protein S binding region for C4bBP-beta. Homozygous protein S deficiency is rare, but can present as neonatal purpura fulminans, reflecting severe disseminated intravascular coagulation/ intravascular coagulation and fibrinolysis (DIC/ICF) caused by the absence of plasma protein S."
+  },
+  {
+    "test_name": "Protein c",
+    "match_names": [
+      "Protein c",
+      "PROTEIN C"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "PROTEIN C",
+        "unit": "%",
+        "method": "Enzyme-Linked Immunosorbent Assay (ELISA)",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Protein C is a vitamin K-dependent anticoagulant proenzyme synthesized in the liver and circulates in the plasma. Its biological half-life is approximately 6 to 10 hours, similar to the short half-life of coagulation factor VII. Protein C is activated by thrombin in the presence of thrombomodulin (an endothelial cell cofactor) to form activated protein C (APC). APC functions as an anticoagulant by inactivating coagulation factors Va and VIIIa and enhances fibrinolysis by inactivating plasminogen activator inhibitor (PAI-1). Congenital heterozygous protein C deficiency may predispose individuals to thrombotic events, primarily venous thromboembolism. Arterial thrombosis (e.g., stroke, myocardial infarction) may also occur. Some individuals with hereditary heterozygous protein C deficiency may have no personal or family history of thrombosis and may or may not be at increased risk. Types of hereditary heterozygous protein C deficiencies: Type I: Concordantly decreased protein C function and antigen Type II: Decreased protein C function with normal antigen Acquired protein C deficiency may occur in association with: Vitamin K deficiency Oral anticoagulation with Coumadin compounds Liver disease Intravascular coagulation and fibrinolysis/disseminated intravascular coagulation (ICF/DIC)",
+    "report_extra_sections": {
+      "Reference Range": "1-4 days: 17-53% 5-29 days: 20-64% 30-89 days: 21-65% 90-179 days: 28-80% 180-364 days: 37-81% 1-5 years: 40-92% 6-10 years: 45-93% 11 years and older: 63-153%"
+    }
+  },
+  {
+    "test_name": "Hepatitis B core antigen - Total",
+    "match_names": [
+      "Hepatitis B core antigen - Total",
+      "HEPATITIS B CORE ANTIGEN - TOTAL"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Anti Hepatitis B Core Antigen - Total",
+        "unit": "Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0.9 - 1.1",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Negative : <0.90 Borderline : 0.90 - 1.10 Positive : >1.10"
+    }
+  },
+  {
+    "test_name": "Allergy Contact",
+    "match_names": [
+      "Allergy Contact",
+      "ALLERGY CONTACT"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CONTACT ALCOHOL",
+        "unit": "BONE CEMENT PMMA",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.04",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "0.21 DETERGENT",
+        "unit": "LATEX",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.2",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "0.25 LIME STONE",
+        "unit": "NYLON FIBERS",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.14",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "0.07 PERFUME",
+        "unit": "POLYESTER",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.05",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "0.12 SILK",
+        "unit": "SMOKING(TOBACCO)",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.23",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "0.21 SULFUR",
+        "unit": "YARN FIBRE",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.31",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "0.28 ASH-LEAF ELDER",
+        "unit": "CAUSTIC SODA",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.21",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "0.09 HAIR DYE",
+        "unit": "LEATHER",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.23",
+        "sort_order": 8
+      },
+      {
+        "parameter_name": "0.26 NICKEL",
+        "unit": "PAINTS",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.19",
+        "sort_order": 9
+      },
+      {
+        "parameter_name": "0.13 PLASTIC",
+        "unit": "POWDER",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.15",
+        "sort_order": 10
+      },
+      {
+        "parameter_name": "0.1 SMOKE",
+        "unit": "SOAP",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.11",
+        "sort_order": 11
+      }
+    ]
+  },
+  {
+    "test_name": "Cortisol Morning",
+    "match_names": [
+      "Cortisol Morning",
+      "CORTISOL MORNING"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CORTISOL",
+        "unit": "ug/dL",
+        "method": "CLIA",
+        "reference_range_male": "5 - 25",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Tsh receptor antibody",
+    "match_names": [
+      "Tsh receptor antibody",
+      "TSH RECEPTOR ANTIBODY"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "TSH RECEPTOR ANTIBODY",
+        "unit": "IU/L",
+        "method": "ELISA",
+        "reference_range_male": "0 - 1.75",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "TSH receptor-stimulating antibodies are closely associated with disease pathogenesis in all forms of autoimmune thyrotoxicosis, including Graves' disease, Hashitoxicosis, and Neonatal Thyrotoxicosis. These antibodies may be detected before autoimmune thyrotoxicosis becomes biochemically or clinically apparent. Since treatments for Graves' disease do not target the underlying disease process but instead focus on thyroid tissue ablation, these antibodies may persist even after apparent clinical remission. This is particularly relevant in pregnant women with Graves' disease treated with thyroid ablative therapy, as they may continue to produce thyroid receptor antibodies. These antibodies can cross the placental barrier and cause Neonatal Thyrotoxicosis."
+  },
+  {
+    "test_name": "Urine For Gram Stain",
+    "match_names": [
+      "Urine For Gram Stain",
+      "URINE FOR GRAM STAIN"
+    ],
+    "sample_type": "URINE",
+    "parameters": []
+  },
+  {
+    "test_name": "Factor IX FUNCTIONAL",
+    "match_names": [
+      "Factor IX FUNCTIONAL",
+      "FACTOR IX FUNCTIONAL"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "Factor IX FUNCTIONAL",
+        "unit": "%",
+        "method": "",
+        "reference_range_male": "70 - 120",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": "1. Results should be clinically correlated 2. Test conducted on Citrated plasma",
+    "clinical_significance": "Hemophilia B / Christmas disease (Factor IX deficiency) is a severe congenital X- linked bleeding disorder affecting 1:25,000 to 30,000 males. The disease is characterized by hemarthrosis, soft tissue hematomas, easy bruising, excessive bleeding during surgery, dental extraction and poor wound healing. Factor IX activity levels during childhood remain at about 75% of adult levels. There is a 25% increment in Factor IX expression that begins at puberty in both sexes. Decreased levels · Inherited Christmas Disease / Hemophilia B · Acquired due to Vitamin K deficiency, liver disease, warfarin therapy, Nephritic syndrome Decreased levels · Inherited Christmas Disease / Hemophilia B · Acquired due to Vitamin K deficiency, liver disease, warfarin therapy, Nephritic syndrome"
+  },
+  {
+    "test_name": "Factor VIII FUNCTIONAL / ACTIVITY",
+    "match_names": [
+      "Factor VIII FUNCTIONAL / ACTIVITY",
+      "FACTOR VIII FUNCTIONAL / ACTIVITY"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "Factor VIII FUNCTIONAL / ACTIVITY",
+        "unit": "%",
+        "method": "",
+        "reference_range_male": "60 - 148",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": "1. Clinically normal individuals may show concentrations between 30-45% 2. Results should be clinically correlated 3. Test conducted on Citrated plasma",
+    "clinical_significance": "Hemophilia A (Factor VIII deficiency) is the most common severe congenital bleeding X-linked disorder affecting 1:5000 to 10,000 males. Females are usually carriers but can have Hemophilia A if there is imbalanced Lyonization of the normal X-chromosome, Turner’s syndrome or daughters of an affected male and a carrier female. The disease is characterized by hemarthrosis, soft tissue hematomas, easy bruising, excessive bleeding during surgery, dental extraction and poor wound healing."
+  },
+  {
+    "test_name": "Osmolality - Serum",
+    "match_names": [
+      "Osmolality - Serum",
+      "OSMOLALITY - SERUM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Osmolality Serum mOsm/kg H 2O",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "278 - 298",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": ": “Osmolality” refers to the concentration of dissolved particles of chemicals and minerals—such as sodium and other electrolytes—in your serum. Higher osmolality means more particles in your serum. Lower osmolality means they’re more diluted."
+  },
+  {
+    "test_name": "Ca-72.4 Gastric Cancer Marker",
+    "match_names": [
+      "Ca-72.4 Gastric Cancer Marker",
+      "CA-72.4 GASTRIC CANCER MARKER"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CA - 72.4 , Cancer Marker",
+        "unit": "U/mL",
+        "method": "CLIA",
+        "reference_range_male": "0 - 6.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "CA 72.4 is most useful as a marker for Gastrointestinal cancer, but blood levels may be increased in other malignancies like Lung cancer and nonmalignant disorders involving Gastrointestinal tissues."
+  },
+  {
+    "test_name": "ECHINOCOCCUS IgG,IgM ELISA",
+    "match_names": [
+      "ECHINOCOCCUS IgG,IgM ELISA",
+      "ECHINOCOCCUS IGG,IGM ELISA"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Echinococcus IgG antibody",
+        "unit": "Ratio",
+        "method": "(Semi-Quantitative Enzyme-Linked Immunosorbent Assay)",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Echinococcus IgM antibody",
+        "unit": "Ratio",
+        "method": "(Semi-Quantitative Enzyme-Linked Immunosorbent Assay)",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      }
+    ],
+    "report_extra_sections": {
+      "REFERENCE": "0 - 0.8 Negative - No significant level of Echinococcus antibody detected. 0.9 - 1.1 Equivocal - Questionable presence of Echinococcus antibody detected. Repeat testing in 10-14 days may be helpful. 1.2 or Greater Positive - Presence of antibody to Echinococcus detected, suggestive of current or past infection.",
+      "INTERPRETATION": "Patients with collagen vascular diseases, hepatic cirrhosis, schistosomiasis, and other parasitic infections can produce false-positive results. There is a strong cross-reaction between echinococcosis- and cysticercosis-positive sera."
+    }
+  },
+  {
+    "test_name": "Anti ds DNA Antibody",
+    "match_names": [
+      "Anti ds DNA Antibody",
+      "ANTI DS DNA ANTIBODY"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Anti- Ds Dna Antibody",
+        "unit": "Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "dsDNA antibodies are detectable in approximately 85% of patients with untreated SLE, and are rarely detectable in other connective tissue diseases. Weakly positive results caused by low-avidity antibodies to dsDNA are not specific for SLE and can occur in a variety of diseases. Testing for IgG antibodies to dsDNA is indicated in patients who have a positive test for antinuclear antibodies (ANA) along with signs and symptoms that are compatible with the diagnosis of SLE. If the ANA test is negative, there is no reason to test for antibodies to dsDNA. The levels of IgG antibodies to dsDNA in serum are known to fluctuate with disease activity in lupus erythematosus, often increasing prior to an increase in inflammation and decreasing in response to therapy."
+  },
+  {
+    "test_name": "Hepatitis B surface antigen IgG",
+    "match_names": [
+      "Hepatitis B surface antigen IgG",
+      "HEPATITIS B SURFACE ANTIGEN IGG"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HEPATITIS B SURFACE ANTIGEN IGG",
+        "unit": "OD Ratio",
+        "method": "CLIA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Negative : < 0.90 Borderline : 0.9 - 1.1 Positive : >= 1.1"
+    }
+  },
+  {
+    "test_name": "Tsh,PRL",
+    "match_names": [
+      "Tsh,PRL",
+      "TSH,PRL"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "THYROID STIMULATING HORMONE (TSH)",
+        "unit": "IU/ml",
+        "method": "CLIA",
+        "reference_range_male": "0.35 - 5.5",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Prolactin initiates and maintains lactation in females. It also plays a role in regulating gonadal function in both males and females. In adults, basal circulating prolactin is present in concentrations up to 30 ng/mL (636 μIU/mL). During pregnancy and postpartum lactation, serum prolactin can increase 10- to 20-fold. Exercise, stress, and sleep also cause transient increases in prolactin levels. Consistently elevated serum prolactin levels greater than 30 ng/mL (636 μIU/mL) in the absence of pregnancy and postpartum lactation are indicative of hyperprolactinemia, which is the most common hypothalamic-pituitary dysfunction encountered in clinical endocrinology. Hyperprolactinemia often results in galactorrhea, amenorrhea, and infertility in females, and in impotence and hypogonadism in males. Renal failure, hypothyroidism, and prolactin- secreting pituitary adenomas are also common causes of abnormally elevated prolactin levels.",
+    "report_extra_sections": {
+      "INTERPRETATION": "1. TSH results between 4.5 to 15 show considerable physiologic & seasonal variation; suggest clinical correlation or repeat testing with a fresh sample. 2. TSH results between 0.1 to 0.45 require correlation with patient age & clinical symptoms. With increasing age, there are marked changes in thyroid hormone production, metabolism, & actions, resulting in an increased prevalence of subclinical thyroid disease. 3. TSH values may be transiently altered because of non-thyroidal illnesses like severe infections, liver disease, renal and heart failure, severe burns, trauma, and surgery. 4. Drugs that decrease TSH values include L-dopa and glucocorticoids. Drugs that increase TSH values include iodine, lithium, and amiodarone. PROLACTIN (PRL) Method: CLIA ng/ml 2.1 - 17.7 1st Trimester : 0.10 - 2.50 2nd Trimester : 0.20 - 3.00 3rd Trimester : 0.30 - 3.00"
+    }
+  },
+  {
+    "test_name": "IMMUNOGLOBULIN IgG SUBCLASS",
+    "match_names": [
+      "IMMUNOGLOBULIN IgG SUBCLASS",
+      "IMMUNOGLOBULIN IGG SUBCLASS"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Immunoglobulin-IgG 4 SUBSLASS",
+        "unit": "G/L",
+        "method": "(Nephelometry)",
+        "reference_range_male": "0.03 - 2",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "IgG immunoglobulins are comprised of 4 subclasses designated IgG1 through IgG4. Of total IgG, approximately 65% is IgG1, 25% is IgG2, 6% is IgG3, and 4% is IgG4. IgG subclass 4-related disease is a recently recognized syndrome of unknown etiology most often occurring in middle-aged and older men. Several organ systems can be involved and encompasses many previous and newly described diseases such as type1 autoimmune pancreatitis; Mikulicz disease and sclerosing sialadenitis; inflammatory orbital psuedotumor; chronic sclerosing aortitis; Riedel thyroiditis, a subset of Hashimoto thyroiditis; IgG4- related interstitial pneumonitis; and IgG4-related tubulointerstitial nephritis. Elevated serum concentrations of IgG4 are found in 60% to 70% of patients diagnosed with IgG4-related disease."
+  },
+  {
+    "test_name": "D - Dimer Quantitative",
+    "match_names": [
+      "D - Dimer Quantitative",
+      "D - DIMER QUANTITATIVE"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "D-Dimer",
+        "unit": "0 - 0.5",
+        "method": "(latex enhanced immunoturbidimetric assay)",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "ug FEU/mL",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "A normal D-dimer result (< 0.5 ug FEU/mL) has a negative predictive value of approximately 95% for the exclusion of acute pulmonary embolism (PE) or deep vein thrombosis (DVT) when there is low or moderate pretest PE probability. Increased D-dimer values are abnormal but do not indicate a specific disease state. D-dimer values may be increased due to: Clinical or subclinical disseminated intravascular coagulation/intravascular coagulation and fibrinolysis. Other conditions associated with increased activation of procoagulant and fibrinolytic mechanisms such as recent surgery, active or recent bleeding, hematomas, trauma, or thromboembolism. Pregnancy, liver disease, inflammation, malignancy, or hypercoagulable (procoagulant) states. The degree of D-dimer increase does not definitively correlate with the clinical severity of associated disease states. Cautions: Lipemia can interfere with this assay, occasionally causing an underestimation of the D-dimer level. Results from lipemic specimens should be interpreted with caution. The presence of rheumatoid factor at a level >50 IU/mL may lead to an overestimation of the D-dimer level."
+    }
+  },
+  {
+    "test_name": "FT4,Tsh",
+    "match_names": [
+      "FT4,Tsh",
+      "FT4,TSH"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Thyroxine - Free (FT4)",
+        "unit": "ng/dL",
+        "method": "CLIA",
+        "reference_range_male": "0.8 - 1.76",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "THYROID STIMULATING HORMONE (TSH)",
+        "unit": "IU/ml",
+        "method": "CLIA",
+        "reference_range_male": "0.35 - 5.5",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      }
+    ]
+  },
+  {
+    "test_name": "T4,Tsh",
+    "match_names": [
+      "T4,Tsh",
+      "T4,TSH"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "TOTAL THYROXINE (T4)",
+        "unit": "µg/dl",
+        "method": "CLIA",
+        "reference_range_male": "4.5 - 10.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "THYROID STIMULATING HORMONE (TSH)",
+        "unit": "0.35 - 5.5",
+        "method": "CLIA",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "mlU/ml",
+        "sort_order": 2
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Thyroid hormone status during pregnancy: Pregnancy T3 T4 TSH 1st Trimester 0.70-1.80 6-16.5 0.37 - 3.6 2nd & 3rd Trimester 0.80-2.00 6-18.5 0.38 - 4.04 0-5 days 0.7-15.2 6 days-2 months 0.7-11.0 3-11 months 0.7-8.4 1-5 years 0.7-6.0 6-10 years 0.6-4.8 Patients with low T3 and T4 but high TSH suffer from primary hypothyroidism, cretinism, juvenile myxedema, or autoimmune disorders. Patients with high T3 and T4 but low TSH suffer from Grave's disease, toxic adenoma, or sub-acute thyroiditis. Patients with low/normal T3 and T4 but low TSH may have iodine deficiency or secondary hypothyroidism. Patients with high T3 and T4 but normal TSH may have toxic multinodular goiter, often asymptomatic with transient hyperthyroidism. Patients with high/normal T3 and T4 and low/normal TSH may suffer from T3 or T4 toxicosis. Abnormal test results in non-thyroidal illness may indicate adaptation to a catabolic state and normalize upon recovery. Drugs like glucocorticoids, dopamine, lithium, iodides, or oral radiographic dyes may affect thyroid function tests. Free T3 and Free T4 tests are recommended when total T3 and T4 results are inconclusive, along with TSH levels.",
+      "REFERENCE": "Age"
+    }
+  },
+  {
+    "test_name": "Amino Acid Qualitative, Plasma",
+    "match_names": [
+      "Amino Acid Qualitative, Plasma",
+      "AMINO ACID QUALITATIVE, PLASMA"
+    ],
+    "sample_type": "SODIUM HEPARIN",
+    "parameters": [
+      {
+        "parameter_name": "AMINO ACID QUALITATIVE",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Albert Stain (Diphtheria Bacilli)",
+    "match_names": [
+      "Albert Stain (Diphtheria Bacilli)",
+      "Diphtheria Bacilli",
+      "ALBERT STAIN (DIPHTHERIA BACILLI)",
+      "DIPHTHERIA BACILLI"
+    ],
+    "sample_type": "SWAB",
+    "parameters": [
+      {
+        "parameter_name": "Sample Type",
+        "unit": "Remarks:",
+        "method": "Microscopy",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Microscopic Findings",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 3Rd Sample",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 3Rd Sample",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 3RD SAMPLE",
+      "Z-N STAIN",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "Negative",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "<9 AFB in 100 Oil Immersion Fields",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "+",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "10-99 AFB in 100 Oil Immersion Fields",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "++",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "1-9 AFB per Oil Immersion Field",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "+++",
+        "unit": "",
+        "method": "",
+        "reference_range_male": ">10 AFB per Oil Immersion Field",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 4
+      }
+    ]
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 2Nd Sample For Sputum",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 2Nd Sample For Sputum",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 2ND SAMPLE FOR SPUTUM",
+      "AFB STAIN (Z-N STAIN) 2ND SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 2ND Sample FOR SPUTUM",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "Afb Stain (Z-N Stain) 2Nd Sample For Sputum",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Type of Specimen",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields Negative <9 AFB in 100 Oil Immersion Fields + 10-99 AFB in 100 Oil Immersion Fields ++ 1-9 AFB per Oil Immersion Field +++ >10 AFB per Oil Immersion Field ++++"
+    }
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 1St Sample For Fluid",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 1St Sample For Fluid",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 1ST SAMPLE FOR FLUID",
+      "AFB STAIN (Z-N STAIN) 1ST SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 1ST Sample FOR FLUID",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "Afb Stain (Z-N Stain) 1St Sample For Fluid",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "AFB",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields Negative <9 AFB in 100 Oil Immersion Fields + 10-99 AFB in 100 Oil Immersion Fields ++ 1-9 AFB per Oil Immersion Field +++ >10 AFB per Oil Immersion Field ++++"
+    }
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 3Rd Sample For Pus",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 3Rd Sample For Pus",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 3RD SAMPLE FOR PUS",
+      "AFB STAIN (Z-N STAIN) 3RD SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 3RD Sample FOR PUS",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "PUS",
+    "parameters": [
+      {
+        "parameter_name": "Type of Specimen: AFB (Ziehl Neelsen) Stain",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 2Nd Sample For Pus",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 2Nd Sample For Pus",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 2ND SAMPLE FOR PUS",
+      "AFB STAIN (Z-N STAIN) 2ND SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 2ND Sample FOR PUS",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "PUS",
+    "parameters": [
+      {
+        "parameter_name": "Type of Specimen: AFB (Ziehl Neelsen) Stain",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 2Nd Sample For Fluid",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 2Nd Sample For Fluid",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 2ND SAMPLE FOR FLUID",
+      "AFB STAIN (Z-N STAIN) 2ND SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 2ND Sample FOR FLUID",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "Afb Stain (Z-N Stain) 2Nd Sample For Fluid",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Type of Specimen",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields Negative <9 AFB in 100 Oil Immersion Fields + 10-99 AFB in 100 Oil Immersion Fields ++ 1-9 AFB per Oil Immersion Field +++ >10 AFB per Oil Immersion Field ++++"
+    }
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 3Rd Sample For Fluid",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 3Rd Sample For Fluid",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 3RD SAMPLE FOR FLUID",
+      "AFB STAIN (Z-N STAIN) 3RD SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 3RD Sample FOR FLUID",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "Afb Stain (Z-N Stain) 3Rd Sample For Fluid",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Type of Specimen",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields Negative <9 AFB in 100 Oil Immersion Fields + 10-99 AFB in 100 Oil Immersion Fields ++ 1-9 AFB per Oil Immersion Field +++ >10 AFB per Oil Immersion Field ++++"
+    }
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 1St Sample For Urine",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 1St Sample For Urine",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 1ST SAMPLE FOR URINE",
+      "AFB STAIN (Z-N STAIN) 1ST SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 1ST Sample FOR URINE",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "Afb Stain (Z-N Stain) 1St Sample For Urine",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "AFB STAIN (Z-N STAIN) 1ST SAMPLE",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields Negative <9 AFB in 100 Oil Immersion Fields + 10-99 AFB in 100 Oil Immersion Fields ++ 1-9 AFB per Oil Immersion Field +++ >10 AFB per Oil Immersion Field ++++"
+    }
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 3Rd Sample For Urine",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 3Rd Sample For Urine",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 3RD SAMPLE FOR URINE",
+      "AFB STAIN (Z-N STAIN) 3RD SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 3RD Sample FOR URINE",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "Afb Stain (Z-N Stain) 3Rd Sample For Urine",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Type of Specimen:",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields Negative <9 AFB in 100 Oil Immersion Fields + 10-99 AFB in 100 Oil Immersion Fields ++ 1-9 AFB per Oil Immersion Field +++ >10 AFB per Oil Immersion Field ++++"
+    }
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 2Nd Sample For Urine",
+    "match_names": [
+      "Afb Stain (Z-N Stain) 2Nd Sample For Urine",
+      "Z-N Stain",
+      "AFB STAIN (Z-N STAIN) 2ND SAMPLE FOR URINE",
+      "AFB STAIN (Z-N STAIN) 2ND SAMPLE",
+      "Z-N STAIN",
+      "AFB Stain (Z-N Stain) 2ND Sample FOR URINE",
+      "Z N Stain",
+      "Z N STAIN"
+    ],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "Afb Stain (Z-N Stain) 2Nd Sample For Urine",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Type of Specimen :",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields Negative <9 AFB in 100 Oil Immersion Fields + 10-99 AFB in 100 Oil Immersion Fields ++ 1-9 AFB per Oil Immersion Field +++ >10 AFB per Oil Immersion Field ++++"
+    }
+  },
+  {
+    "test_name": "Hepatitis B surface antigen IgM",
+    "match_names": [
+      "Hepatitis B surface antigen IgM",
+      "HEPATITIS B SURFACE ANTIGEN IGM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HEPATITIS B SURFACE ANTIGEN IGM",
+        "unit": "OD Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Negative: < 0.90 Borderline: 0.9 - 1.1 Positive: >= 1.1"
+    }
+  },
+  {
+    "test_name": "HOMA -IR test",
+    "match_names": [
+      "HOMA -IR test",
+      "HOMA -IR TEST"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "GLUCOSE, FASTING (F)",
+        "unit": "mg/dl",
+        "method": "GOD-POD",
+        "reference_range_male": "70 - 110",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Insulin F",
+        "unit": "U/ml",
+        "method": "CLIA",
+        "reference_range_male": "3 - 25",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "HOMA-IR",
+        "unit": "Index",
+        "method": "Calculated",
+        "reference_range_male": "0 - 2.5",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "Beta cell Function",
+        "unit": "%",
+        "method": "Calculated",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "Insulin Sensitivity",
+        "unit": "%",
+        "method": "Calculated",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 5
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "HOMA-IR (Homeostatic Model Analysis of Insulin Resistance) notifies you and your physician how considerably insulin your pancreas requires to maintain your blood sugar grades. HOMA IR, on the other side, will encircle the notification bells as soon as it reports even the slightest opposition to insulin in the pre-diabetes phase so that you can put up with the essential steps to stave off a full-blown invasion of diabetes. HOMA-IR Scale Your outcomes from the HOMA-IR examination are exhibited against a ranking or spectrum that specifies the grade of your insulin resistance. Reducing HOMA-IR indicates you are susceptible to insulin and elevated grades demonstrate insulin opposition and elevated risks of your evolving diabetes mellitus."
+    }
+  },
+  {
+    "test_name": "Anti Phospholipid Antibody (Apl) - IgM",
+    "match_names": [
+      "Anti Phospholipid Antibody (Apl) - IgM",
+      "Apl",
+      "ANTI PHOSPHOLIPID ANTIBODY (APL) - IGM",
+      "ANTI PHOSPHOLIPID ANTIBODY (APL) -",
+      "APL",
+      "ANTI PHOSPHOLIPID ANTIBODY (APL) - IgM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANTI PHOSPHOLIPID ANTIBODY (APL) - IGM",
+        "unit": "U/ml",
+        "method": "ELISA",
+        "reference_range_male": "0 - 12",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Antiphospholipid antibodies are present in 15-20% of all cases of deep vein thrombosis (blood clots) and in one-third of new strokes occurring in people under the age of 50. Antiphospholipid antibodies are a major cause of recurrent miscarriages and pregnancy complications when no other causes are found. Once the disease is diagnosed, adequate therapy in most cases can prevent the recurrence of the symptoms. APS is an autoimmune disease which can cause frequent clotting in arteries and veins and/or miscarriages. The clotting results from the presence of proteins in the blood called anti-phospholipid autoantibodies (commonly called aPL) formed against the person’s own tissues. These autoantibodies interfere with coagulation, leading to increased clot formation or thrombosis (in which blood flow stops due to a clot). The damage caused by this clotting can vary depending on the site of the clot. For instance, repeated small clots in the heart can cause heart valve thickening or damage, with the risk of releasing clots into blood (called an arterial embolism). aPL also may be associated with heart attacks in young people without any known cardiac risk factors. Blood clots in the arteries in the heart can lead to heart attacks, while blood clots in the arteries in the brain can result in strokes. Blood clots from aPL can occur anywhere in the circulation and can affect any organ in the body.",
+    "report_extra_sections": {
+      "Reference Range": "< 12 Negative 12-18 Equivocal >18 Positive"
+    }
+  },
+  {
+    "test_name": "Hepatitis B Envelope Antibody (Anti-Hbeab )",
+    "match_names": [
+      "Hepatitis B Envelope Antibody (Anti-Hbeab )",
+      "Anti-Hbeab",
+      "HEPATITIS B ENVELOPE ANTIBODY (ANTI-HBEAB )",
+      "HEPATITIS B ENVELOPE ANTIBODY",
+      "HEPATITIS B ENVELOPE ANTIBODY (Anti-HbeAb )",
+      "Anti-HbeAb",
+      "Anti Hbeab",
+      "ANTI-HBEAB",
+      "ANTI HBEAB",
+      "Anti HbeAb"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HEPATITIS BE ANTIBODY (ANTI-HBEAB)",
+        "unit": "Index",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": ": 1. Discrepant results may be observed in patients receiving mouse monoclonal antibodies for diagnosis or therapy. 2. For heparinized patients, draw specimen prior to heparin therapy as presence of fibrin leads to erroneous results. 3. False negativity about 15% in USA and > 50% in Asia, Africa & Southern Europe is observed in patients infected with HBV mutants where HBeAg is negative but HBV DNA is positive.",
+    "report_comments": "HBeAg is a marker of active HBV replication in the liver indicating a highly infectious state. It appears within 1 week after appearance of HBsAg and is found only when HBsAg is present. HBeAg appears early in disease before biochemical changes and disappears after liver enzymes peak which is usually after 3-6 weeks. Persistence for more than 20 weeks suggests progression to Chronic carrier state and possible Chronic Hepatitis. It is the best predictor of maternal infectivity (90%) to untreated neonates at the time of delivery.",
+    "report_extra_sections": {
+      "Reference Range": "<0.90 Negative 0.91-1.10 Equivocal >1.11 Positive",
+      "USES": "* Indicator of highly infectious state * Predictor of maternal infectivity * Indicator of resolution of infection"
+    }
+  },
+  {
+    "test_name": "Anti Phospholipid Antibody (Apl) - IgG",
+    "match_names": [
+      "Anti Phospholipid Antibody (Apl) - IgG",
+      "Apl",
+      "ANTI PHOSPHOLIPID ANTIBODY (APL) - IGG",
+      "ANTI PHOSPHOLIPID ANTIBODY (APL) -",
+      "APL",
+      "ANTI PHOSPHOLIPID ANTIBODY (APL) - IgG"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANTI PHOSPHOLIPID ANTIBODY (APL) - IGG",
+        "unit": "U/ml",
+        "method": "ELISA",
+        "reference_range_male": "0 - 12",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Antiphospholipid antibodies are present in 15-20% of all cases of deep vein thrombosis (blood clots) and in one-third of new strokes occurring in people under the age of 50. Antiphospholipid antibodies are a major cause of recurrent miscarriages and pregnancy complications when no other causes are found. Once the disease is diagnosed, adequate therapy in most cases can prevent the recurrence of the symptoms. APS is an autoimmune disease which can cause frequent clotting in arteries and veins and/or miscarriages. The clotting results from the presence of proteins in the blood called anti- phospholipid autoantibodies (commonly called aPL) formed against the person’s own tissues. These autoantibodies interfere with coagulation, leading to increased clot formation or thrombosis (in which blood flow stops due to a clot). The damage caused by this clotting can vary depending on the site of the clot. For instance, repeated small clots in the heart can cause heart valve thickening or damage, with the risk of releasing clots into blood (called an arterial embolism). aPL also may be associated with heart attacks in young people without any known cardiac risk factors. Blood clots in the arteries in the heart can lead to heart attacks, while blood clots in the arteries in the brain can result in strokes. Blood clots from aPL can occur anywhere in the circulation and can affect any organ in the body",
+    "report_extra_sections": {
+      "Reference Range": "<12 Negative 12-18 Equivocal >18 Positive"
+    }
+  },
+  {
+    "test_name": "Protein (Urine)",
+    "match_names": [
+      "Protein (Urine)",
+      "Urine",
+      "PROTEIN (URINE)",
+      "URINE"
+    ],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "Urinary Protein",
+        "unit": "mg/dl",
+        "method": "Spectrophotometry",
+        "reference_range_male": "0 - 25",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Aspergillus Fumigatus Specific IgG",
+    "match_names": [
+      "Aspergillus Fumigatus Specific IgG",
+      "ASPERGILLUS FUMIGATUS SPECIFIC IGG",
+      "ASPERGILLUS FUMIGATUS SPECIFIC"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ASPERGILLUS FUMIGATUS IgG",
+        "unit": "U/mL",
+        "method": "ELISA",
+        "reference_range_male": "0 - 8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Aspergillus organism has the ability to produce a wide spectrum of infections including Mycotoxicosis, allergic manifestations, localized non-invasive infection in normal host and invasive infection in the compromised host. Aspergillus fumigatus is the most common species associated with human diseases followed by Aspergillus flavus. Lung Aspergillosis includes Primary pulmonary aspergillosis, Acute invasive pulmonary disease, Aspergillus pseudotuberculosis, Chronic necrotizing pulmonary aspergillosis and Aspergilloma. All positive results should be confirmed by microbiologic and clinical evaluation. False positive results are commonly seen in children and in patients on antimicrobial therapy like Piperacillin-Tazobactum and Amoxicillin-Clavulanate.",
+    "report_extra_sections": {
+      "Reference Range": "<8.00 Negative 8-12 Equivocal >12.00 Positive"
+    }
+  },
+  {
+    "test_name": "ANCA - Myeloperoxidase (p-ANCA)",
+    "match_names": [
+      "ANCA - Myeloperoxidase (p-ANCA)",
+      "p-ANCA",
+      "ANCA - MYELOPEROXIDASE (P-ANCA)",
+      "P-ANCA",
+      "p ANCA",
+      "P ANCA"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "P-ANCA",
+        "unit": "U/mL",
+        "method": "ELISA",
+        "reference_range_male": "0 - 9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Anti-neutrophil cytoplasmic antibodies (ANCA) are detected in sera of patients with systemic vasculitis, Wegener’s granulomatosis, microscopic polyarteritis, and other small vessel vasculitis. Two types of ANCA are recognized: c-ANCA: Cytoplasmic staining pattern p-ANCA: Perinuclear staining pattern This test is used to detect autoantibodies against Myeloperoxidase (MPO) antigen. The MPO-EIA test is recommended to confirm Anti-MPO specificity because true ANA, as well as granulocyte-specific ANA, are known to occur concurrently, and immunofluorescence methods may not adequately make this distinction. Hence, a combination of Immunofluorescence & EIA methods is recommended for confirming the presence of MPO antibody / p-ANCA. MPO-ANCA shows a strong association with: Microscopic polyangiitis Rapidly progressive Glomerulonephritis To a certain extent, Churg-Strauss syndrome"
+  },
+  {
+    "test_name": "ANCA - Serine Proteinase (c-ANCA)",
+    "match_names": [
+      "ANCA - Serine Proteinase (c-ANCA)",
+      "c-ANCA",
+      "ANCA - SERINE PROTEINASE (C-ANCA)",
+      "C-ANCA",
+      "c ANCA",
+      "C ANCA"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANCA - Serine Proteinase (c-ANCA)",
+        "unit": "U/mL",
+        "method": "ELISA",
+        "reference_range_male": "0 - 3.5",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Anti-neutrophil cytoplasmic antibodies (ANCA) are detected in sera of patients with systemic vasculitis, Wegener’s granulomatosis, microscopic polyarteritis, and other small vessel vasculitis. Two types of ANCA are recognized: c-ANCA: Cytoplasmic staining pattern p-ANCA: Perinuclear staining pattern Presence of c-ANCA antibodies in patients with small vessel vasculitis strongly suggests the diagnosis of Wegener’s granulomatosis in 95% of cases during the active generalized stage of the disease, but a negative test result does not exclude the possibility of these disorders. c-ANCA disappears in the majority of patients when treated with corticosteroids, cyclophosphamides, or plasma exchange therapy. Reappearance of antibodies in these patients indicates recurrence."
+  },
+  {
+    "test_name": "HEPATITIS E ANTIBODY ( HEV), IgG",
+    "match_names": [
+      "HEPATITIS E ANTIBODY ( HEV), IgG",
+      "HEV",
+      "HEPATITIS E ANTIBODY ( HEV), IGG"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HEPATITIS E ANTIBODY ( HEV), IgG",
+        "unit": "Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "< 0.9 Negative 0.9-1. 1 Equivocal > 1.1 Positive"
+    }
+  },
+  {
+    "test_name": "HCV RNA PCR Quantitative",
+    "match_names": [
+      "HCV RNA PCR Quantitative",
+      "HCV RNA PCR QUANTITATIVE"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Hepatitis C Virus RNA Quantitative PCR",
+        "unit": "IU/mL",
+        "method": "Real Time PCR",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "<9.5 HCV RNA below the detection limit of the assay or not present >9.5 - 5000000 HCV RNA detected within the linear range of the assay >5000000 HCV RNA detected within the linear range of the assay This test can quantitate/detect Hepatitis C Virus RNA over the linear range 9.5 IU/mL to 5,000,000 IU/mL. However, this does not mean that lower or higher copies cannot be detected. The result of this test must always be correlated with the clinical status, history of the patient, and other relevant data, and should not be used alone for interpretation.",
+    "clinical_significance": "the Real-Time PCR machine. An internal control based on Taqman probes is amplified in the same reaction to monitor PCR inhibition.",
+    "report_extra_sections": {
+      "INTERPRETATION": "Result in IU/ mL",
+      "USES": "This test is intended for use in conjunction with clinical presentation and other markers as an aid in assessing viral response to antiviral treatment, as measured by changes in HCV RNA levels. HCV genotyping is recommended in positive cases of HCV RNA. Limitation of Assay: PCR is a highly sensitive technique; common reasons for paradoxical results include contamination during specimen collection, selection of inappropriate specimens, and inherent PCR inhibitors in the sample."
+    }
+  },
+  {
+    "test_name": "Fluid Routine Examination",
+    "match_names": [
+      "Fluid Routine Examination",
+      "FLUID ROUTINE EXAMINATION"
+    ],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "QUANTITY ML COLOUR SAMPLE TYPE",
+        "unit": "AFB STAIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "GRAM STAIN",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "OTHERS RBC'S LYMPHOCYTES",
+        "unit": "POLYMORPHS",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "%",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "% Total Leucocyte Count(TLC) CHLORIDES",
+        "unit": "mmol/L",
+        "method": "",
+        "reference_range_male": "110 - 135",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "PROTEINS",
+        "unit": "2.5EXUDATES",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "g/dl",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "GLUCOSE",
+        "unit": "mg/dl",
+        "method": "",
+        "reference_range_male": "70 - 100",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "SPECIFIC GRAVITY",
+        "unit": "",
+        "method": "",
+        "reference_range_male": ">1.020 : EXUDATES",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "PH",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "7 - 8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 7
+      }
+    ]
+  },
+  {
+    "test_name": "Endomysial Antibody IgA",
+    "match_names": [
+      "Endomysial Antibody IgA",
+      "ENDOMYSIAL ANTIBODY IGA"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Endomysial Antibody IgA",
+        "unit": "U/mL",
+        "method": "",
+        "reference_range_male": "0 - 150",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "factor v leiden",
+    "match_names": [
+      "factor v leiden",
+      "FACTOR V LEIDEN"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "factor v leiden",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Factor v leiden",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Factor V Leiden thrombophilia is an inherited disorder of blood clotting . Factor V Leiden is the name of a specific gene mutation that results in thrombophilia, which is an increased tendency to form abnormal blood clots that can block blood vessels. People with factor V Leiden thrombophilia have a higher than average risk of developing a type of blood clot called a deep venous thrombosis (DVT). DVTs occur most often in the legs, although they can also occur in other parts of the body, including the brain, eyes, liver, and kidneys. Factor V Leiden thrombophilia also increases the risk that clots will break away from their original site and travel through the bloodstream. These clots can lodge in the lungs, where they are known as . Although factor V Leiden thrombophilia increases the risk of blood clots, only about 10 percent of individuals with the factor V Leiden mutation ever develop abnormal clots. The factor V Leiden mutation is associated with a slightly increased risk of pregnancy loss (miscarriage). Women with this mutation are two to three times more likely to have multiple (recurrent) miscarriages or a pregnancy loss during the second or third trimester. Some research suggests that the factor V Leiden mutation may also increase the risk of other complications during pregnancy, including pregnancy-induced high blood pressure. slow fetal growth, and early separation of the placenta from the uterine wall (placental abruption). However, the association between the factor V Leiden mutation and these complications has not been confirmed. Most women with factor V Leiden thrombophilia have normal pregnancies."
+  },
+  {
+    "test_name": "Factor V",
+    "match_names": [
+      "Factor V",
+      "FACTOR V"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "Factor v",
+        "unit": "%",
+        "method": "",
+        "reference_range_male": "50 - 150",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Factor V deficiency is also known as Owren’s disease or parahemophilia. It’s a rare bleeding disorder that results in poor clotting after an injury or surgery. Factor V deficiency shouldn’t be confused with factor V Leiden mutation, a much more common condition that causes excessive blood clotting. Factor V, or proaccelerin, is a protein made in your liver that helps convert prothrombin into thrombin. This is an important step in the blood clotting process. If you don’t have enough factor V or if it doesn’t work properly, your blood may not clot effectively enough to stop you from bleeding. There are different levels of severity of factor V deficiency based on how little or how much factor V is available to the body. Factor V deficiency may also occur at the same time as factor VIII deficiency, producing more severe bleeding problems. The combination of factor V and factor VIII deficiencies is considered to be a separate disorder."
+  },
+  {
+    "test_name": "Quadruple Marker - Second",
+    "match_names": [
+      "Quadruple Marker - Second",
+      "QUADRUPLE MARKER - SECOND"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Non-pregnant females < 0.25 ng/mL MoM for Estriol(E3)",
+        "unit": "2.50",
+        "method": "Calculation",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "High Risk : > or = 2.50 Low Risk : <",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "Inhibin A",
+        "unit": "pg/mL",
+        "method": "",
+        "reference_range_male": "41.4 - 690 : 14 - 19 weeks",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "Mid Follicular Phase (-9 to -4)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "3.5 - 31.7",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "Late Follicular Phase (-3 to -1)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "9.8 - 90.3",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "Mid Cycle (Day 0)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "16.9 - 91.8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 8
+      },
+      {
+        "parameter_name": "Early Luteal (1 to 3)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "16.1 - 97.5",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 9
+      },
+      {
+        "parameter_name": "Mid Luteal (4 to 11)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "3.9 - 87.7",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 10
+      },
+      {
+        "parameter_name": "Late Luteal (12 to 14)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "2.7 - 47.1",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 11
+      },
+      {
+        "parameter_name": "IVF-Peak Levels",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "354.2 - 1690.0",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 12
+      },
+      {
+        "parameter_name": "PCOS-Ovulatory",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "Postmenopausal | Less than 6.9 | Normal Males | Less than 2.1 | MoM for Inhibin-A",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 13
+      }
+    ]
+  },
+  {
+    "test_name": "Anti-TPO antibodies",
+    "match_names": [
+      "Anti-TPO antibodies",
+      "ANTI-TPO ANTIBODIES"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANTI THYROID PEROXIDASE ANTIBODY;(ANTI TPO)",
+        "unit": "IU/mL",
+        "method": "CLIA",
+        "reference_range_male": "0 - 60",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "The thyroid antibody test is used to detect the hypothyroidism or hyperthyroidism condition. Hypothyroidism is referred to as an underactive thyroid gland, while hyperthyroidism is referred to as an overactive thyroid gland. The test is used for the following purposes- The test helps to detect Hashimoto's Thyroiditis, which leads to decreased thyroid hormone production. This helps to detect the condition called hyperthyroidism that may lead to Graves' Disease. High anti-TPO levels suggest an autoimmune cause for thyroid dysfunction, helping differentiate it from other causes like iodine deficiency. The test can be used to monitor the effectiveness of treatment for Hashimoto's disease. In some cases, anti-TPO antibodies may be associated with fertility issues in women. In some cases, anti-TPO antibodies may be associated with fertility issues in women. If you have a family history of thyroid problems, the test might be used to assess your risk. The thyroid anti-TPO test confirms whether you have already been treated for thyroid cancer. The test also helps identify hypothyroidism. It is a condition that occurs due to reduced thyroxine hormone synthesis. The test also helps assess the possible risk involved in the fetus in pregnant women with thyroid illness. The anti-TPO helps determine whether you have an autoimmune thyroid condition or a non-autoimmune goiter. Nevertheless, the test helps detect idiopathic myxedema. Although rare, it is an extreme form of hypothyroidism that occurs when the mucopolysaccharides accumulate in the skin and tissues, leading to swelling (edema). The anti-TPO test is done to diagnose an autoimmune condition affecting the thyroid. It is thyroid antibody testing, and you should get it done in the following circumstances: Unexplained reason for hyperthyroidism: A physical exam and a thyroid hormone test may confirm the presence of an overactive thyroid, which may indicate Graves’ disease. Additionally, ultrasound and radionuclide thyroid scans may also be performed to diagnose Graves’ disease. Subclinical hypothyroidism: The test also helps find out if they have high TSH and normal FT4 levels. Such conditions will lead to more severe hypothyroidism or remain subclinical without clear symptoms. Goiter: The Thyroid gland enlarges abnormally, even if your thyroid hormone levels are normal. Your healthcare provider may suggest testing for TPOAb. To monitor the treatment for thyroid cancer, The anti-TPO test may be suggested to monitor if the autoimmune thyroid diseases are progressing and the effectiveness of the treatment."
+  },
+  {
+    "test_name": "Bone marrow",
+    "match_names": [
+      "Bone marrow",
+      "BONE MARROW"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "C - 427/2024 SPECIMEN: BONE MARROW ASPIRATION GROSS: Received four unstained slides. MICROSCOPY:",
+        "unit": "Erythroid series - Within normallimits.",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Marrow smears are diluted with sinus blood hence microscopic examination ratio cannot be assessed.",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "IMPRESSION": "Normal bone marrow with mild shift to left Adv: Clinical correlation."
+    }
+  },
+  {
+    "test_name": "Gene Xpert (CB NAAT) CSF",
+    "match_names": [
+      "Gene Xpert (CB NAAT) CSF",
+      "CB NAAT",
+      "GENE XPERT (CB NAAT) CSF"
+    ],
+    "sample_type": "CSF",
+    "parameters": [
+      {
+        "parameter_name": "Mycobacterium Tuberculosis",
+        "unit": "",
+        "method": "Semi - Nested Real Time PCR",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Result Interpretation:",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "used drugs. Please seek assistance from the referring doctor for treatment of multidrug-resistant tuberculosis (MDR TB), which requires specialized management, including additional drug-susceptibility testing. If result is Rifampicin resistance positive and you have NOT previously taken TB treatment: This may indicate drug resistance but requires confirmation. Please seek a second test from an accredited laboratory to confirm the presence of multidrug-resistant tuberculosis (MDR TB), which requires specialized management. You are entitled to FREE TB drugs from specific government TB centers and hospitals. Details are available on www.ipaqt.org. Clinical Background: GeneXpert MTB/RIF is a rapid automated molecular test for diagnosing Mycobacterium tuberculosis (MTB) and resistance to rifampicin (RIF) in clinical specimens. It targets the rpoB gene (hot spot region), which is critical for identifying Rifampicin resistance mutations. MDR TB is defined as TB due to M. tuberculosis complex, resistant to both Isoniazid & Rifampicin. Rifampicin acts as a surrogate marker for MDR TB, as 90% of Rifampicin-resistant strains are also Isoniazid-resistant."
+  },
+  {
+    "test_name": "Anti Thyroglobulin Antibody (Anti-Tg)",
+    "match_names": [
+      "Anti Thyroglobulin Antibody (Anti-Tg)",
+      "Anti-Tg",
+      "ANTI THYROGLOBULIN ANTIBODY (ANTI-TG)",
+      "ANTI THYROGLOBULIN ANTIBODY",
+      "Anti Thyroglobulin Antibody (Anti-TG)",
+      "Anti-TG",
+      "Anti Tg",
+      "ANTI-TG",
+      "ANTI TG",
+      "Anti TG"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANTI THYROGLOBULIN ANTIBODIES",
+        "unit": "IU/ml",
+        "method": "CLIA",
+        "reference_range_male": "0 - 60",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Thyroglobulin (Tg) is a thyroid-specific glycoprotein (approximately 660 KDa) that serves as the source for thyroxine (T4) and triiodothyronine (T3) production within the lumen of thyroid follicles. For T4 and T3 release, Tg is reabsorbed into thyrocytes and proteolytically degraded, liberating T4 and T3 for secretion. Small amounts of intact Tg are secreted alongside T4 and T3 and are detectable in the serum of healthy individuals, with levels roughly paralleling thyroid size (0.5-1.0 ng/mL Tg per gram thyroid tissue, depending on thyroid-stimulating hormone [TSH] level). In situations of disordered thyroid growth (eg, goiter), increased thyroid activity (eg, Graves disease), or glandular destruction (eg, thyroiditis) larger amounts of Tg may be released into the circulation. Clinically, the main use of serum Tg measurements is in the follow-up of differentiated follicular cell-derived thyroid carcinoma. Because Tg is thyroid- specific, serum Tg concentrations should be undetectable, or very low, after the thyroid gland is removed during treatment for thyroid cancer. Current clinical guidelines consider a serum Tg of more than 1 ng/mL in an athyrotic individual as suspicious of possible residual or recurrent disease. To improve diagnostic accuracy, it is recommended that at least initially this measurement is obtained after TSH stimulation, either following thyroid hormone withdrawal, or after injection of recombinant human TSH. Most patients will have a relatively low risk of recurrence, and will thereafter only require unstimulated Tg measurement. If unstimulated (on thyroxine) serum Tg measurements are less than 0.1 to 0.2 ng/mL, the risk of disease is below 1%. Patients with higher Tg levels, who have no demonstrable remnant of thyroid tissue, might require additional testing, such as further stimulated Tg measurements, neck ultrasound, or isotope imaging. A stimulated Tg above 2 ng/mL is considered suspicious. The presence of anti-thyroglobulin autoantibodies (TgAb), which occur in 15% to 30% of thyroid cancer patients, could lead to misleading Tg results. In immunometric assays, the presence of TgAb can lead to false low measurement; whereas it might lead to false high results in competitive assays. Traditionally, there have been no reliable means to obtain accurate Tg measurements in patients with TgAb. However, recently, trypsin digestion of serum proteins, which cuts both antibodies and Tg into predictable fragments, has allowed accurate quantification of Tg in samples with antibody interferences through measurement of Tg-specific tryptic peptides by mass."
+  },
+  {
+    "test_name": "Varicella-Zoster Virus (Vzv) Chicken Pox-IgG,IgM",
+    "match_names": [
+      "Varicella-Zoster Virus (Vzv) Chicken Pox-IgG,IgM",
+      "Vzv",
+      "VARICELLA-ZOSTER VIRUS (VZV) CHICKEN POX-IGG,IGM",
+      "VARICELLA-ZOSTER VIRUS (VZV)",
+      "VZV",
+      "Varicella-Zoster Virus (VZV) Chicken Pox-IgG,IgM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "VARICELLA ZOSTER IgG",
+        "unit": "U/ml",
+        "method": "EIA",
+        "reference_range_male": "0.00 - 8.00",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "VARICELLA ZOSTER IgM",
+        "unit": "U/ml",
+        "method": "EIA",
+        "reference_range_male": "0.00 - 8.00",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "RUSETL IN U/mL REMARKS",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "8-12 Equivocal",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      }
+    ],
+    "clinical_significance": "Varicella-zoster virus (VZV), a herpes virus, causes 2 exanthematous (rash-associated) diseases, chickenpox and herpes zoster (shingles). Chickenpox is a highly contagious disease usually contracted during childhood and is characterized by a dermal vesiculopustular rash that develops in successive crops approximately 10 to 21 days following exposure.(1). Although primary infection results in immunity to subsequent exposure to chickenpox, the virus remains latent in the body, localized to the dorsal root or cranial nerve ganglia. Reactivation of latent infection manifests as herpes zoster. On reactivation, the virus migrates along neural pathways to the skin, producing a unilateral rash usually limited to a single dermatome. Reactivation occurs in older adults and in patients with impaired cellular immunity.(2) Several populations are at risk of suffering unusually severe reactions to VZV infections. The infection in pregnant women may spread through the placenta to the fetus causing congenital disease in the infant. Immunocompromised patients in hospitals may contract severe nosocomial infections from others who have active VZV infections are at risk for developing severe VZV-related complications, which include cutaneous disseminated disease and visceral organ involvement. (2,3). Therefore, serologic screening of direct health care providers (physicians, allied health care personnel) and individuals in high-risk groups is necessary to avoid uncontrolled spread of infection. While the clinical presentation of VZV infection is generally characteristic, serologic evaluation of patients with atypical and systemic infections is often required. For example, it is extremely important to serologically evaluate patients for the early detection of VZV infections in hospital settings. Nosocomial spread of VZV infection can be life-threatening to immunocompromised patients susceptible to infection"
+  },
+  {
+    "test_name": "Serum Acetylcholinesterase, Erythrocytes",
+    "match_names": [
+      "Serum Acetylcholinesterase, Erythrocytes",
+      "SERUM ACETYLCHOLINESTERASE, ERYTHROCYTES",
+      "SERUM ACETYLCHOLINESTERASE,"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Acetylcholinesterase, Erythrocytes",
+        "unit": "U/L",
+        "method": "",
+        "reference_range_male": "5320 - 12920",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Erythrocyte acetylcholinesterase (AChE) activity is measured to evaluate possible exposure to organophosphate insecticides. Organophosphates act by irreversible inhibition of AChE. Inhibition of AChE in humans causes various acute symptoms, including dizziness, nausea, difficulty breathing, and even death. The presence and severity of these symptoms depend, in part, on the degree of AChE depression. Occupational pesticide handlers are at an elevated risk for exposure to these chemicals through skin contact, inhalation, or accidental ingestion. Organophosphate intoxication can result from one or more high-exposure events or chronic lower-level exposure. Both serum and erythrocyte cholinesterase activity are inhibited by these insecticides, which are among the most commonly used pesticides in the United States. The half-life of serum cholinesterase (e.g., pseudocholinesterase) is about 8 days, while the half-life of AChE in erythrocytes is between 2 and 3 months. Therefore, erythrocyte AChE is an indicator of chronic and temporally distant exposures to organophosphates."
+  },
+  {
+    "test_name": "Aluminum",
+    "match_names": [
+      "Aluminum",
+      "ALUMINUM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Aluminium",
+        "unit": "mg",
+        "method": "ELISA",
+        "reference_range_male": "5 - 10",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Under normal physiologic conditions, the usual daily dietary intake of aluminum (5-10 mg) is completely eliminated. Excretion is accomplished by avid filtration of aluminum from the blood by the glomeruli of the kidney. Patients in renal failure (RF) lose the ability to clear aluminum and are candidates for aluminum toxicity. Many factors increase the incidence of aluminum toxicity in patients in RF: -Aluminum-laden dialysis water can expose dialysis patients to aluminum. -Aluminum-laden albumin can expose patients to an aluminum burden they cannot eliminate. -The dialysis process is not highly effective at eliminating aluminum. -Aluminum-based phosphate binder gels are administered orally to minimize phosphate accumulation; a small fraction of this aluminum may be absorbed and accumulated. If it is not removed by renal filtration, aluminum accumulates in the blood where it binds to proteins such as albumin and is rapidly distributed through the body. Aluminum overload leads to accumulation of aluminum at 2 sites: brain and bone. Brain deposition has been implicated as a cause of dialysis dementia. In bone, aluminum replaces calcium at the mineralization front, disrupting normal osteoid formation. Deposition of aluminum in bone also interrupts normal calcium exchange. The calcium in bone becomes unavailable for resorption back into blood under the physiologic control of parathyroid hormone (PTH) and results in secondary hyperparathyroidism. While PTH is typically quite elevated in RF, 2 different processes may occur: 1) High-turnover bone disease associated with high PTH (>150 pg/mL) and relatively low aluminum (<20 ng/mL), or 2) low-turnover bone disease with lower PTH (<50 pg/mL) and high aluminum (>60 ng/mL). Low-turnover bone disease indicates aluminum intoxication."
+  },
+  {
+    "test_name": "Hla Typing",
+    "match_names": [
+      "Hla Typing",
+      "HLA TYPING"
+    ],
+    "sample_type": "EDTA",
+    "parameters": []
+  },
+  {
+    "test_name": "Interleukin 6",
+    "match_names": [
+      "Interleukin 6",
+      "INTERLEUKIN 6"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "INTERLEUKIN 6",
+        "unit": "pg/mL",
+        "method": "CLIA",
+        "reference_range_male": "0 - 4.4",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Interleukin-6 (IL-6) is a pleiotropic cytokine with a wide range of functions. IL-6 production is rapidly induced in the course of acute inflammatory Reactions associated with injury, trauma, stress, infection, brain death, neoplasia, and other situations. Sequential measurements of IL-6 in serum or plasma of patient admitted to the ICU(INTENSIVE CARE UNIT) showed to be useful in evaluating the severity of SIRS (SYSTEMIC INFLAMMATORY RESPONSE SYNDROME), sepsis and septic shock and to predict the outcome of these patients. It is also useful as an early alarm marker for the detection of neonatal sepsis. IL-6 also plays a role in chronic inflammation e.g. Rheumatoid arthritis IL-6 values (pg/mL) observed on samples ICU patients with either a known or suspected infection. FOR COVID-19 IL-6 IS A PRO INFLAMMATORY CYTOKINE WHICH IS SIGNIFICANTLY INCREASED IN SOME PATIENTS OF COVID HAVE CYTOKINE STROM OCCURING BETWEEN 7TH OR 20TH DAY OF ILLNESS",
+    "clinical_significance": "Patient sample may contain heterophilic antibodies or mouse monoclonal antibodies that could react in immunoassays to give a falsely elevated or 1. depressed result. Results should always be interpreted in conjunction with the patient medical history, clinical presentation and other findings. 2. Patients receiving biotin therapy in high doses (>5mg/day) should not be tested for at least 8 hours after the last dose. 3. Interleukin-6 is a non specific marker associated with an inflammatory response and is not diagnostic for any specific disease or disease process 4. Test conducted on serum. 5."
+  },
+  {
+    "test_name": "C-Peptide (F)",
+    "match_names": [
+      "C-Peptide (F)",
+      "F",
+      "C-PEPTIDE (F)"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "C-PEPTIDE (F)",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "reference_range_male": "0.81 - 3.85",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "C-peptide (connecting peptide), a 31-amino-acid polypeptide, represents the midportion of the proinsulin molecule. Proinsulin resembles a hairpin structure, with an N-terminal and C-terminal, which correspond to the A and B chains of the mature insulin molecule, oriented parallel to each other and linked by disulfide bonds. The looped portion of the hairpin between the A and B chains is called C-peptide. During insulin secretion, C-peptide is enzymatically cleaved off and cosecreted in equimolar proportion with mature insulin molecules. Following secretion, insulin and C-peptide enter the portal circulation and are routed through the liver where at least 50% of the insulin binds to receptors, initiates specific hepatic actions (stimulation of hepatic glucose uptake and suppression of glycogenolysis, gluconeogenesis, and ketogenesis), and is subsequently degraded. Most of the insulin molecules that pass through the liver into the main circulation bind to peripheral insulin receptors, promoting glucose uptake, while the remaining molecules undergo renal elimination. Unlike insulin, C-peptide is subject to neither hepatic nor significant peripheral degradation but is mainly removed by the kidneys. As a result, C-peptide has a longer half-life than insulin (30-35 minutes versus 5-10 minutes), and the molar ratio of circulating insulin to circulating C-peptide is generally below 1, despite equimolar secretion. Until recently, C-peptide was thought to have no physiological function, but it now appears that there may be specific C-peptide cell-surface receptors (most likely belonging to the super-family of G- protein coupled receptors), which influence endothelial responsiveness and skeletal and renal blood flow. In most disease conditions associated with abnormal serum insulin levels, the changes in serum C-peptide levels parallel insulin-related alterations (insulin to C-peptide molar ratio < or =1). Both serum C-peptide and serum insulin levels are elevated in renal failure and in disease states that lead to augmented primary endogenous insulin secretion (eg, insulinoma, sulfonylurea intoxication). Both also may be raised in any disease states that cause secondary increases in endogenous insulin secretion mediated through insulin resistance, primarily obesity, glucose intolerance, and early type 2 diabetes mellitus (DM), as well as endocrine disorders associated with hypersecretion of insulin-antagonistic hormones (eg, Cushing syndrome, acromegaly). Failing insulin secretion in type 1 DM and longstanding type 2 DM is associated with corresponding reductions in serum C-peptide levels. Discordant serum insulin and serum C-peptide abnormalities are mainly observed in 2 situations: exogenous insulin administration and the presence of anti-insulin autoantibodies. Factitious hypoglycemia due to surreptitious insulin administration results in appropriate suppression of endogenous insulin and C-peptide secretion. At the same time, the peripherally administered insulin bypasses the hepatic first-pass metabolism. In these situations, insulin levels are elevated and C-peptide levels are decreased. In patients with insulin antibodies, insulin levels are increased because of the prolonged half-life of autoantibody-bound insulin. Some patients with anti-idiotypic anti-insulin autoantibodies experience episodic hypoglycemia caused by displacement of autoantibody-bound insulin."
+  },
+  {
+    "test_name": "C-Peptide (Pp)",
+    "match_names": [
+      "C-Peptide (Pp)",
+      "Pp",
+      "C-PEPTIDE (PP)",
+      "PP"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "C-PEPTIDE (PP)",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "reference_range_male": "1.2 - 8.6",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "C-peptide (connecting peptide), a 31-amino-acid polypeptide, represents the midportion of the proinsulin molecule. Proinsulin resembles a hairpin structure, with an N-terminal and C-terminal, which correspond to the A and B chains of the mature insulin molecule, oriented parallel to each other and linked by disulfide bonds. The looped portion of the hairpin between the A and B chains is called C-peptide. During insulin secretion, C-peptide is enzymatically cleaved off and cosecreted in equimolar proportion with mature insulin molecules. Following secretion, insulin and C-peptide enter the portal circulation and are routed through the liver where at least 50% of the insulin binds to receptors, initiates specific hepatic actions (stimulation of hepatic glucose uptake and suppression of glycogenolysis, gluconeogenesis, and ketogenesis), and is subsequently degraded. Most of the insulin molecules that pass through the liver into the main circulation bind to peripheral insulin receptors, promoting glucose uptake, while the remaining molecules undergo renal elimination. Unlike insulin, C-peptide is subject to neither hepatic nor significant peripheral degradation but is mainly removed by the kidneys. As a result, C-peptide has a longer half-life than insulin (30-35 minutes versus 5-10 minutes), and the molar ratio of circulating insulin to circulating C-peptide is generally below 1, despite equimolar secretion. Until recently, C-peptide was thought to have no physiological function, but it now appears that there may be specific C-peptide cell-surface receptors (most likely belonging to the super-family of G- protein coupled receptors), which influence endothelial responsiveness and skeletal and renal blood flow. In most disease conditions associated with abnormal serum insulin levels, the changes in serum C-peptide levels parallel insulin-related alterations (insulin to C-peptide molar ratio < or =1). Both serum C-peptide and serum insulin levels are elevated in renal failure and in disease states that lead to augmented primary endogenous insulin secretion (eg, insulinoma, sulfonylurea intoxication). Both also may be raised in any disease states that cause secondary increases in endogenous insulin secretion mediated through insulin resistance, primarily obesity, glucose intolerance, and early type 2 diabetes mellitus (DM), as well as endocrine disorders associated with hypersecretion of insulin-antagonistic hormones (eg, Cushing syndrome, acromegaly). Failing insulin secretion in type 1 DM and longstanding type 2 DM is associated with corresponding reductions in serum C-peptide levels. Discordant serum insulin and serum C-peptide abnormalities are mainly observed in 2 situations: exogenous insulin administration and the presence of anti-insulin autoantibodies. Factitious hypoglycemia due to surreptitious insulin administration results in appropriate suppression of endogenous insulin and C-peptide secretion. At the same time, the peripherally administered insulin bypasses the hepatic first-pass metabolism. In these situations, insulin levels are elevated and C-peptide levels are decreased. In patients with insulin antibodies, insulin levels are increased because of the prolonged half-life of autoantibody-bound insulin. Some patients with anti-idiotypic anti-insulin autoantibodies experience episodic hypoglycemia caused by displacement of autoantibody-bound insulin."
+  },
+  {
+    "test_name": "Skin Scraping For Fungal Examination",
+    "match_names": [
+      "Skin Scraping For Fungal Examination",
+      "SKIN SCRAPING FOR FUNGAL EXAMINATION",
+      "SKIN SCRAPING FOR FUNGAL",
+      "Skin scraping for Fungal examination"
+    ],
+    "sample_type": "MILK",
+    "parameters": [
+      {
+        "parameter_name": "FUNGAL EXAMINATION",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Mitochondrial Antibody (Ama)",
+    "match_names": [
+      "Mitochondrial Antibody (Ama)",
+      "Ama",
+      "MITOCHONDRIAL ANTIBODY (AMA)",
+      "AMA"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANTI MITOCHONDRIAL ANTIBODIES",
+        "unit": "Index",
+        "method": "EIA",
+        "reference_range_male": "0.0 - 0.80",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "The mitochondria create energy for the cells in your body to use. They’re critical to the normal functioning of all cells. Antimitochondrial antibodies (AMAs) are an example of an autoimmune response that occurs when the body turns against its own cells, tissues, and organs. When this happens, the immune system attacks the body as though it were an infection. The AMA test identifies elevated levels of these antibodies in your blood. The test is most often used to detect an autoimmune condition known as primary biliary cholangitis (PBC), previously known as primary biliary cirrhosis.",
+    "report_extra_sections": {
+      "Reference Range": "Negative : < 0.80 Borderline : 0.80 - 1.20 Positive : >= 1.20"
+    }
+  },
+  {
+    "test_name": "Double Marker - First Trimester",
+    "match_names": [
+      "Double Marker - First Trimester",
+      "DOUBLE MARKER - FIRST TRIMESTER"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "and higher multiples cannot be calculated.",
+        "unit": "(e.g,",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Upon receiving maternal serum screening results, all information used in the risk calculation should be reviewed for accuracy",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "maternal date of birth, demographics, sonographic information). if any information is incorrect, the laboratory should be contacted for a recalculation of the estimated risks."
+  },
+  {
+    "test_name": "Fungal Examination",
+    "match_names": [
+      "Fungal Examination",
+      "FUNGAL EXAMINATION"
+    ],
+    "sample_type": "SWAB",
+    "parameters": [
+      {
+        "parameter_name": "FUNGAL EXAMINATION",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Leshmania Antibodies (Kala Azar ) Rk - 39",
+    "match_names": [
+      "Leshmania Antibodies (Kala Azar ) Rk - 39",
+      "Kala Azar",
+      "LESHMANIA ANTIBODIES (KALA AZAR ) RK - 39",
+      "LESHMANIA ANTIBODIES (KALA AZAR )",
+      "KALA AZAR",
+      "Leshmania Antibodies (KALA AZAR ) RK - 39"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "RK - 39 Antibody",
+        "unit": "Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 1.2",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "rk39 test (popularly known as K39 test) is a rapid, non invasive test used for the diagnosis of visceral leishmaniasis (kala-azar). rK39 immunochromatographic tests, dipstick tests are easily available in endemic countries. By use of laboratory ELISA testing, circulating anti-K39, IgG is detectable in 95%- 100% of patients who have kala-azar, irrespective of geographic region."
+  },
+  {
+    "test_name": "Vitamin B 6",
+    "match_names": [
+      "Vitamin B 6",
+      "VITAMIN B 6"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Pyridoxal 5 phosphate (VITAMIN B6)",
+        "unit": "nmol/L",
+        "method": "Quantitative High Performance Liquid Chromatography",
+        "reference_range_male": "20 - 125",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Pyridoxal 5'-phosphate measured in a specimen collected following an 8 hour or overnight fast accurately indicates vitamin B6 nutritional status. Non- fasting specimen concentration reflects recent vitamin intake. This test was developed and its performance characteristics determined by ARUP Laboratories. It has not been cleared or approved by the US Food and Drug Administration. This test was performed in a CLIA certified laboratory and is intended for clinical purposes."
+    }
+  },
+  {
+    "test_name": "Allergy Veg Panal",
+    "match_names": [
+      "Allergy Veg Panal",
+      "ALLERGY VEG PANAL"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CURD",
+        "unit": "DAL URAD",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.13",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "0.05 FENUGREEK",
+        "unit": "GRAPES",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.33",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "0.33 HONEY",
+        "unit": "LEMON",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.13",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "0.1 MELON",
+        "unit": "MUSHROOM",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.06",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "0.33 OAT",
+        "unit": "PAPAYA",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.11",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "0.09 PISTA",
+        "unit": "RICE",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.23",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "0.02 SOYABEAN",
+        "unit": "STRAW BERRY",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.19",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "0.02 TAMARIND",
+        "unit": "TOMATOES",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.1",
+        "sort_order": 8
+      },
+      {
+        "parameter_name": "0.22 WALNUT",
+        "unit": "DAL MASOOR",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.12",
+        "sort_order": 9
+      },
+      {
+        "parameter_name": "0.18 DAL RAJMA",
+        "unit": "EGGS",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.05",
+        "sort_order": 10
+      },
+      {
+        "parameter_name": "0.17",
+        "unit": "0.09",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "GINGER",
+        "sort_order": 11
+      },
+      {
+        "parameter_name": "GUVAVA",
+        "unit": "KATHA",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.15",
+        "sort_order": 12
+      },
+      {
+        "parameter_name": "0.03 MAIZE",
+        "unit": "MILK",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.24",
+        "sort_order": 13
+      },
+      {
+        "parameter_name": "0.23 MUSTARD",
+        "unit": "ONION",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.08",
+        "sort_order": 14
+      },
+      {
+        "parameter_name": "0.02 PEAS",
+        "unit": "POTATO",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.07",
+        "sort_order": 15
+      },
+      {
+        "parameter_name": "0.08 SALT",
+        "unit": "SPINACH",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.11",
+        "sort_order": 16
+      },
+      {
+        "parameter_name": "0.2 SUGAR",
+        "unit": "TEA",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.24",
+        "sort_order": 17
+      },
+      {
+        "parameter_name": "0.11 VINEGAR",
+        "unit": "YEAST",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.2",
+        "sort_order": 18
+      }
+    ]
+  },
+  {
+    "test_name": "Aspergillus Antibody - IgG & IgM",
+    "match_names": [
+      "Aspergillus Antibody - IgG & IgM",
+      "ASPERGILLUS ANTIBODY - IGG & IGM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Aspergillus Antibody - IgG",
+        "unit": "U/mL",
+        "method": "ELISA",
+        "reference_range_male": "0 - 8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Aspergillus Antibody - IgM",
+        "unit": "U/mL",
+        "method": "ELISA",
+        "reference_range_male": "0 - 8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      }
+    ],
+    "report_comments": "Aspergillus organism has the ability to produce a wide spectrum of infections including Mycotoxicosis, allergic manifestations, localized non-invasive infection in normal host, and invasive infection in the compromised host. Aspergillus fumigatus is the most common species associated with human diseases, followed by Aspergillus flavus. Lung Aspergillosis includes Primary pulmonary aspergillosis, Acute invasive pulmonary disease, Aspergillus pseudotuberculosis, Chronic necrotizing pulmonary aspergillosis, and Aspergilloma. All positive results should be confirmed by microbiologic and clinical evaluation. False positive results are commonly seen in children and in patients on antimicrobial therapy like Piperacillin-Tazobactam and Amoxicillin- Clavulanate.",
+    "report_extra_sections": {
+      "Reference Range": "<8.00 Negative 8-12 Equivocal >12.00 Positive"
+    }
+  },
+  {
+    "test_name": "Erythropoietin (EPO)",
+    "match_names": [
+      "Erythropoietin (EPO)",
+      "EPO",
+      "ERYTHROPOIETIN (EPO)"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ERYTHROPOIETIN",
+        "unit": "4 - 27",
+        "method": "CLIA",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "mU/mL.",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "As the hematocrit is lowered by iron deficiency, aplastic or hemolytic anemia, the concentration of erythropoietin increases as shown in the graph below. In the absence of anemia, elevated concentrations are seen in renal tumors, as a manifestation of renal transplant rejection, and in secondary polycythemia. Low values may be observed in hemochromatosis. Decreased erythropoietin concentrations with an elevated hematocrit are observed in patients with polycythemia rubra vera, and with a decreased hematocrit in patients with HIV infection who are receiving AZT. Patients on AZT who have anemia and erythropoietin concentrations of less than or equal to 500 mU/ mL, may benefit from therapy with recombinant EPO (NEJM 322:1488-1493, 1990)."
+  },
+  {
+    "test_name": "Osmolality - Urine Random",
+    "match_names": [
+      "Osmolality - Urine Random",
+      "OSMOLALITY - URINE RANDOM"
+    ],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "OSMOLALITY",
+        "unit": "",
+        "method": "Freezing Point Depression",
+        "reference_range_male": "",
+        "sample_value": "mOsm/Kg H2O",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Osmolality is an index of the solute concentration. Urine osmolality is a measure of the concentration of osmotically active particles, principally sodium, chloride, potassium, and urea; glucose can contribute significantly to the osmolality when present in substantial amounts in urine. Urinary osmolality corresponds to urine specific gravity in nondisease states. The ability of the kidney to maintain both tonicity and water balance of the extracellular fluid can be evaluated by measuring the osmolality of the urine either routinely or under artificial conditions. More information concerning the state of renal water handling or abnormalities of urine dilution or concentration can be obtained if urinary osmolality is compared to serum osmolality and if urine electrolyte studies are performed. Normally, the ratio of urine osmolality to serum osmolality is 1.0 to 3.0, reflecting a wide range of urine osmolality.",
+    "report_extra_sections": {
+      "Reference Range": "0-11 months: 50-750 mOsm/kg > or =12 months: 150-1,150 mOsm/kg"
+    }
+  },
+  {
+    "test_name": "Deoxycortisol",
+    "match_names": [
+      "Deoxycortisol",
+      "DEOXYCORTISOL"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "11-Deoxycortisol",
+        "unit": "ng/dL",
+        "method": "",
+        "reference_range_male": "10 - 79",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Persons aged 18 years or younger: < 344 ng/dL Adults older than 18 years: 10-79 ng/dL Ranges decrease with age after puberty Serum reference range of 11-deoxycortisol after a single-dose overnight metapyrone test is >1700 ng/dL",
+      "INTERPRETATION": "In patients with suspected congenital adrenal hyperplasia (CAH), elevated 11-deoxycortisol levels indicate possible 11-beta-hydroxylase deficiency. Pharmacological blockade of 11-beta-hydroxylase with metyrapone normally stimulates a rise in 11-deoxycortisol levels. A subnormal rise in 11-deoxycortisol levels after a single-dose overnight metapyrone stimulation test is associated with causes of adrenal insufficiency, including the following: Primary adrenal insufficiency: Addison disease, adrenal adenoma, CAH Secondary adrenal insufficiency: Pituitary microadenoma, hypothalamic tumor, pituitary apoplexy, head trauma Tertiary adrenal insufficiency: Hypothalamic disease with decrease in corticotropin-releasing factor (CRF)"
+    }
+  },
+  {
+    "test_name": "Corticosterone",
+    "match_names": [
+      "Corticosterone",
+      "CORTICOSTERONE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Corticosterone",
+        "unit": "ng/dl",
+        "method": "CLIA",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "< or =18 years: 18-1,970 ng/dL >18 years: 53-1,560 ng/dL",
+      "USES": "Diagnosis of suspected 11-hydroxylase deficiency, including the differential diagnosis of 11 beta-hydroxylase 1 (CYP11B1) versus 11 beta-hydroxylase 2 (CYP11B2) deficiency, and the diagnosis of glucocorticoid-responsive hyperaldosteronism Evaluating congenital adrenal hyperplasia newborn screen-positive children, when elevations of 17-hydroxyprogesterone are only moderate, thereby suggesting possible 11-hydroxylase deficiency"
+    }
+  },
+  {
+    "test_name": "Tissue Transglutaminase Antibody ( Ttg-IgG)",
+    "match_names": [
+      "Tissue Transglutaminase Antibody ( Ttg-IgG)",
+      "Ttg-IgG",
+      "TISSUE TRANSGLUTAMINASE ANTIBODY ( TTG-IGG)",
+      "TISSUE TRANSGLUTAMINASE",
+      "Tissue Transglutaminase Antibody ( tTG-IgG)",
+      "tTG-IgG",
+      "Ttg IgG",
+      "TTG-IGG",
+      "TTG IGG",
+      "tTG IgG"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "TISSUE TRANSGLUTAMINASE ANTIBODY ( TTG- IGG)",
+        "unit": "U/ml",
+        "method": "ELISA",
+        "reference_range_male": "0 - 18",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Celiac disease (gluten-sensitive enteropathy, celiac sprue) results from an immune-mediated inflammatory process following ingestion of wheat, rye, or barley proteins in genetically susceptible individuals. The inflammation primarily affects the mucosa of the small intestine, leading to villous atrophy. Common gastrointestinal symptoms include abdominal pain, malabsorption, diarrhea, and constipation. Non-gastrointestinal manifestations include delayed puberty, short stature, iron deficiency, recurrent fetal loss, osteoporosis, chronic fatigue, recurrent aphthous stomatitis, dental enamel hypoplasia, and dermatitis herpetiformis. Neurological symptoms such as ataxia and peripheral neuropathy may also occur, along with an increased risk of non- Hodgkin lymphoma. Associated conditions include thyroiditis, type I diabetes mellitus, Down syndrome, and IgA deficiency. Celiac disease tends to run in families, with genetic susceptibility linked to specific HLA markers. Over 97% of individuals with celiac disease in the U.S. have DQ2 and/or DQ8 HLA markers, compared to 40% of the general population. A definitive diagnosis requires a jejunal biopsy demonstrating villous atrophy. Serologic and genetic tests are used to identify individuals at high risk, reducing unnecessary biopsies. Autoantibodies associated with celiac disease include endomysial, tissue transglutaminase (tTG), and deamidated gliadin antibodies. The IgA isotype usually predominates, but IgG isotypes may occur in IgA-deficient individuals. The most sensitive and specific tests are tTG and deamidated gliadin antibodies. Treatment involves maintaining a gluten-free diet. In most patients, this results in declining autoantibody levels, improved villous atrophy, and relief of symptoms."
+  },
+  {
+    "test_name": "Pyruvate",
+    "match_names": [
+      "Pyruvate",
+      "PYRUVATE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": []
+  },
+  {
+    "test_name": "Triple Marker - Second Trimester",
+    "match_names": [
+      "Triple Marker - Second Trimester",
+      "TRIPLE MARKER - SECOND TRIMESTER"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Triple Marker - Second Trimester",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "In twin pregnancies, the risk for Down syndrome is approximated using twin-adjusted medians. A specific risk for Trisomy 18",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "In twin pregnancies, the risk for Down syndrome is approximated using twin-adjusted medians. A specific risk for Trisomy 18 cannot be calculated. Therefore, results for Trisomy 18 are reported as either screen-negative or screen- positive. Risks for triplets and higher multiples cannot be calculated. Upon receiving maternal serum screening results, all information used in the risk calculation should be reviewed for accuracy (e.g, maternal date of birth, demographics, sonographic information). if any information is incorrect, the laboratory should be contacted for a recalculation of the estimated risks."
+  },
+  {
+    "test_name": "Mycobacterium Tb Pcr - Qualitative (Tissue)",
+    "match_names": [
+      "Mycobacterium Tb Pcr - Qualitative (Tissue)",
+      "Tissue",
+      "MYCOBACTERIUM TB PCR - QUALITATIVE (TISSUE)",
+      "MYCOBACTERIUM TB PCR -",
+      "Mycobacterium TB PCR - Qualitative (TISSUE)",
+      "TISSUE"
+    ],
+    "sample_type": "TISSUE",
+    "parameters": [
+      {
+        "parameter_name": "Mycobacterium Tuberculosis Complex PCR",
+        "unit": "",
+        "method": "Realtime Pcr",
+        "reference_range_male": "",
+        "sample_value": "Results",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Mycobacterium tuberculosis complex & Non tuberculosis mycobacteria – Non Detected Mycobacteria not detected in the sample provided. Mycobacterium tuberculosis complex Detected Infection likely with any of the following species – Mycobacterium tuberculosis, Mycobacterium africanum, Mycobacterium bovis, Mycobacterium bovis BCG, Mycobacterium microti, Mycobacterium canettii, Mycobacterium pinnipedii and Mycobacterium mungi. Non tuberculosis mycobacteria Detected Infection likely with mycobacterium other than tuberculosis complex. Methodology: MTB/NTM detection is based on amplification of region of IS6110 and MPB64 gene of Mycoplasma tuberculosis (TB) and ITS gene of Nontuberculosis mycobacteria (NTM) and for a region of partial sequence of the Paulownia tomentosa external transcribed spacer (Internal control).",
+    "clinical_significance": "Tuberculosis, or TB, is an infectious bacterial disease caused by Mycobacterium tuberculosis, which most commonly affects the lungs. It is transmitted from person to person via droplets from the throat and lungs of people with the active respiratory disease. The classic symptoms of active TB infection are a chronic cough with blood tinged sputum, fever, night sweats, and weight loss. Infection of other organs causes a wide range of symptoms. Recommendation: Positive PCR results should always be correlated with clinical status and history of the patient. A positive PCR finding in a symptomatic patient, irrespective of the findings on smear and/or culture, warrants active treatment for the Mycobacterium tuberculosis infection. This treatment should be instituted for the recommended length of time and should not be interrupted or discontinued before the entire period has been covered, in spite of symptomatic recovery being achieved partly early in the course of therapy."
+  },
+  {
+    "test_name": "Hepatitis B Surface Antigen (HBs Ag) CLIA",
+    "match_names": [
+      "Hepatitis B Surface Antigen (HBs Ag) CLIA",
+      "HBs Ag",
+      "HEPATITIS B SURFACE ANTIGEN (HBS AG) CLIA",
+      "HEPATITIS B SURFACE ANTIGEN (HBS",
+      "Hepatitis B surface antigen (HBs Ag) CLIA",
+      "HBS AG"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Hepatitis B surface antigen (HBs Ag) CLIA",
+        "unit": "IU/mL",
+        "method": "CLIA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Hepatitis B Virus ( HBV) is a member of the Hepadna virus family causing infections of the liver with extremely variable clinical features. Hepatitis B is transmitted primarily by body fluids especially serum and also spread effectively sexually and from mother to baby. In most individuals HBV hepatitis is self limiting, but 1-2% normal adolescents and adults develop Chronic Hepatitis. Frequency of chronic HBV infection is 5-10% in immunocompromised patients and 80% in neonates. The initial serological marker of acute infection is HBsAg which typically appears 2-3 months after infection and disappears 12-20 weeks after onset of symptoms. Persistence of HBsAg for more than six months indicates development of carrier state or Chronic liver disease"
+  },
+  {
+    "test_name": "GAD 65 Antibody , Serum",
+    "match_names": [
+      "GAD 65 Antibody , Serum",
+      "GAD 65 ANTIBODY , SERUM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "GAD - Antibody",
+        "unit": "IU/Ml",
+        "method": "",
+        "reference_range_male": "0 - 10",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Glutamic Acid Decarboxylase ( GAD) autoantibodies are detected in most newly diagnosed Type 1 A Diabetes patients and in about 80% of prediabetic first degree relatives of patients. Anti GAD are directed primarily at the GAD 65 isoform which is found mainly in pancreatic islet cells and in the central nervous system. Presence of GAD autoantibodies is also associated with Stiff man syndrome.",
+    "report_extra_sections": {
+      "USES": "To diagnose Insulin Dependent Diabetes mellitus ( IDDM) and differentiate from Type 2 Diabetes ( NIDDM) · To assess risk and predict onset of development of IDDM specially in first degree relatives · To assess risk of development of related endocrine disorders"
+    }
+  },
+  {
+    "test_name": "Vitamin A",
+    "match_names": [
+      "Vitamin A",
+      "VITAMIN A"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "VITAMIN A(RETINOL), SERUM",
+        "unit": "mg/L",
+        "method": "HPLC",
+        "reference_range_male": "0.3 - 0.6",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Vitamin A / Retinol is a fat-soluble vitamin essential for vision at low light intensities. It is needed to maintain certain specialized cell membranes, skeletal maturation, and to participate in the formation of light-sensitive rods in the retina. The deficiency is frequent in the poorer regions of the world and is a common cause of blindness due to corneal damage. Vitamin A deficiency is seen where the diet has lacked dairy produce and vegetables for a long time (nutritional) or in malabsorption syndromes. The earliest sign of Vitamin A deficiency is night blindness. Toxicity is produced by the intake of excessive vitamin A supplements, especially in children who ingest >6 mg/day of vitamin A and in adults who ingest >15 mg/day. It has also been noted in explorers who ate polar bear livers, which have exceptionally high levels of vitamin A.",
+    "report_extra_sections": {
+      "INTERPRETATION": "WHO criteria for Adults Levels of Vitamin A in mg/L Early deficiency 0.10 - 0.19 Manifest deficiency < 0.10 Toxic > 1.40"
+    }
+  },
+  {
+    "test_name": "Sodium 24hrs Urine",
+    "match_names": [
+      "Sodium 24hrs Urine",
+      "SODIUM 24HRS URINE"
+    ],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "Total Urine Volume mL / day SODIUM mEq/ day",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "150 - 300",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Cpk-Mb (Creatine Kinase Myocardial Band)",
+    "match_names": [
+      "Cpk-Mb (Creatine Kinase Myocardial Band)",
+      "Creatine Kinase Myocardial Band",
+      "CPK-MB (CREATINE KINASE MYOCARDIAL BAND)",
+      "CPK-MB (CREATINE KINASE",
+      "CPK-MB (creatine kinase myocardial band)",
+      "creatine kinase myocardial band",
+      "CREATINE KINASE MYOCARDIAL BAND"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CPK MB",
+        "unit": "U/L",
+        "method": "PHOTOMETRY",
+        "reference_range_male": "0 - 24",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Triglycerides",
+    "match_names": [
+      "Triglycerides",
+      "TRIGLYCERIDES"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Triglycerides",
+        "unit": "mg/dL",
+        "method": "GPO-TOPS",
+        "reference_range_male": "60 - 160",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Allergy Skin & Food Allergy",
+    "match_names": [
+      "Allergy Skin & Food Allergy",
+      "ALLERGY SKIN & FOOD ALLERGY"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "LATEX",
+        "unit": "LIME STONE",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.12",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "0.19 NYLON FIBERS",
+        "unit": "PERFUME",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.3",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "0.24 POLYESTER",
+        "unit": "SILK",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.32",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "0.26 SMOKING(TOBACCO)",
+        "unit": "SULFUR",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.34",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "0.24 YARN FIBRE",
+        "unit": "LEATHER",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.04",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "0.31 NICKEL",
+        "unit": "PAINTS",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.31",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "0.28 PLASTIC",
+        "unit": "POWDER",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.2",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "0.16 SMOKE",
+        "unit": "SOAP",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.15",
+        "sort_order": 8
+      }
+    ]
+  },
+  {
+    "test_name": "Tissue Transglutaminase Antibody ( Ttg-Iga)",
+    "match_names": [
+      "Tissue Transglutaminase Antibody ( Ttg-Iga)",
+      "Ttg-Iga",
+      "TISSUE TRANSGLUTAMINASE ANTIBODY ( TTG-IGA)",
+      "TISSUE TRANSGLUTAMINASE",
+      "Tissue Transglutaminase Antibody ( tTG-IgA)",
+      "tTG-IgA",
+      "Ttg Iga",
+      "TTG-IGA",
+      "TTG IGA",
+      "tTG IgA"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "TTG -IgA (Tissue Transglutaminase)",
+        "unit": "U/mL",
+        "method": "ELISA",
+        "reference_range_male": "0 - 18",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Is used for the quantitative detection of autoantibodies of IgA class directed against tissue transglutaminase (tTG) in human serum or plasma. 1. tTG is a calcium-dependent enzyme widely distributed in body fluids and tissues especially the gastrointestinal submucosa. tTG activity is increased in 2. the jejunal mucosa in Celiac disease/Gluten sensitive enteropathy, which is a chronic condition affecting genetically susceptible individuals. Untreated subjects may be asymptomatic or may suffer from failure to thrive, diarrhoea, gastrointestinal disorder anaemia, chronic fatigue or psychiatric 3. problems. . In conjunction with other tests it aids in the diagnosis of celiac disease. 4. IgA correlates with disease activity and is thus of paramount importance for diet monitoring. It may also help in detection of untreated subclinical cases. 5."
+    }
+  },
+  {
+    "test_name": "Rh Antibody Titer",
+    "match_names": [
+      "Rh Antibody Titer",
+      "RH ANTIBODY TITER"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Rh Antibody Titer",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Rh Antibody Titer",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Rh is an antigen. The full name for this antigen is Rhesus factor. If a pregnant woman with Rh-negative blood is pregnant with a baby (fetus) with Rh-positive blood, Rh sensitization may occur. The baby may have Rh- positive blood if the father has Rh-positive blood. Rh sensitization happens when the baby's blood mixes with the mother's blood during pregnancy or delivery. This causes the mother's immune system to make antibodies against the baby's red blood cells in future pregnancies. This antibody response is called Rh sensitization and, depending on when it happens, can destroy the red blood cells of the baby before or after it is born. If sensitization happens, a fetus or newborn can develop mild to severe problems (called Rh disease or erythroblastosis fetalis). In rare cases, if Rh disease is not treated, the fetus or newborn may die."
+    }
+  },
+  {
+    "test_name": "BLOOD C/S Anaerobic",
+    "match_names": [
+      "BLOOD C/S Anaerobic",
+      "BLOOD C/S ANAEROBIC"
+    ],
+    "sample_type": "SODIUM HEPARIN",
+    "parameters": [
+      {
+        "parameter_name": "Results",
+        "unit": "Colony count",
+        "method": "Disc Diffusion",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Incubation period",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "(++++) or (+++) : Maximum sensitivity (++) : Moderate sensitivity (+) : Minimum sensitivity (R) : Resistant"
+    }
+  },
+  {
+    "test_name": "24 Hours Urine Protein/Creatinine Ratio",
+    "match_names": [
+      "24 Hours Urine Protein/Creatinine Ratio",
+      "24 HOURS URINE PROTEIN/CREATININE RATIO",
+      "24 HOURS URINE PROTEIN/CREATININE",
+      "24 hours urine Protein/Creatinine Ratio"
+    ],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "Total volume",
+        "unit": "ML/day",
+        "method": "",
+        "reference_range_male": "250 - 2400",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Urine Creatinine",
+        "unit": "mg/dl",
+        "method": "Enzymatic",
+        "reference_range_male": "28 - 217",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "Urinary Protein",
+        "unit": "",
+        "method": "Spectrophotometry",
+        "reference_range_male": "0 - 15",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "Urinary Protein 24 Hours Urine",
+        "unit": "",
+        "method": "Calculated",
+        "reference_range_male": "0 - 150",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "Creatinine , 24 Hours Urine",
+        "unit": "",
+        "method": "CALCULATED",
+        "reference_range_male": "600 - 2400",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "Protein/Creatinine Ratio",
+        "unit": "",
+        "method": "CALCULATED",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Persistent protein in the urine suggests possible kidney damage or some other condition that requires additional testing to determine the cause.If slight to",
+        "sort_order": 6
+      }
+    ],
+    "clinical_significance": "has become undetectable.When there is a large amount of protein in the first sample, repeat testing will be ordered. If increased urine protein levels are observed in follow-up specimens, then a 24-hour urine protein may be ordered along with certain blood tests. The dipstick method primarily measures the protein albumin; if follow-up, repeat urine samples are positive, a 24-hour urine test also may be ordered to obtain more detailed information. A negative test result means there is no increased amount of protein in the urine at the time of testing. Protein detected in a random urine sample may be temporary due to an infection, medication, vigorous exercise, pregnancy, diet, cold exposure, or emotional or physical stress. Testing should be repeated after these conditions have been resolved.Protein in the urine can also be a warning sign of a serious condition and usually warrants further investigation. Typically, three positive urine samples over some time without other significant symptoms will often be followed up with additional tests, including a 24-hour urine test."
+  },
+  {
+    "test_name": "Alpha Fetoprotein(AFP), FLUID",
+    "match_names": [
+      "Alpha Fetoprotein(AFP), FLUID",
+      "AFP",
+      "ALPHA FETOPROTEIN(AFP), FLUID"
+    ],
+    "sample_type": "CSF",
+    "parameters": [
+      {
+        "parameter_name": "AFP (ALPHA FETOPROTEIN), TUMOR MARKER,",
+        "unit": "FLUID)",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Amniotic fluid AFP (AFAFP) levels peak at about 13 weeks of gestation, after which they decline rapidly until 22 weeks of gestation and then show a gradual decline until term. In Open Neural Tube defects, AFP leaks directly into the amniotic fluid causing unexpectedly high levels. Certain fetal abnormalities like Congenital renal disease and Esophageal atresia also show high AFAFP levels."
+  },
+  {
+    "test_name": "Alpha Fetoprotein (AFP), SERUM",
+    "match_names": [
+      "Alpha Fetoprotein (AFP), SERUM",
+      "AFP",
+      "ALPHA FETOPROTEIN (AFP), SERUM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "AFP (ALPHA FETOPROTEIN), SERUM)",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "reference_range_male": "0 - 8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": "This test is not recommended to screen cancers in the general population. 1. False negative/positive results are observed in patients receiving mouse monoclonal antibodies for diagnosis or therapy. 2. Use of AFP as a tumor marker is not recommended in pregnant females. 3. AFP values, regardless of levels, should not be interpreted as absolute evidence for the presence or absence of disease. All values should be 4. correlated with clinical findings and results of other investigations. Clinical Use Useful for determining prognosis and monitoring therapy for Hepatocellular carcinoma. Elevated AFP and serum bilirubin levels in these patients are associated with shorter survival time. An aid in the management of Germ cell (Non-Seminomatous) tumors. Measurement of AFP levels in combination with HCG levels is useful in classifying and staging Germ cell tumors. To predict tumor recurrence/presence of residual tumor. Increased Levels Germ cell (Non-Seminomatous) tumors Primary hepatocellular carcinoma (70%) Teratocarcinoma Gastrointestinal tract cancers with or without liver metastasis Benign hepatic conditions like Acute Viral Hepatitis, Chronic active hepatitis, and Cirrhosis Ataxia telangiectasia"
+  },
+  {
+    "test_name": "HLA-B27 PCR (Qualitative)",
+    "match_names": [
+      "HLA-B27 PCR (Qualitative)",
+      "Qualitative",
+      "HLA-B27 PCR (QUALITATIVE)",
+      "QUALITATIVE"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "HLA-B27 PCR",
+        "unit": "",
+        "method": "Real Time PCR",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": "HLA-B27 Real Time PCR Kit is a test for qualitative analysis of detection of HLA-B27 antigen expressions present on cell surfaces. HLA-B27 is a major histocompatibility complex (MHC) class I molecule. MHC class I molecules are cell-surface glycoprotein’s that are expressed on most nucleated human cells and platelets. The presence of HLA-B27 antigen is strongly associated with ankylosing spondylitis (AS), a chronic inflammatory disease of the axial musculoskeletal system and a few other rheumatic disorders (Reiter’s syndrome, acute anterior uveitis, and inflammatory bowel disease). HLA- B27 testing is routinely used to screen for AS patients."
+  },
+  {
+    "test_name": "Ca19.9 - Pancreatic Cancer Marker",
+    "match_names": [
+      "Ca19.9 - Pancreatic Cancer Marker",
+      "CA19.9 - PANCREATIC CANCER MARKER",
+      "CA19.9 - PANCREATIC CANCER",
+      "CA19.9 - Pancreatic Cancer Marker"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CA 19.9; PANCREATIC CANCER MARKER",
+        "unit": "U/mL",
+        "method": "CLIA",
+        "reference_range_male": "0 - 37",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "CA 19-9 can be elevated as a result of pancreatic cancer and other cancers of the digestive system. It can also be increased by non-cancerous conditions such as scarring of the liver. Because it may be affected by multiple conditions, CA 19-9 testing is not used as the only test to make a diagnosis. Instead, CA 19-9 measurements are usually combined with the results of other tests, such as imaging and biopsy, to diagnose cancer or other diseases. Evaluating cancer treatment:For people who have already been diagnosed with cancer, periodic monitoring of CA 19-9 can help doctors evaluate how the cancer is responding to treatment. In patients with pancreatic cancer, for example, a CA 19-9 level will generally be taken after diagnosis. This is referred to as a baseline measurement and can be compared to future levels taken during or after treatment."
+  },
+  {
+    "test_name": "Carcino embryonic antigen (CEA)",
+    "match_names": [
+      "Carcino embryonic antigen (CEA)",
+      "CEA",
+      "CARCINO EMBRYONIC ANTIGEN (CEA)"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CARCINO EMBRYONIC ANTIGEN",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "reference_range_male": "0 - 5",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "This test is not recommended for cancer screening in the general population. 2. False negative / positive results are observed in patients receiving mouse monoclonal antibodies for diagnosis or therapy. 3. Patients with confirmed carcinoma may show normal pre-treatment CEA levels. Hence this assay, regardless of level, should not be interpreted as absolute evidence for the presence or absence of malignant disease. The assay value should be used in conjunction with findings from clinical evaluation and other diagnostic procedures. 4. Persistently elevated CEA levels are usually indicative of progressive malignant disease and poor therapeutic response",
+    "report_extra_sections": {
+      "Reference Range": "Non Smokers <3. 0 Smokers <5. 0"
+    }
+  },
+  {
+    "test_name": "Drugs Allergy",
+    "match_names": [
+      "Drugs Allergy",
+      "DRUGS ALLERGY"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "DRUGS AMOXICILLIN",
+        "unit": "ARTICAIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.18",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "0.24 BRUFEN",
+        "unit": "CIPROFLOXACIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.24",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "0.19 DICLOFENAC",
+        "unit": "EPINEPHRINE",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.27",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "0.19 INSULIN (HUMAN)",
+        "unit": "METAMIZOL",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.29",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "0.05 NORFLOXACIN",
+        "unit": "OXACILLIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.2",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "0.19 PENICILLIN",
+        "unit": "PIROXICAM",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.15",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "0.15 STREPTOMYCIN",
+        "unit": "TETRACYCLINE",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.11",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "0.11 THEOPHILLINE",
+        "unit": "TRIMETHROPRIM",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.17",
+        "sort_order": 8
+      },
+      {
+        "parameter_name": "0.08 AMPICILLIN",
+        "unit": "ASPIRIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.05",
+        "sort_order": 9
+      },
+      {
+        "parameter_name": "0.15 CEPHALOSPORIN",
+        "unit": "CLOXACILLIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.02",
+        "sort_order": 10
+      },
+      {
+        "parameter_name": "0.11 DOXYCYCLIN",
+        "unit": "ERYTHROMYCIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.1",
+        "sort_order": 11
+      },
+      {
+        "parameter_name": "0.22 KETOPROFEN",
+        "unit": "NIMESULIDE",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.21",
+        "sort_order": 12
+      },
+      {
+        "parameter_name": "0.16 OFLOXACIN",
+        "unit": "PARACETAMOL",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.33",
+        "sort_order": 13
+      },
+      {
+        "parameter_name": "0.2 PHENYLBUTAZONE",
+        "unit": "PROCAIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.05",
+        "sort_order": 14
+      },
+      {
+        "parameter_name": "0.3 SULPHA",
+        "unit": "TETRAZINE",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.3",
+        "sort_order": 15
+      },
+      {
+        "parameter_name": "0.06 TINIDAZOLE",
+        "unit": "XYLOCAIN",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "0.25",
+        "sort_order": 16
+      }
+    ]
+  },
+  {
+    "test_name": "Mycobacterium Tb Pcr - Qualitative (Menstruation Blood)",
+    "match_names": [
+      "Mycobacterium Tb Pcr - Qualitative (Menstruation Blood)",
+      "Menstruation Blood",
+      "MYCOBACTERIUM TB PCR - QUALITATIVE (MENSTRUATION BLOOD)",
+      "MYCOBACTERIUM TB PCR -",
+      "Mycobacterium TB PCR - Qualitative (menstruation BLOOD)",
+      "menstruation BLOOD",
+      "MENSTRUATION BLOOD"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Mycobacterium tuberculosis complex (MTB)",
+        "unit": "",
+        "method": "Realtime PCR",
+        "reference_range_male": "",
+        "sample_value": "Results",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Mycobacterium tuberculosis complex & Non tuberculosis mycobacteria – Non Detected Mycobacteria not detected in the sample provided. Mycobacterium tuberculosis complex Detected Infection likely with any of the following species – Mycobacterium tuberculosis, Mycobacterium africanum, Mycobacterium bovis, Mycobacterium bovis BCG, Mycobacterium microti, Mycobacterium canettii, Mycobacterium pinnipedii, and Mycobacterium mungi. Non tuberculosis mycobacteria Detected Infection likely with mycobacterium other than tuberculosis complex. Methodology: MTB/NTM detection is based on amplification of the region of IS6110 and MPB64 gene of Mycoplasma tuberculosis (TB) and ITS gene of Nontuberculosis mycobacteria (NTM) and for a region of partial sequence of the Paulownia tomentosa external transcribed spacer (Internal control).",
+    "clinical_significance": "Tuberculosis, or TB, is an infectious bacterial disease caused by Mycobacterium tuberculosis, which most commonly affects the lungs. It is transmitted from person to person via droplets from the throat and lungs of people with the active respiratory disease. The classic symptoms of active TB infection are a chronic cough with blood-tinged sputum, fever, night sweats, and weight loss. Infection of other organs causes a wide range of symptoms. Recommendation: Positive PCR results should always be correlated with the clinical status and history of the patient. A positive PCR finding in a symptomatic patient, irrespective of the findings on smear and/or culture, warrants active treatment for the Mycobacterium tuberculosis infection. This treatment should be instituted for the recommended length of time and should not be interrupted or discontinued before the entire period has been covered, despite symptomatic recovery being achieved partly early in the course of therapy."
+  },
+  {
+    "test_name": "Afb C/S (Tissue)",
+    "match_names": [
+      "Afb C/S (Tissue)",
+      "Tissue",
+      "AFB C/S (TISSUE)",
+      "TISSUE"
+    ],
+    "sample_type": "TISSUE",
+    "parameters": [
+      {
+        "parameter_name": "Sample Type : Preliminary Z-N Stain Report :",
+        "unit": "2nd Week Result :",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "1st Week Result :",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "3rd Week Result :",
+        "unit": "5th Week Report :",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "4th Week Result :",
+        "sort_order": 2
+      }
+    ]
+  },
+  {
+    "test_name": "Afb C/S (Pus) 42 Day",
+    "match_names": [
+      "Afb C/S (Pus) 42 Day",
+      "Pus",
+      "AFB C/S (PUS) 42 DAY",
+      "PUS"
+    ],
+    "sample_type": "PUS",
+    "parameters": [
+      {
+        "parameter_name": "Sample Type Preliminary Z-N Stain Report",
+        "unit": "2nd Week Result",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "1st Week Result",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "3rd Week Result",
+        "unit": "5th Week Result",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "4th Week Result",
+        "sort_order": 2
+      }
+    ]
+  },
+  {
+    "test_name": "Sputum Afb Culture For Att",
+    "match_names": [
+      "Sputum Afb Culture For Att",
+      "SPUTUM AFB CULTURE FOR ATT"
+    ],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "Sample Type : AFB Culture (VersaTREK) Method",
+        "unit": "2nd Week Result",
+        "method": "VersaTREK Automated Culture System",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "1st Week Result",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "3rd Week Result",
+        "unit": "5th Week Report",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "4th Week Result",
+        "sort_order": 2
+      }
+    ]
+  },
+  {
+    "test_name": "Sputum C/S",
+    "match_names": [
+      "Sputum C/S",
+      "SPUTUM C/S"
+    ],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "Results",
+        "unit": "Colony count",
+        "method": "Disc Diffusion",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Incubation period",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "REMARKS : Condition which can cause a false negative Cultures :",
+        "unit": "2. Anaerobic bacteria.",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "1. Patient is on Antibiotics.",
+        "sort_order": 2
+      }
+    ],
+    "clinical_significance": "3. Fastidious aerobic bacteria which are not able to grow on routine culture media. 4. Besides all these factors, at least in 25-40 % of cases there is on direct correlation between in vivo clinincal pictures and in-vitro culture result.",
+    "report_extra_sections": {
+      "INTERPRETATION": "(++++) or (+++) : maximum sensitivity (++) : moderate sensitivity (+) : minimum sensitivity (R) : resistant"
+    }
+  },
+  {
+    "test_name": "Asca Iga (Anti Saccharomyces Cerevisiae Antibody)",
+    "match_names": [
+      "Asca Iga (Anti Saccharomyces Cerevisiae Antibody)",
+      "Anti Saccharomyces Cerevisiae Antibody",
+      "ASCA IGA (ANTI SACCHAROMYCES CEREVISIAE ANTIBODY)",
+      "ASCA IGA (ANTI SACCHAROMYCES",
+      "ASCA IgA (ANTI SACCHAROMYCES CEREVISIAE ANTIBODY)",
+      "ANTI SACCHAROMYCES CEREVISIAE ANTIBODY"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ASCA (ANTI SACCHAROMYCES CEREVISIAE) ANTIBODY, IgA, SERUM",
+        "unit": "",
+        "method": "EIA",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": ": 1. False positivity is seen due to the presence of immune complexes or other immunoglobulin aggregates in the sample. 2. Negative ASCA result does not rule out the possibility of Crohn’s disease. 3. Presence of both IgG & IgA ASCA antibodies increases the specificity to nearly 100% for Crohn’s disease.",
+    "report_comments": "Most common forms of Inflammatory Bowel Disease (IBD) are Ulcerative colitis and Crohn’s disease, both of which produce inflammation of the small and large intestines. Crohn’s disease affects the entire digestive tract, producing ulcers that extend deep into the intestinal wall. Patients with IBD have shown the presence of antibodies (ASCA & ANCA) in serum that help distinguish between Ulcerative colitis and Crohn’s disease. ASCA antibodies are more prevalent in Crohn’s disease, whereas Ulcerative colitis shows the presence of Neutrophil-specific antibodies (ANCA). Approximately 55% of patients with Crohn’s disease have measurable IgA/IgG ASCA antibodies that react with the cell wall of Saccharomyces cerevisiae strain. The presence of both IgG & IgA ASCA antibodies increases the specificity to nearly 100% for Crohn’s disease.",
+    "report_extra_sections": {
+      "INTERPRETATION": "RESULT IN UNITS REMARKS 0-20 Negative result indicating no ASCA antibody detected. 20.1-24.9 Equivocal result. Retesting advised. >=25 Positive result indicating the presence of ASCA antibody. Possibility of Crohn’s disease is likely."
+    }
+  },
+  {
+    "test_name": "Asca IgG (Anti Saccharomyces Cerevisiae Antibody)",
+    "match_names": [
+      "Asca IgG (Anti Saccharomyces Cerevisiae Antibody)",
+      "Anti Saccharomyces Cerevisiae Antibody",
+      "ASCA IGG (ANTI SACCHAROMYCES CEREVISIAE ANTIBODY)",
+      "ASCA IGG (ANTI SACCHAROMYCES",
+      "ASCA IgG (ANTI SACCHAROMYCES CEREVISIAE ANTIBODY)",
+      "ANTI SACCHAROMYCES CEREVISIAE ANTIBODY"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ASCA IGG",
+        "unit": "",
+        "method": "EIA",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "RESULT IN UNITS REMARKS 0-20 Negative result indicating no ASCA antibody detected. 20.1-24.9 Equivocal result. Retesting advised. >=25 Positive result indicating the presence of ASCA antibody. Possibility of Crohn’s disease is likely.",
+      "INTERPRETATION": "1. False positivity is seen due to the presence of immune complexes or other immunoglobulin aggregates in the sample. 2. Negative ASCA result does not rule out the possibility of Crohn’s disease. 3. Presence of both IgG & IgA ASCA antibodies increases the specificity to nearly 100% for Crohn’s disease."
+    }
+  },
+  {
+    "test_name": "Antimog (Myelin Oligodendrocyte Glycoprotein)",
+    "match_names": [
+      "Antimog (Myelin Oligodendrocyte Glycoprotein)",
+      "Myelin Oligodendrocyte Glycoprotein",
+      "ANTIMOG (MYELIN OLIGODENDROCYTE GLYCOPROTEIN)",
+      "ANTIMOG (MYELIN OLIGODENDROCYTE",
+      "MYELIN OLIGODENDROCYTE GLYCOPROTEIN"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Anti-MOG (MYELIN OLIGODENDROCYTE GLYCOPROTEIN) ANTIBODY, SERUM *",
+        "unit": "",
+        "method": "(Cell based assay, IFA)",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": "1. Autoimmune reactivity is not by itself diagnostic and must be correlated with other laboratory and clinical findings. 2. Test conducted on 1:10 diluted serum. 3. Antigen substrate - transfected cells of EU-90.",
+    "report_comments": "NMO (Neuromyelitis optica) is a chronic autoimmune disease of the CNS with different manifestations (NMO spectrum disease; NMOSD). Antibodies against the water channel aquaporin-4, which is expressed on astrocytes, are established biomarkers for NMOSD and are detectable in 60% to 90% of patients. In 7.4% of cases, however, antibodies against MOG are also produced. In NMOSD patients who are anti-aquaporin-4 negative, MOG antibodies occur in 21.1% of sera. Determination of autoantibodies against MOG is especially relevant for the diagnosis of acquired demyelinating diseases of the CNS, particularly in children, and NMO in adults. 30%-40% of patients with inflammatory demyelinating disease of the CNS show antibodies against MOG at disease onset."
+  },
+  {
+    "test_name": "Androgen Index",
+    "match_names": [
+      "Androgen Index",
+      "ANDROGEN INDEX"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "TESTOSTERONE, TOTAL",
+        "unit": "ng/dL",
+        "method": "CLIA",
+        "reference_range_male": "164 - 753",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Sex Hormone Binding Globulin (SHBG)",
+        "unit": "nmol/L",
+        "method": "CLIA",
+        "reference_range_male": "10 - 57",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "ANDROGEN INDEX",
+        "unit": "",
+        "method": "Calculated",
+        "reference_range_male": "",
+        "sample_value": "-",
+        "sort_order": 3
+      }
+    ]
+  },
+  {
+    "test_name": "Absolute Neutrophil Count",
+    "match_names": [
+      "Absolute Neutrophil Count",
+      "ABSOLUTE NEUTROPHIL COUNT"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "ABSOLUTE NEUTROPHIL COUNT, WHOLE BLOOD",
+        "unit": "2 - 7",
+        "method": "Electrical Impedance, VCS",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "thou/mm3",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Absolute Lymphocyte Count",
+    "match_names": [
+      "Absolute Lymphocyte Count",
+      "ABSOLUTE LYMPHOCYTE COUNT"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "ABSOLUTE LYMPHOCYTE COUNT, WHOLE BLOOD",
+        "unit": "1.0 - 3.0",
+        "method": "Electrical Impedance, VCS",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "thou/mm3",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Absolute Basophil Count",
+    "match_names": [
+      "Absolute Basophil Count",
+      "ABSOLUTE BASOPHIL COUNT"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "ABSOLUTE BASOPHIL COUNT cells/cumm",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "0 - 100",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Basophils are a type of white blood cell. These cells are produced in your bone marrow. White blood cells are part of your immune system. They release special enzymes to help protect your body against viruses, bacteria, and other foreign invaders. A low basophil level is called basopenia. It can be caused by infections, severe allergies, or an overactive thyroid gland. An abnormally high basophil level is called basophilia. It can be a sign of chronic inflammation in your body. Or it can mean that a condition is causing too many white blood cells to be produced in your bone marrow."
+  },
+  {
+    "test_name": "Alcohol (Ethonol), URINE",
+    "match_names": [
+      "Alcohol (Ethonol), URINE",
+      "Ethonol",
+      "ALCOHOL (ETHONOL), URINE",
+      "ETHONOL"
+    ],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "ALCOHOL",
+        "unit": "mg/dl",
+        "method": "Alcohol Dehydrogenase",
+        "reference_range_male": "0 - 10",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "<10 | Negative",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "10-50 | Subclinical",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "| 30-120 | Mild Euphoria",
+        "unit": "",
+        "method": "",
+        "reference_range_male": ">400 | potentially lethal",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      }
+    ]
+  },
+  {
+    "test_name": "Faecal Calprotectin Or Fecal Calprotectin",
+    "match_names": [
+      "Faecal Calprotectin Or Fecal Calprotectin",
+      "FAECAL CALPROTECTIN OR FECAL CALPROTECTIN",
+      "FAECAL CALPROTECTIN OR FECAL"
+    ],
+    "sample_type": "STOOL",
+    "parameters": [
+      {
+        "parameter_name": "FECAL CALPROTECTIN",
+        "unit": "ug/g",
+        "method": "CLIA",
+        "reference_range_male": "0 - 50",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "The primary goal of this study will be to assess whether stool collected and frozen from anonymous screened unrelated donors can be as effective as stool freshly collected from recipient's parents when used in Fecal Microbial Transplant for the eradication of recurrent Clostridium difficile infections in children. In the current protocols, which are more than 90% effective, each child who is receiving a fecal transplant has to provide their own donor stool, usually from a parent or close relative. This requires considerable screening costs for each case and is logistically complicated as the donor must be present and must stool just prior to the transplant. The investigators hope to show that a small number of healthy donors can provide stool samples which can be frozen and banked and then thawed for use in numerous patients. The primary goal is to show that Clostridium difficile will be eradicated as effectively (Greater than 90% success) when using the stool from the frozen donors. The study will also evaluate the inflammatory response and intestinal microbiome in young children aged 1-3 years with Clostridium difficile infections to better predict which ones will respond to fecal transplantation and which ones have incidental infections. For this question the investigators will gather stool samples to check for lactoferrin, calprotectin, and alpha1antitrypsin, and 16s ribosomal RNA analysis in children before and after the fecal transplants. The goal is to see if there is an intestinal microbiome that predisposes some children to getting sick from Clostridium difficile versus just having it incidentally.",
+    "report_extra_sections": {
+      "INTERPRETATION": "RESULT in μg/g feces Remarks <50.00 Negative 50.00 - 120.00 Borderline >120.00 Positive"
+    }
+  },
+  {
+    "test_name": "Hepatitis B Envelope Antigen (Ahbe) - Total",
+    "match_names": [
+      "Hepatitis B Envelope Antigen (Ahbe) - Total",
+      "Ahbe",
+      "HEPATITIS B ENVELOPE ANTIGEN (AHBE) - TOTAL",
+      "HEPATITIS B ENVELOPE ANTIGEN",
+      "AHBE"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANTI HEPATITIS B ENVELOPE ANTIGEN (HBE) - TOTAL",
+        "unit": "Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": "1. Discrepant results may be observed in patients receiving mouse monoclonal antibodies for diagnosis or therapy. 2. For heparinized patients, draw specimen prior to heparin therapy as the presence of fibrin leads to erroneous results. 3. False negativity of about 15% in the USA and >50% in Asia, Africa & Southern Europe is observed in patients infected with HBV mutants where HBeAg is negative but HBV DNA is positive.",
+    "report_comments": "HBeAg is a marker of active HBV replication in the liver, indicating a highly infectious state. It appears within 1 week after the appearance of HBsAg and is found only when HBsAg is present. HBeAg appears early in the disease before biochemical changes and disappears after liver enzymes peak, which is usually after 3-6 weeks. Persistence for more than 20 weeks suggests progression to a chronic carrier state and possible chronic hepatitis. It is the best predictor of maternal infectivity (90%) to untreated neonates at the time of delivery.",
+    "report_extra_sections": {
+      "Reference Range": "Negative : <0.90 Borderline : 0.90 - 1.10 Positive : >1.10",
+      "USES": "· Indicator of highly infectious state · Predictor of maternal infectivity · Indicator of resolution of infection"
+    }
+  },
+  {
+    "test_name": "Microfilaria (Rapid)",
+    "match_names": [
+      "Microfilaria (Rapid)",
+      "Rapid",
+      "MICROFILARIA (RAPID)",
+      "RAPID"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Microfilaria (Rapid)",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "MICROFILARIA DETECTION (RAPID)",
+        "sort_order": 1
+      }
+    ],
+    "report_note": ": 1. This test indicates the presence or absence of W.bancrofti antigen in the sample. Absence of antigen does not exclude Filariasis caused by other nematode species 2. Test conducted on Whole blood.",
+    "report_comments": "There are three different filarial species that can cause lymphatic filariasis in humans. Most of the infections worldwide are caused by Wuchereria bancrofti. In Asia, the disease can also be caused by Brugia malayi and Brugia timori. The infection spreads from person to person by mosquito bites. The adult worm lives in the human lymph vessels, mates, and produces millions of microscopic worms, also known as microfilariae. Microfilariae circulate in the person’s blood and infect the mosquito when it bites a person who is infected. Microfilariae grow and develop in the mosquito. When the mosquito bites another person, the larval worms pass from the mosquito into the human skin, and travel to the lymph vessels. They grow into adult worms, a process that takes 6 months or more. An adult worm lives for about 5–7 years. The adult worms mate and release millions of microfilariae into the blood. People with microfilariae in their blood can serve as a source of infection to others."
+  },
+  {
+    "test_name": "Lead Test",
+    "match_names": [
+      "Lead Test",
+      "LEAD TEST"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "LEAD",
+        "unit": "ug/dL",
+        "method": "AAS",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Lead is the most ubiquitous toxic metal detectable in practically all phases of the inert environment and in all biological systems. Industrial exposure to lead is seen in industries manufacturing lead-containing paints & ceramic glazes, batteries, water pipes & ammunition. Major exposure of the general population is through food & water. Lead-containing toys & paints are a primary source of lead exposure in children. Centre for Disease Control (CDC) recommends universal screening of children from 6 months of age. Acute toxicity is uncommon as compared to chronic toxicity leading to intellectual deficit and lead- induced anemias in children.",
+    "report_extra_sections": {
+      "Reference Range": "Children <10 Adults <25 Acceptable for Industrial Exposure <50 Toxicity >100"
+    }
+  },
+  {
+    "test_name": "Skin scraping for Fungal C/S",
+    "match_names": [
+      "Skin scraping for Fungal C/S",
+      "SKIN SCRAPING FOR FUNGAL C/S"
+    ],
+    "sample_type": "SKIN SCRAPPINGS",
+    "parameters": [
+      {
+        "parameter_name": "Skin scraping for Fungal C/S",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Method: DISC. DIFFUSION",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "(++++) or (+++) : maximum sensitivity (++) : moderate sensitivity (+) : minimum sensitivity (R) : resistant"
+    }
+  },
+  {
+    "test_name": "Gene Xpert (CB NAAT) TISSUE",
+    "match_names": [
+      "Gene Xpert (CB NAAT) TISSUE",
+      "CB NAAT",
+      "GENE XPERT (CB NAAT) TISSUE"
+    ],
+    "sample_type": "TISSUE",
+    "parameters": [
+      {
+        "parameter_name": "Mycobacterium Tuberculosis Complex PCR",
+        "unit": "",
+        "method": "Semi - Nested Real Time PCR",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Result Interpretation: If result is TB negative: This indicates no tuberculosis (TB). However, if the clinical picture is strongly suggestive of TB, a repeat test can be suggested by your referring doctor. If result is TB positive and Rifampicin resistance negative: This indicates tuberculosis that can be treated with commonly used drugs. Please seek assistance from the referring doctor for treatment, as TB is a highly curable disease. If result is Rifampicin resistance positive and you have previously taken TB treatment: This indicates drug-resistant TB, which is difficult to treat with commonly used drugs. Please seek assistance from the referring doctor for treatment of multidrug-resistant tuberculosis (MDR TB), which requires specialized management, including additional drug-susceptibility testing. If result is Rifampicin resistance positive and you have NOT previously taken TB treatment: This may indicate drug resistance, but requires confirmation. Please seek a second test from an accredited laboratory to confirm the presence of multidrug-resistant tuberculosis (MDR TB), which requires specialized management. You are entitled to FREE TB drugs from specific government TB centers and hospitals. Details are available on www.ipaqt.org. Clinical Background: GeneXpert MTB/RIF is a rapid automated molecular test for diagnosing Mycobacterium tuberculosis (MTB) and resistance to rifampicin (RIF) in clinical specimens. It targets the rpoB gene (hot spot region), which is critical for identifying Rifampicin resistance mutations. MDR TB is defined as TB due to M. tuberculosis complex, resistant to both Isoniazid and Rifampicin. Rifampicin acts as a surrogate marker for MDR TB, as 90% of Rifampicin-resistant strains are also Isoniazid-resistant."
+  },
+  {
+    "test_name": "Antithrombin III",
+    "match_names": [
+      "Antithrombin III",
+      "ANTITHROMBIN III"
+    ],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "Antithrombin III",
+        "unit": "%",
+        "method": "Latex Immunoassay (LIA)",
+        "reference_range_male": "80 - 120",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Antithrombin is a member of the serine protease inhibitor (serpin) superfamily. It is the principal plasma anticoagulant serpin mediating inactivation of serine protease procoagulant enzymes, chiefly thrombin and coagulation factors Xa and IXa.(1) Heparin and certain other naturally occurring glycosaminoglycans markedly enhance antithrombin's anticoagulant activity (approximately 1,000-fold) by providing a template to catalyze formation of covalently bonded, inactive complexes of serine protease and antithrombin that are subsequently cleared from circulation. Antithrombin is the mediator of heparin's anticoagulant activity. The antithrombin gene on chromosome 1 encodes a glycoprotein of approximately 58,000 molecular weight that is synthesized in the liver and is present in a relatively high plasma concentration (approximately 2.3 mcmol/L). The biological half-life of antithrombin is 2 to 3 days. Hereditary antithrombin deficiency, a relatively rare, autosomal dominant disorder, produces a thrombotic diathesis (thrombophilia). Individuals with hereditary antithrombin deficiency are usually heterozygous with plasma antithrombin activity results of approximately 40% to 70%. These patients primarily manifest with venous thromboembolism (deep vein thrombosis and pulmonary embolism), with the potential of development as early as adolescence or younger adulthood. More than 100 different mutations have been identified throughout the gene, producing either the more common type I defects (low antithrombin activity and antigen) or the rarer type II defects (dysfunctional protein with low activity and normal antigen).(2) Homozygous antithrombin deficiency appears to be incompatible with life. The incidence of hereditary antithrombin deficiency is approximately 1:2,000 to 1:3,000 in general populations, although minor deficiency (antithrombin activity =70% to 75%) may be more frequent (approximately 1:350 to 1:650). In populations with venous thrombophilia, approximately 1% to 2% have antithrombin deficiency. Among the recognized hereditary thrombophilic disorders (including deficiencies of proteins C and S, as well as activated protein C: APC-resistance [factor V Leiden mutation]), antithrombin deficiency may have the highest phenotypic penetrance (greater risk of venous thromboembolism). Arterial thrombosis (eg, stroke, myocardial infarction) has occasionally been reported in association with hereditary antithrombin deficiency. Hereditary deficiency of antithrombin activity can also occur because of defective glycosylation of this protein in individuals with carbohydrate-deficient glycoprotein syndromes (CDGS).(3) Antithrombin activity assessment may be useful as an adjunct in the diagnosis and management of CDGS."
+  },
+  {
+    "test_name": "Semen C/S",
+    "match_names": [
+      "Semen C/S",
+      "SEMEN C/S"
+    ],
+    "sample_type": "SEMEN",
+    "parameters": [
+      {
+        "parameter_name": "Semen C/S",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "sample_value": "Method: DISC. DIFFUSION",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Proof of a urinary tract infection requires the demonstration that the potential pathogen is present in freshly voided Urine in numbers greater than those likely to result from contamination from ureteral meatus and its environs. This number, taken to indicate significant bacteriuria is >1,00,000/ml. Highly colony counts in serial specimens from same patient also indicate significant bacteriuria. ASBU: Asymptomatic bacteriuria occurs in small number of healthy people and most people do not need treatment except for those at risk of kidney infections such as Diabetes, infected kidney stones, kidney transplant, older age, pregnancy, vesico – ureteral reflux."
+    }
+  },
+  {
+    "test_name": "Vaginal Swab C/S",
+    "match_names": [
+      "Vaginal Swab C/S",
+      "VAGINAL SWAB C/S"
+    ],
+    "sample_type": "SWAB",
+    "parameters": [],
+    "clinical_significance": "3. Fastidious aerobic bacteria which are not able to grow on routine culture media. 4. Besides all these factors, at least in 25-40 % of cases there is on direct correlation between in vivo clinincal pictures and in-vitro culture result.",
+    "report_extra_sections": {
+      "INTERPRETATION": "(++++) or (+++) : maximum sensitivity (++) : moderate sensitivity (+) : minimum sensitivity (R) : resistant"
+    }
+  },
+  {
+    "test_name": "Tissue Transglutaminase Antibody ( Ttg-IgM)",
+    "match_names": [
+      "Tissue Transglutaminase Antibody ( Ttg-IgM)",
+      "Ttg-IgM",
+      "TISSUE TRANSGLUTAMINASE ANTIBODY ( TTG-IGM)",
+      "TISSUE TRANSGLUTAMINASE",
+      "Tissue Transglutaminase Antibody ( tTG-IgM)",
+      "tTG-IgM",
+      "Ttg IgM",
+      "TTG-IGM",
+      "TTG IGM",
+      "tTG IgM"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Tissue Transglutaminase Antibody - IgM",
+        "unit": "Normal Range:",
+        "method": "-",
+        "reference_range_male": "< 20.0 : Negative",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "U/mL",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Presence of the tissue transglutaminase (tTG) IgM antibody is associated with glutensensitive enteropathies such as celiac disease and dermatitis herpetiformis. tTG IgM antibody concentrations greater than 30 U/mL usually correlate with results of duodenal biopsies consistent with a diagnosis of celiac disease. For antibody concentrations greater or equal to 4 U/mL but less than or equal to 30 U/mL, additional testing for endomysial (EMA) IgA concentrations may improve the positive predictive value for disease."
+  },
+  {
+    "test_name": "Widal Test (Tube Test)",
+    "match_names": [
+      "Widal Test (Tube Test)",
+      "Tube Test",
+      "WIDAL TEST (TUBE TEST)",
+      "TUBE TEST"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Salmonella typhi O (TO)",
+        "unit": "",
+        "method": "Tube Agglutination",
+        "reference_range_male": "< 1 : 80 NEGATIVE",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Salmonella typhi H (TH)",
+        "unit": "",
+        "method": "Tube Agglutination",
+        "reference_range_male": "< 1 : 80 NEGATIVE",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "Salmonella paratyphi A, H (AH)",
+        "unit": "",
+        "method": "Tube Agglutination",
+        "reference_range_male": "< 1 : 80 NEGATIVE",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "Salmonella paratyphi B, H (BH)",
+        "unit": "",
+        "method": "Tube Agglutination",
+        "reference_range_male": "< 1 : 80 NEGATIVE",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
+        "sort_order": 4
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "* The sample which shows the titre of above 1:80 for O agglutinations and above 1:160 for H agglutination should be considered as clinically significant (active infection). * Demonstration of 4-fold rise between the two is diagnostic. * H agglutination is more reliable than O agglutinin. Limitations : * It is a presumptive serological test for enteric fever. * In low typhoid endemic areas, weak and delayed O and H antibody responses limit the usefulness of the Widal test. * The Widal test should be interpreted in the light of baseline titers in a healthy local population"
+    }
+  },
+  {
+    "test_name": "Afb C/S (Any Fluid)",
+    "match_names": [
+      "Afb C/S (Any Fluid)",
+      "Any Fluid",
+      "AFB C/S (ANY FLUID)",
+      "ANY FLUID"
+    ],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "Sample Type Preliminary Z-N Stain Report",
+        "unit": "2nd Week Result",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "1st Week Result",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "3rd Week Result",
+        "unit": "5th Week Report",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "4th Week Result",
+        "sort_order": 2
+      }
+    ]
+  }
+]

@@ -66,50 +66,81 @@ def _is_usable_parameter_name(name: str) -> bool:
     return True
 
 
-def find_test_by_names(names: list[str], catalog: list[Test] | None = None) -> Test | None:
+def _alias_token_match(alias_norm: str, name_norm: str) -> bool:
+    """True when alias and catalog name refer to the same assay (token-safe)."""
+    if not alias_norm or not name_norm:
+        return False
+    if alias_norm == name_norm:
+        return True
+    ta = {t for t in alias_norm.split() if t}
+    tb = {t for t in name_norm.split() if t}
+    if not ta or not tb:
+        return False
+    # One name's tokens fully contained in the other (ANTI CCP ⊂ full Anti-CCP title)
+    if ta <= tb or tb <= ta:
+        return True
+    shared = {t for t in (ta & tb) if len(t) >= 4}
+    if len(shared) >= 2:
+        return True
+    return False
+
+
+def find_all_tests_by_names(names: list[str], catalog: list[Test] | None = None) -> list[Test]:
+    """Return catalog tests matching aliases.
+
+    Short codes (ALP, CRP, AEC…) only match exact name/short_name/code.
+    Longer aliases may also match by token containment either way.
+    """
     cleaned = [n.strip() for n in names if (n or '').strip()]
+    cleaned = [n for n in cleaned if not re.search(r'\b(jhon|john)\s+doe\b', n, re.I)]
     if not cleaned:
-        return None
+        return []
 
     if catalog is None:
-        for name in cleaned:
-            hit = Test.objects.filter(name__iexact=name).first()
-            if hit:
-                return hit
-
-        for name in cleaned:
-            hit = Test.objects.filter(name__icontains=name).first()
-            if hit:
-                return hit
-
         catalog = list(Test.objects.all().only('id', 'name', 'short_name', 'test_code'))
 
-    lower_exact = { (t.name or '').strip().lower(): t for t in catalog if (t.name or '').strip() }
+    norms = {_norm(n) for n in cleaned if _norm(n)}
+    short_norms = {n for n in norms if len(n) < 8}
+    long_norms = {n for n in norms if len(n) >= 8}
+    hits: dict[int, Test] = {}
+
+    lower_exact = {(t.name or '').strip().lower(): t for t in catalog if (t.name or '').strip()}
     for name in cleaned:
         hit = lower_exact.get(name.lower())
         if hit:
-            return hit
+            hits[hit.id] = hit
 
-    for name in cleaned:
-        needle = name.lower()
-        for test in catalog:
-            if needle and needle in (test.name or '').lower():
-                return test
-
-    norms = {_norm(n) for n in cleaned}
-    indexed: list[tuple[Test, set[str], str]] = []
     for test in catalog:
         candidates = {_norm(test.name), _norm(test.short_name), _norm(test.test_code)}
-        indexed.append((test, candidates, _norm(test.name)))
-
-    for test, candidates, name_norm in indexed:
+        candidates.discard('')
+        name_norm = _norm(test.name)
+        # Exact normalized equality against name / short_name / code
         if candidates & norms:
-            return test
-    for test, _candidates, name_norm in indexed:
-        for n in norms:
-            if n and (n in name_norm or name_norm in n):
-                return test
-    return None
+            hits[test.id] = test
+            continue
+        matched = False
+        for n in long_norms:
+            if _alias_token_match(n, name_norm) or any(_alias_token_match(n, c) for c in candidates):
+                hits[test.id] = test
+                matched = True
+                break
+        if matched:
+            continue
+        # Short codes: exact candidate / name equality only
+        for n in short_norms:
+            if n and (name_norm == n or n in candidates):
+                hits[test.id] = test
+                break
+    return list(hits.values())
+
+
+def find_test_by_names(names: list[str], catalog: list[Test] | None = None) -> Test | None:
+    hits = find_all_tests_by_names(names, catalog=catalog)
+    if not hits:
+        return None
+    # Prefer the longest/most specific catalog name when multiple match.
+    hits.sort(key=lambda t: len((t.name or '').strip()), reverse=True)
+    return hits[0]
 
 
 def load_report_detail_rows(path: Path | None = None) -> list[dict]:
@@ -169,9 +200,9 @@ def import_report_details(
         if test_name and test_name not in match_names:
             match_names.insert(0, test_name)
 
-        test = find_test_by_names(match_names, catalog=catalog)
+        targets = find_all_tests_by_names(match_names, catalog=catalog)
         created_this = False
-        if not test:
+        if not targets:
             if not create_missing or not test_name:
                 unmatched.append(test_name or '(missing test_name)')
                 continue
@@ -187,6 +218,7 @@ def import_report_details(
             )
             catalog.append(test)
             params_by_test[test.id] = {}
+            targets = [test]
             created_this = True
             created_tests += 1
 
@@ -198,134 +230,147 @@ def import_report_details(
         if not isinstance(extra, dict):
             extra = {}
 
+        # Collapse duplicate parameter names within one report row (last wins).
+        deduped: dict[str, tuple[int, dict]] = {}
+        for index, param in enumerate(row.get('parameters') or [], start=1):
+            pname = (param.get('parameter_name') or '').strip()[:200]
+            if not pname or not _is_usable_parameter_name(pname):
+                continue
+            deduped[pname] = (index, param)
+
         if dry_run:
             if not created_this:
-                updated_tests += 1
-            imported.append({
-                'test_name': test.name,
-                'action': 'update_test',
-                'parameters': len(row.get('parameters') or []),
-            })
-        else:
-            with transaction.atomic():
-                dirty = []
-                if sample_type and sample_type != (test.sample_type or ''):
-                    test.sample_type = sample_type
-                    dirty.append('sample_type')
-                if report_note != (test.report_note or ''):
-                    test.report_note = report_note
-                    dirty.append('report_note')
-                if report_comments != (test.report_comments or ''):
-                    test.report_comments = report_comments
-                    dirty.append('report_comments')
-                if clinical_significance != (test.clinical_significance or ''):
-                    test.clinical_significance = clinical_significance
-                    dirty.append('clinical_significance')
-                if extra != (test.report_extra_sections or {}):
-                    test.report_extra_sections = extra
-                    dirty.append('report_extra_sections')
-                if dirty and not created_this:
-                    test.save(update_fields=[*dirty])
-                    updated_tests += 1
-                elif dirty and created_this:
-                    test.save(update_fields=[*dirty])
-
-                param_count = 0
-                keep_names = set()
-                existing_map = params_by_test.setdefault(test.id, {})
-                # Collapse duplicate parameter names within one report row (last wins).
-                deduped: dict[str, tuple[int, dict]] = {}
-                for index, param in enumerate(row.get('parameters') or [], start=1):
-                    pname = (param.get('parameter_name') or '').strip()[:200]
-                    if not pname or not _is_usable_parameter_name(pname):
-                        continue
-                    deduped[pname] = (index, param)
-
-                to_bulk_update: list[TestParameter] = []
-                to_create: list[TestParameter] = []
-                seen_update_ids: set[int] = set()
-                for pname, (index, param) in deduped.items():
-                    keep_names.add(pname)
-                    incoming = {
-                        'unit': _clean_field(param.get('unit'), 50),
-                        'method': _clean_field(param.get('method'), 100),
-                        'reference_range_male': _clean_field(param.get('reference_range_male'), 100),
-                        'reference_range_female': _clean_field(param.get('reference_range_female'), 100),
-                        'reference_range_child': _clean_field(param.get('reference_range_child'), 100),
-                        'sample_value': _clean_field(param.get('sample_value'), 50),
-                        'sort_order': int(param.get('sort_order') or index),
-                        'is_active': True,
-                    }
-                    existing = existing_map.get(pname)
-                    if existing:
-                        # Do not wipe real unit/range/method with blank PDF placeholders.
-                        for key in (
-                            'unit',
-                            'method',
-                            'reference_range_male',
-                            'reference_range_female',
-                            'reference_range_child',
-                            'sample_value',
-                        ):
-                            new_val = incoming[key]
-                            old_val = (getattr(existing, key) or '').strip()
-                            setattr(existing, key, new_val if new_val else old_val)
-                        existing.sort_order = incoming['sort_order']
-                        existing.is_active = True
-                        if existing.id not in seen_update_ids:
-                            to_bulk_update.append(existing)
-                            seen_update_ids.add(existing.id)
-                            updated_params += 1
-                    else:
-                        obj = TestParameter(test=test, parameter_name=pname, **incoming)
-                        to_create.append(obj)
-                        created_params += 1
-                    param_count += 1
-
-                if to_create:
-                    created_objs = TestParameter.objects.bulk_create(
-                        to_create,
-                        batch_size=100,
-                        ignore_conflicts=True,
-                    )
-                    # Re-load any that already existed or were just inserted.
-                    created_names = [obj.parameter_name for obj in to_create]
-                    for obj in TestParameter.objects.filter(test=test, parameter_name__in=created_names):
-                        existing_map[obj.parameter_name] = obj
-                if to_bulk_update:
-                    TestParameter.objects.bulk_update(
-                        to_bulk_update,
-                        [
-                            'unit',
-                            'method',
-                            'reference_range_male',
-                            'reference_range_female',
-                            'reference_range_child',
-                            'sample_value',
-                            'sort_order',
-                            'is_active',
-                        ],
-                        batch_size=100,
-                    )
-
-                # Drop stub / obsolete rows (e.g. panel name used as sole parameter).
-                if keep_names:
-                    obsolete_ids = [
-                        p.id for name, p in existing_map.items()
-                        if name not in keep_names and p.is_active
-                    ]
-                    if obsolete_ids:
-                        TestParameter.objects.filter(id__in=obsolete_ids).update(is_active=False)
-                        for name, p in existing_map.items():
-                            if name not in keep_names:
-                                p.is_active = False
-
+                updated_tests += len(targets)
+            for test in targets:
                 imported.append({
-                    'test_id': test.id,
                     'test_name': test.name,
-                    'action': 'created' if created_this else 'updated',
-                    'parameters': param_count,
+                    'action': 'update_test',
+                    'parameters': len(deduped),
                 })
+        else:
+            for target_index, test in enumerate(targets):
+                with transaction.atomic():
+                    dirty = []
+                    if sample_type and sample_type != (test.sample_type or ''):
+                        test.sample_type = sample_type
+                        dirty.append('sample_type')
+                    if report_note and report_note != (test.report_note or ''):
+                        test.report_note = report_note
+                        dirty.append('report_note')
+                    if report_comments and report_comments != (test.report_comments or ''):
+                        test.report_comments = report_comments
+                        dirty.append('report_comments')
+                    if clinical_significance and clinical_significance != (test.clinical_significance or ''):
+                        test.clinical_significance = clinical_significance
+                        dirty.append('clinical_significance')
+                    if extra and extra != (test.report_extra_sections or {}):
+                        test.report_extra_sections = extra
+                        dirty.append('report_extra_sections')
+                    if dirty:
+                        test.save(update_fields=[*dirty])
+                        if not (created_this and target_index == 0):
+                            updated_tests += 1
+
+                    param_count = 0
+                    keep_names = set()
+                    existing_map = params_by_test.setdefault(test.id, {})
+
+                    to_bulk_update: list[TestParameter] = []
+                    to_create: list[TestParameter] = []
+                    seen_update_ids: set[int] = set()
+                    for pname, (index, param) in deduped.items():
+                        keep_names.add(pname)
+                        incoming = {
+                            'unit': _clean_field(param.get('unit'), 50),
+                            'method': _clean_field(param.get('method'), 100),
+                            'reference_range_male': _clean_field(param.get('reference_range_male'), 100),
+                            'reference_range_female': _clean_field(param.get('reference_range_female'), 100),
+                            'reference_range_child': _clean_field(param.get('reference_range_child'), 100),
+                            'sample_value': _clean_field(param.get('sample_value'), 50),
+                            'sort_order': int(param.get('sort_order') or index),
+                            'is_active': True,
+                        }
+                        existing = existing_map.get(pname)
+                        # Also reuse a single empty stub param (common for short-name catalog rows).
+                        if not existing:
+                            stubs = [
+                                p for p in existing_map.values()
+                                if p.is_active and not _param_is_real(p)
+                            ]
+                            if len(stubs) == 1 and len(deduped) == 1:
+                                existing = stubs[0]
+                                # Rename stub only when target name is free.
+                                if pname not in existing_map:
+                                    existing.parameter_name = pname
+                                    existing_map[pname] = existing
+                        if existing:
+                            for key in (
+                                'unit',
+                                'method',
+                                'reference_range_male',
+                                'reference_range_female',
+                                'reference_range_child',
+                                'sample_value',
+                            ):
+                                new_val = incoming[key]
+                                old_val = (getattr(existing, key) or '').strip()
+                                setattr(existing, key, new_val if new_val else old_val)
+                            existing.sort_order = incoming['sort_order']
+                            existing.is_active = True
+                            if existing.id not in seen_update_ids:
+                                to_bulk_update.append(existing)
+                                seen_update_ids.add(existing.id)
+                                updated_params += 1
+                        else:
+                            obj = TestParameter(test=test, parameter_name=pname, **incoming)
+                            to_create.append(obj)
+                            created_params += 1
+                        param_count += 1
+
+                    if to_create:
+                        TestParameter.objects.bulk_create(
+                            to_create,
+                            batch_size=100,
+                            ignore_conflicts=True,
+                        )
+                        created_names = [obj.parameter_name for obj in to_create]
+                        for obj in TestParameter.objects.filter(test=test, parameter_name__in=created_names):
+                            existing_map[obj.parameter_name] = obj
+                    if to_bulk_update:
+                        TestParameter.objects.bulk_update(
+                            to_bulk_update,
+                            [
+                                'unit',
+                                'method',
+                                'reference_range_male',
+                                'reference_range_female',
+                                'reference_range_child',
+                                'sample_value',
+                                'sort_order',
+                                'is_active',
+                                'parameter_name',
+                            ],
+                            batch_size=100,
+                        )
+
+                    # Deactivate empty stubs once real params exist; keep other real params.
+                    if keep_names:
+                        obsolete_ids = [
+                            p.id for name, p in existing_map.items()
+                            if name not in keep_names and p.is_active and not _param_is_real(p)
+                        ]
+                        if obsolete_ids:
+                            TestParameter.objects.filter(id__in=obsolete_ids).update(is_active=False)
+                            for name, p in list(existing_map.items()):
+                                if name not in keep_names and not _param_is_real(p):
+                                    p.is_active = False
+
+                    imported.append({
+                        'test_id': test.id,
+                        'test_name': test.name,
+                        'action': 'created' if created_this and target_index == 0 else 'updated',
+                        'parameters': param_count,
+                    })
 
             if row_index % 25 == 0 or row_index == len(rows):
                 print(

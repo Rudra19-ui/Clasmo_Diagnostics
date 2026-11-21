@@ -2,9 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
-import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
-import { ADMIN_ROLES } from '../../utils/roles';
 
 function toApiDate(value) {
   if (!value) return '';
@@ -27,14 +25,11 @@ function formatWhen(value) {
 }
 
 export default function ScanLog() {
-  const { user } = useAuth();
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
   const [zones, setZones] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
-  const showAllZones = ADMIN_ROLES.includes(user?.role);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -71,11 +66,6 @@ export default function ScanLog() {
           </ul>
         </nav>
         <h2 className="page-heading">Scan Log</h2>
-        <p className="portfolio-intro">
-          {showAllZones
-            ? 'QR / barcode scan history for every zone, shown in separate sections.'
-            : `QR / barcode scan history for ${user?.zone_name || 'your zone'}.`}
-        </p>
 
         <section className="franchise-module-panel">
           <div className="franchise-report-filters">

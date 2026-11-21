@@ -172,11 +172,6 @@ export default function TestCancellation() {
             </ul>
           </nav>
           <h2 className="page-heading">Test Cancellation</h2>
-          <p className="portfolio-intro">
-            {isFranchise
-              ? 'Cancellations on your patient entries (with reason) appear here. Only your bookings are shown.'
-              : 'Search by barcode or patient name, cancel tests with a reason. The franchise who created the booking will see it in their Test Cancellation list.'}
-          </p>
         </header>
 
         {canCancel && (

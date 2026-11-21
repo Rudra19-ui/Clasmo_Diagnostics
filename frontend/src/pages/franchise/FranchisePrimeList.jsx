@@ -76,8 +76,6 @@ export default function FranchisePrimeList() {
         </div>
 
         <p className="portfolio-intro">
-          All Prime accounts under your Supreme login.
-          {' '}
           <Link to="/franchise/create-prime">Create Prime</Link>
           {' · '}
           <Link to="/franchise/prime-credits">Prime Credits</Link>

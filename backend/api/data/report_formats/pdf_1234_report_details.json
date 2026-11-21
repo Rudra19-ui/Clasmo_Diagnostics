@@ -1,0 +1,174 @@
+[
+  {
+    "test_name": "Electrolyte Panel- (N a, K, Cl)",
+    "sample_type": "SERUM",
+    "report_comments": "Electrolytes are minerals in our body that have an electric charge. They are in our blood, urine, tissues, and other body fluids. Electrolytes are important because they help: Balance the amount of water in our body. Balance our body's acid/base (pH) level. The major electrolytes: sodium, potassium, and chloride.",
+    "parameters": [
+      {"parameter_name": "SODIUM", "method": "ISE-Electrode Direct", "unit": "mEq/L", "sample_value": "141.50", "reference_range_male": "136 - 145", "reference_range_display": "136 - 145", "sort_order": 1},
+      {"parameter_name": "POTASSIUM", "method": "ISE-Electrode Direct", "unit": "mEq/L", "sample_value": "4.39", "reference_range_male": "3.6 - 5.1", "reference_range_display": "3.6 - 5.1", "sort_order": 2},
+      {"parameter_name": "CHLORIDE", "method": "ISE-Electrode Direct", "unit": "mEq/L", "sample_value": "100.40", "reference_range_male": "98 - 107", "reference_range_display": "98 - 107", "sort_order": 3}
+    ]
+  },
+  {
+    "test_name": "hs-CRP (hs-C Reactive Protein )",
+    "sample_type": "SERUM",
+    "clinical_significance": "hsCRP measurements may be used as an independent risk marker for the identification of individuals at risk for future cardiovascular disease. Elevated CRP values may be indicative of prognosis of individuals with acute coronary syndromes, and may be useful in the management of such individuals.",
+    "report_note": "High sensitivity C-reactive protein, when used in conjunction with other clinical laboratory evaluation of acute coronary syndromes, may be useful as an independent marker of prognosis for recurrent events, in patients with stable coronary disease or acute coronary syndromes. hsCRP levels should not be substituted for assessment of traditional cardiovascular risk factors.",
+    "parameters": [
+      {"parameter_name": "HIGH SENSITIVITY C-REACTIVE PROTEIN (HS-CRP)", "method": "Immunoturbidimetry", "unit": "mg/L", "sample_value": "1.6", "reference_range_male": "0 - 3.0", "reference_range_display": "0 - 3.0", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Lipoprotein (A) [Lp(a)]",
+    "sample_type": "SERUM",
+    "clinical_significance": "Determination of LPA may be useful to guide management of individuals with a family history of CHD or with existing disease. The levels of LPA in the blood depends on genetic factors; the range of variation in a population is relatively large and hence for diagnostic purpose, results should always be assessed in conjunction with the patient's medical history, clinical examination and other findings.",
+    "parameters": [
+      {"parameter_name": "LIPOPROTEIN (A) [LP(A)]", "method": "IMMUNOTURBIDIMETRY", "unit": "mg/dl", "sample_value": "11.7", "reference_range_male": "0 - 30.0", "reference_range_display": "0 - 30.0", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Lithium (Li)",
+    "sample_type": "SERUM",
+    "report_note": "CRITICAL VALUE: Potentially toxic: >1.5 mmol/L",
+    "clinical_significance": "Lithium as lithium carbonate is used as a psychoactive agent in the treatment of manic depressive disorders. Lithium therapy demands daily monitoring of serum lithium levels until the proper dose schedule is determined. Serum elimination half-life ranges from 20 to 60 hours.",
+    "parameters": [
+      {"parameter_name": "Lithium , Serum", "method": "Ion-selective electrode", "unit": "mmol/L", "sample_value": "0.8", "reference_range_male": "0.6 - 1.2", "reference_range_display": "0.6 - 1.2\nPotentially toxic: >1.5 mmol/L", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Magnesium",
+    "sample_type": "SERUM",
+    "report_note": "High levels of magnesium may result from taking too many supplements or from a problem with excreting extra magnesium. Specific conditions that can lead to high magnesium levels include kidney failure and oliguria, or low urine production.",
+    "parameters": [
+      {"parameter_name": "Magnesium , serum", "method": "XYLIDYL BLUE", "unit": "mg/dL", "sample_value": "2.10", "reference_range_male": "1.6 - 2.6", "reference_range_display": "1.6 - 2.6", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Progesterone",
+    "sample_type": "SERUM",
+    "clinical_significance": "Progesterone, in conjunction with estrogens, regulates reproductive tract functions during the menstrual cycle. Progesterone is critical in preparing the endometrium for blastocyst implantation and the maintenance of pregnancy.",
+    "parameters": [
+      {
+        "parameter_name": "PROGESTERONE",
+        "method": "CLIA",
+        "unit": "ng/mL",
+        "sample_value": "4.36",
+        "reference_range_male": "",
+        "reference_range_display": "Menstruation period 0.15-1.40\nFollicular phase 3.34-25.56\nLuteal phase 4.44-28.03\nMid Luteal phase <0.73\nPost menopause\nPregnancy\nFirst trimester 11.22-90.0\nSecond trimester 25.55-89.40\nThird trimester 48.40-422.4",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "PSA- Free (Prostrate Specific Antigen Free)",
+    "sample_type": "SERUM",
+    "report_note": "Free PSA values regardless of levels should not be interpreted as absolute evidence for the presence or absence of disease. All values should be correlated with clinical findings and results of other investigations.",
+    "parameters": [
+      {
+        "parameter_name": "PSA- FREE",
+        "method": "CLIA",
+        "unit": "ng/mL",
+        "sample_value": "0.14",
+        "reference_range_male": "0 - 0.5",
+        "reference_range_display": "0 - 0.5 ng/mL\nHealthy males: 87.2% in 0-0.5\nBPH: 51.9% in 0-0.5\nStage A Prostate Cancer: 38.5% in 0-0.5\nStage B Prostate Cancer: 23.9% in 0-0.5",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Reticulocyte Count",
+    "sample_type": "EDTA",
+    "report_note": "Results must be interpreted carefully and along with results of other tests, such as an RBC count, hemoglobin (Hb), hematocrit (Hct), or a full CBC. The reticulocyte count reflects recent bone marrow activity.",
+    "parameters": [
+      {"parameter_name": "RETICULOCYTE COUNT", "method": "microscopy", "unit": "%", "sample_value": "0.7", "reference_range_male": "0.5 - 2.0", "reference_range_display": "0.5 - 2.0", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Rubella Virus - IgG",
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "RUBELLA VIRUS",
+        "method": "ELISA",
+        "unit": "OD Ratio",
+        "sample_value": "0.53",
+        "reference_range_male": "0 - 0.90",
+        "reference_range_display": "0 - 0.90\n< 0.90 IU/ml Negative\n0.90 - 1.10 IU/ml Borderline\n> 1.10 IU/ml Positive",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "Rubella Virus - IgM",
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "RUBELLA VIRUS",
+        "method": "ELISA",
+        "unit": "OD Ratio",
+        "sample_value": "0.03",
+        "reference_range_male": "0 - 0.90",
+        "reference_range_display": "0 - 0.90\n< 0.90 IU/ml Negative\n0.90 - 1.10 IU/ml Borderline\n> 1.10 IU/ml Positive",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "test_name": "HY FEVER-2",
+    "sample_type": "SERUM",
+    "clinical_significance": "The Typhidot is easy to perform, and requires no special equipment or training of staff for interpretation of results. It will be a useful complementary test to blood culture and the Widal test in the diagnosis of typhoid fever. Please correlate with clinical conditions.",
+    "parameters": [
+      {"parameter_name": "Typhi D -IgG", "method": "ELISA", "unit": "OD Ratio", "sample_value": "0.62", "reference_range_male": "0.00 - 0.90", "reference_range_display": "0.00 - 0.90", "sort_order": 1},
+      {"parameter_name": "Typhi D -IgM", "method": "", "unit": "OD Ratio", "sample_value": "0.79", "reference_range_male": "0.0 - 0.90", "reference_range_display": "0.0 - 0.90", "sort_order": 2}
+    ]
+  },
+  {
+    "test_name": "Stool Examination",
+    "sample_type": "STOOL",
+    "parameters": [
+      {"parameter_name": "Colour", "unit": "", "sample_value": "BROWNISH", "reference_range_display": "", "sort_order": 1},
+      {"parameter_name": "Form & Consistency", "unit": "", "sample_value": "SEMI SOLID", "reference_range_display": "", "sort_order": 2},
+      {"parameter_name": "Mucus", "unit": "", "sample_value": "ABSENT", "reference_range_male": "Absent", "reference_range_display": "Absent", "sort_order": 3},
+      {"parameter_name": "Blood (Stool)", "unit": "", "sample_value": "ABSENT", "reference_range_male": "Absent", "reference_range_display": "Absent", "sort_order": 4},
+      {"parameter_name": "Parasites", "unit": "", "sample_value": "NOT SEEN", "reference_range_male": "Not seen", "reference_range_display": "Not seen", "sort_order": 5},
+      {"parameter_name": "pH", "unit": "", "sample_value": "6.5", "reference_range_male": "5.80 - 7.50", "reference_range_display": "5.80 - 7.50", "sort_order": 6},
+      {"parameter_name": "Larvae", "unit": "", "sample_value": "ABSENT", "reference_range_male": "Absent", "reference_range_display": "Absent", "sort_order": 7},
+      {"parameter_name": "Red Blood Cells", "unit": "/HPF", "sample_value": "NIL", "reference_range_male": "NIL", "reference_range_display": "NIL", "sort_order": 8},
+      {"parameter_name": "Pus Cell", "unit": "/HPF", "sample_value": "1-2", "reference_range_male": "0 - 2", "reference_range_display": "0 - 2", "sort_order": 9},
+      {"parameter_name": "Cysts", "unit": "", "sample_value": "ABSENT", "reference_range_male": "Absent", "reference_range_display": "Absent", "sort_order": 10},
+      {"parameter_name": "Ova", "unit": "", "sample_value": "ABSENT", "reference_range_male": "Absent", "reference_range_display": "Absent", "sort_order": 11},
+      {"parameter_name": "Yeast Cells", "unit": "", "sample_value": "ABSENT", "reference_range_male": "Absent", "reference_range_display": "Absent", "sort_order": 12},
+      {"parameter_name": "Bacteria", "unit": "", "sample_value": "PRESENT", "reference_range_male": "Absent", "reference_range_display": "Absent", "sort_order": 13}
+    ]
+  },
+  {
+    "test_name": "THYROID PROFILE -3 (T3 T4 TSH)",
+    "sample_type": "SERUM",
+    "report_comments": "Please correlate with clinical conditions.",
+    "report_extra_sections": {
+      "Reference Range": "Thyroid hormone status during pregnancy:\n1st Trimester T3 0.70-1.80, T4 6-16.5, TSH 0.37 - 3.6\n2nd & 3rd Trimester T3 0.80-2.00, T4 6-18.5, TSH 0.38 - 4.04\nAge: 0-5 days 0.7-15.2; 6 days-2 months 0.7-11.0; 3-11 months 0.7-8.4; 1-5 years 0.7-6.0; 6-10 years 0.6-4.8"
+    },
+    "parameters": [
+      {"parameter_name": "TOTAL TRIIODOTHYRONINE (T3)", "method": "CLIA", "unit": "ng/mL", "sample_value": "1.05", "reference_range_male": "0.60 - 1.81", "reference_range_display": "0.60 - 1.81", "sort_order": 1},
+      {"parameter_name": "TOTAL THYROXINE (T4)", "method": "CLIA", "unit": "µg/dl", "sample_value": "5.3", "reference_range_male": "4.5 - 10.9", "reference_range_display": "4.5 - 10.9", "sort_order": 2},
+      {"parameter_name": "THYROID STIMULATING HORMONE (TSH)", "method": "CLIA", "unit": "mIU/ml", "sample_value": "4.49", "reference_range_male": "0.35 - 5.50", "reference_range_display": "0.35 - 5.50", "sort_order": 3}
+    ]
+  },
+  {
+    "test_name": "Troponin - I, Qualitative",
+    "sample_type": "SERUM",
+    "report_comments": "A troponin test measures the levels of troponin T or troponin I proteins in the blood. These proteins are released when the heart muscle has been damaged, such as occurs with a heart attack.",
+    "parameters": [
+      {"parameter_name": "Troponin - I", "method": "", "unit": "", "sample_value": "NEGATIVE", "reference_range_display": "", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Vitamin D 3 (1, 25 D ihydroxyvitamin D 3)",
+    "sample_type": "SERUM",
+    "report_note": "The assay measures both D2 (Ergocalciferol) and D3 (Cholecalciferol) metabolites of vitamin D. 1,25-dihydroxy vitamin D concentrations are not a reliable indicator of vitamin D toxicity; normal (or even low) results may be seen in such cases.",
+    "report_comments": "Please correlate with clinical conditions.",
+    "parameters": [
+      {"parameter_name": "VITAMIN D, 1, 25 DIHYDROXY", "method": "CLIA", "unit": "pmol/L", "sample_value": "45.6", "reference_range_male": "76 - 190", "reference_range_display": "76 - 190", "sort_order": 1}
+    ]
+  }
+]

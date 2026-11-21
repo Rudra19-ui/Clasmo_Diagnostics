@@ -106,9 +106,6 @@ export default function Notes() {
           <div className="admin-module-header" style={{ marginBottom: 12 }}>
             <div>
               <h2 className="change-password-title">Notes</h2>
-              <p className="admin-module-desc">
-                Standard report notes, comments, and clinical significance text per test.
-              </p>
             </div>
           </div>
 
@@ -163,7 +160,6 @@ export default function Notes() {
               {!selectedTest ? (
                 <div className="admin-module-placeholder">
                   <h3>Select a test</h3>
-                  <p>Choose a test on the left to view or edit NOTE, Comments, and Clinical significance.</p>
                 </div>
               ) : (
                 <form className="master-form" onSubmit={handleSave}>

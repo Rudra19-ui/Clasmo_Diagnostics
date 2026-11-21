@@ -279,10 +279,6 @@ export default function MyBusiness() {
           </label>
         </div>
 
-        <p className="portfolio-intro">
-          Super Admin zone analytics: daily revenue, test completion, franchise performance,
-          and new patient acquisition — plus accounts for the selected zone.
-        </p>
 
         {error && <p className="login-error" role="alert">{error}</p>}
         {analyticsError && <p className="login-error" role="alert">{analyticsError}</p>}

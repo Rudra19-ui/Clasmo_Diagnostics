@@ -1,0 +1,220 @@
+[
+  {
+    "test_name": "Anti SS-B (LA) Antibody",
+    "match_names": ["Anti SS-B (LA) Antibody"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "SSB",
+        "unit": "AU/mL",
+        "method": "-",
+        "reference_range_male": "0 - 29",
+        "reference_range_display": "0 - 29\n29 AU/mL or less: Negative\n30-40 AU/mL: Equivocal\n41 AU/mL or greater: Positive",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Comments": "SS-B/La is an extractable nuclear antigen (ENA) composed of a 48-kD protein combined with RNA species. SS-B/La antibodies are found primarily in patients with Sjogren syndrome or lupus erythematosus (LE), where they occur with frequencies of approximately 60% and 15%, respectively."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Cardiolipin Antibodies IgA",
+    "match_names": ["Cardiolipin Antibodies IgA"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Cardiolipin Antibodies IgA",
+        "unit": "Index Value",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_display": "0 - 0.8",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Anticardiolipin antibodies(ACA) belong to the group of Antiphospholipid antibodies which are positive in 30-40% cases of Systemic lupus erythematosus and also in patients with other Rheumatic diseases.\n\nPresence of cardiolipin antibodies is considered to be of significant diagnostic relevance in cases of Venous/Arterial thrombosis, Thrombocytopenia, Livedo reticularis, Habitual abortions and Neurological manifestations.\n\nElevated ACA levels are also seen in patients with Cardiovascular insufficiency and Myocardial infarction.",
+    "report_extra_sections": {
+      "Reference Range": "Reference Range\n< 0.8 : Negative\n0.8-1.2 : Equivocal\n> 1.2 : Positive"
+    }
+  },
+  {
+    "test_name": "Cardiolipin Antibodies IgM",
+    "match_names": ["Cardiolipin Antibodies IgM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Cardiolipin Antibodies IgM",
+        "unit": "Index Value",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_display": "0 - 0.8",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Anticardiolipin antibodies (ACA) belong to the group of Antiphospholipid antibodies which are positive in 30-40% cases of Systemic lupus erythematosus and also in patients with other Rheumatic diseases. Presence of cardiolipin antibodies is considered to be of significant diagnostic relevance in cases of Venous/Arterial thrombosis, Thrombocytopenia, Livedo reticularis, Habitual abortions and Neurological manifestations. Elevated ACA levels are also seen in patients with Cardiovascular insufficiency and Myocardial infarction.",
+    "report_extra_sections": {
+      "Reference Range": "Reference Range\n< 0.8 : Negative\n0.8-1.2 : Equivocal\n> 1.2 : Positive"
+    }
+  },
+  {
+    "test_name": "Cardiolipin Antibodies IgG",
+    "match_names": ["Cardiolipin Antibodies IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Cardiolipin Antibodies IgG",
+        "unit": "Index Value",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_display": "0 - 0.8",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Reference Range\n< 0.8 : Negative\n0.8-1.2 : Equivocal\n> 1.2 : Positive"
+    }
+  },
+  {
+    "test_name": "Intrinsic Factor Antibody",
+    "match_names": ["Intrinsic Factor Antibody"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Intrinsic Factor Antibody",
+        "unit": "S/CO",
+        "method": "Qualitative Enzyme-Linked Immunosorbent Assay",
+        "reference_range_male": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Reference Range\nNegative: < 0.90\nBorderline: 0.9 - 1.1\nPositive: >= 1.1"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Body Fluid For Gram Stain",
+    "match_names": ["BODY FLUID FOR GRAM STAIN"],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "Type of fluid",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "GRAM STAIN",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 2
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "A Gram stain and culture of the material from an infected site are the most commonly performed microbiology tests used to identify the cause of an infection. Often, detecting the presence of microorganisms and determining whether an infection is caused by an organism that is Gram positive or Gram negative will be sufficient to allow a doctor to prescribe treatment with an appropriate empiric antibiotic while waiting for more specific tests, such as culture and antibiotic sensitivities, to be completed. Absence or presence of white blood cells in the Gram stain can help establish that an adequate sample was obtained as white blood cells are frequently present with an infection. With the exception of vaginal specimens, absence or presence of skin cells (epithelial cells) may represent a contaminated sample or a poor-quality specimen. Careful interpretation of the cells, and or bacteria shown in a Gram stain allow the health practitioners to differentiate between normal flora and true infection. A Gram stain is often routinely performed as part of the evaluation of a culture. When bacteria grow on nutrient media in the laboratory, a Gram stain is performed to help determine the type of bacteria present and to help determine what other tests may needed to identify the causative organism."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Psa- Total (Prostrate Specific Antigen Total)",
+    "match_names": ["PSA- Total (Prostrate Specific Antigen total)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "PROSTATE SPECIFIC ANTIGEN (PSA)",
+        "unit": "ng/ml",
+        "method": "CLIA",
+        "reference_range_male": "0 - 4.0",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Interpretation": "Prostate-specific antigen (PSA) is a glycoprotein that is produced by the prostate gland, the lining of the urethra, and the bulbourethral gland. PSA exists in serum mainly in two forms, complexed to alpha-1-anti-chymotrypsin (PSA-ACT complex) and unbound (free PSA). Increases in prostatic glandular size and tissue damage caused by benign prostatic hypertrophy, prostatitis, or prostate cancer may increase circulating PSA levels. Transient increase in PSA can also be seen following per rectal digital or sonological examinations."
+    },
+    "report_note": "Patients on Biotin supplement may have interference in some immunoassays. With individuals taking high dose Biotin (more than 5 mg per day) supplements, at least 8-hour wait time before blood draw is recommended."
+  },
+  {
+    "test_name": "Widal Test (Slide Test)",
+    "match_names": ["Widal Test (Slide Test)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "S.Typhi Antigen (O)",
+        "reference_range_male": "< 1:80 (NEGATIVE)",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "S.Typhi Antigen (H)",
+        "reference_range_male": "< 1:80 (NEGATIVE)",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "S.Para typhi Antigen (AH)",
+        "reference_range_male": "< 1:80 (NEGATIVE)",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "S.Para typhi Antigen (BH)",
+        "reference_range_male": "< 1:80 (NEGATIVE)",
+        "sample_value": "",
+        "sort_order": 4
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Sera from normal individuals may show agglutination in dilution upto 1:40.\n\nAgglutination Titres of 1:80 or more are significant and rising titres on repetition of test after few days is more suggestive of Enteric Fever."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Chromosome Analysis, Blood (Karyotyping)",
+    "match_names": ["Chromosome Analysis, Blood (Karyotyping)"],
+    "sample_type": "SODIUM HEPARIN",
+    "parameters": [
+      {
+        "parameter_name": "Specimen",
+        "sample_value": "Sample quality is optimum for the test",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "CYTOGENETICS REPORT",
+        "sample_value": "METAPHASES COUNTED: 20\nCULTURE TYPE: 72 HRS PHA STIMULATED\nMETAPHASES ANALYZED: 20\nBANDING TECHNIQUE: GTG\nMETAPHASES KARYOTYPED: 20\nBANDING RESOLUTION: 400",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "RESULTS",
+        "sample_value": "KARYOTYPE : 46,XY",
+        "sort_order": 3
+      }
+    ],
+    "report_comments": "The karyotype report is enclosed herewith and is normal. We examined the metaphases for any structural or numerical chromosomal abnormalities. No evidence of defects was found. The metaphases showed normal and uniform patterns across the sample.",
+    "report_extra_sections": {}
+  },
+  {
+    "test_name": "CYTOMEGALOVIRUS AVIDITY(CMV), IgG",
+    "match_names": ["CYTOMEGALOVIRUS AVIDITY(CMV), IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CYTOMEGALOVIRUS AVIDITY(CMV), IgG",
+        "unit": "%",
+        "method": "EIA",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "RESULT IN %\tAVIDITY\n<30\tLow\n30-40\tEquivocal\n>40\tHigh\n\nCMV IgG avidity assay is a qualitative test to differentiate between primary and non-primary infection. To exclude primary infection, CMV IgG reactive samples should be tested for CMV IgM and CMV IgG avidity. A low avidity result in combination with reactive CMV IgM indicates primary infection within the last 4 months.\n\nCMV IgG\tCMV IgM\tCMV IgG AVIDITY\tREMARKS\nNon Reactive\tNon Reactive\tNot applicable\tInfection unlikely\nReactive\tNon Reactive\tHigh avidity\tPast infection\nReactive\tReactive\tLow avidity\tPrimary infection\nReactive\tReactive\tHigh avidity\tNon-primary infection; Low risk for in-utero transmission"
+    }
+  }
+]

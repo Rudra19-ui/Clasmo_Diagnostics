@@ -17,6 +17,7 @@ class TestParameterSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'test', 'test_name', 'sample_type', 'parameter_name', 'unit',
             'reference_range_male', 'reference_range_female', 'reference_range_child',
+            'reference_range_display',
             'critical_low', 'critical_high', 'sample_value', 'method', 'analyzer_code', 'sort_order',
             'report_note', 'report_comments', 'clinical_significance', 'report_extra_sections',
             'is_active', 'created_at', 'updated_at',

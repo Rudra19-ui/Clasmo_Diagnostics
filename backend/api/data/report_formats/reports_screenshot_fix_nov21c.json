@@ -1,0 +1,280 @@
+[
+  {
+    "test_name": "Aldolase",
+    "match_names": ["Aldolase"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Aldolase, Serum",
+        "unit": "U/L",
+        "method": "Spectrophotometry",
+        "reference_range_male": "1.5 – 8.1",
+        "reference_range_display": "6 – 32 : 0 – 30 days\n3 – 12 : 1month-6years\n3.3 – 9.7 : 7 – 17 years\n1.5 – 8.1 : > 18 years",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "The highest levels of aldolase are found in progressive (Duchenne) muscular dystrophy. Lesser elevations are found in dermatomyositis, polymyositis, and limb-girdle dystrophy. In dystrophic conditions causing hyperaldolasemia, the increase in aldolase becomes less dramatic as muscle mass decreases. Reference (normal) values are observed in polio, myasthenia gravis, and multiple sclerosis. Aldolase increases in myocardial infarction in a time pattern similar to the aspartate aminotransferase. Increases are also associated with acute viral hepatitis, but levels are normal or slightly elevated in chronic hepatitis, portal cirrhosis, and obstructive jaundice. Elevations may also be seen with gangrene, prostate tumors, trichinosis, some carcinomas metastatic to the liver, some chronic leukemias, some blood dyscrasias, and delirium tremens.\n\nAldolase is a protein (called an enzyme) that helps break down certain sugars to produce energy. It is found in high amount in muscle tissue.\nA test can be done to measure the amount of aldolase in your blood.\nA higher than normal level may be due to:\n\n• Damage to skeletal muscles\n• Heart attack\n• Liver, pancreatic, or prostate cancer\n• Muscle disease such as dermatomyositis, muscular dystrophy, polymyositis\n• Swelling and inflammation of the liver (hepatitis)\n• Viral infection called mononucleosis",
+    "report_comments": "~~End of report~~",
+    "report_extra_sections": {}
+  },
+  {
+    "test_name": "Hepatitis B core antigen - Total",
+    "match_names": ["Hepatitis B core antigen - Total"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Anti Hepatitis B Core Antigen - Total",
+        "unit": "Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0.9 - 1.1",
+        "reference_range_display": "0.9 - 1.1",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Negative : <0.90\nBorderline : 0.90 - 1.10\nPositive : >1.10"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Fluid Routine Examination",
+    "match_names": ["Fluid Routine Examination"],
+    "sample_type": "Fluid",
+    "parameters": [
+      {"parameter_name": "QUANTITY", "unit": "ML", "sort_order": 1},
+      {"parameter_name": "COLOUR", "sort_order": 2},
+      {"parameter_name": "SAMPLE TYPE", "sort_order": 3},
+      {"parameter_name": "GRAM STAIN", "sort_order": 4},
+      {"parameter_name": "AFB STAIN", "sort_order": 5},
+      {"parameter_name": "OTHERS", "sort_order": 6},
+      {"parameter_name": "RBC'S", "sort_order": 7},
+      {"parameter_name": "LYMPHOCYTES", "unit": "%", "sort_order": 8},
+      {"parameter_name": "POLYMORPHS", "unit": "%", "sort_order": 9},
+      {"parameter_name": "Total Leucocyte Count(TLC)", "sort_order": 10},
+      {"parameter_name": "CHLORIDES", "unit": "mmol/L", "reference_range_male": "110 - 135", "reference_range_display": "110 - 135", "sort_order": 11},
+      {"parameter_name": "PROTEINS", "unit": "g/dl", "reference_range_male": "2.5EXUDATES", "reference_range_display": "2.5EXUDATES", "sort_order": 12},
+      {"parameter_name": "GLUCOSE", "unit": "mg/dl", "reference_range_male": "70 - 100", "reference_range_display": "70 - 100", "sort_order": 13},
+      {"parameter_name": "SPECIFIC GRAVITY", "reference_range_display": "<1.020 : TRANSUDATES\n>1.020 : EXUDATES", "sort_order": 14},
+      {"parameter_name": "PH", "reference_range_male": "7 - 8", "reference_range_display": "7 - 8", "sort_order": 15},
+      {"parameter_name": "COAGULUM", "sort_order": 16},
+      {"parameter_name": "APPEARANCE", "sort_order": 17}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Salmonella Typhi (TYPHI DOT IgG)",
+    "match_names": ["Salmonella Typhi (TYPHI DOT IgG)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Typhi D",
+        "unit": "OD Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "The Typhidot test is simple, requires no specialized equipment or training, and serves as a useful complement to blood culture and Widal test in diagnosing typhoid fever.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "PUS FOR Fungus Culture",
+    "match_names": ["PUS FOR Fungus Culture"],
+    "sample_type": "PUS",
+    "parameters": [
+      {"parameter_name": "RESULT", "method": "Disc diffusion", "sort_order": 1},
+      {"parameter_name": "INCUBATION PERIOD", "sort_order": 2},
+      {"parameter_name": "COLONY COUNT", "sort_order": 3},
+      {"parameter_name": "INTERPRETATION:", "sample_value": "(S)- Sensitive\n(R)-Resistant", "sort_order": 4}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Tracheal tube c/s",
+    "match_names": ["Tracheal tube c/s"],
+    "sample_type": "Tracheal",
+    "parameters": [
+      {"parameter_name": "RESULT", "method": "Disc Diffusion", "sort_order": 1},
+      {"parameter_name": "INCUBATION PERIOD", "sort_order": 2},
+      {"parameter_name": "COLONY COUNT", "sort_order": 3}
+    ],
+    "report_extra_sections": {
+      "REMARKS": "Condition which can cause a false negative Cultures :\n1. Patient is on Antibiotics.\n2. Anaerobic bacteria.\n3. Fastidious aerobic bacteria which are not able to grow on routine culture media.\n4. Besides all these factors, at least in 25-40 % of cases there is on direct correlation between in vivo clinincal pictures and in-vitro culture result.",
+      "interpretation": "(++++) or (+++) : maximum sensitivity\n(++) : moderate sensitivity\n(+) : minimum sensitivity\n(R) : resistant"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "URINE PROTEIN & CRETININE RANDOM",
+    "match_names": ["URINE PROTEIN & CRETININE RANDOM"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "Urinary Protein", "unit": "mg/dl", "reference_range_male": "0 - 25", "reference_range_display": "0 - 25", "sort_order": 1},
+      {"parameter_name": "Urinary Creatinine", "unit": "mg/dl", "method": "Spectrophotometry", "reference_range_male": "30 - 250", "reference_range_display": "30 - 250", "sort_order": 2},
+      {"parameter_name": "Protein/Creatinine Ratio", "unit": "Ratio", "sort_order": 3}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Endomysial Antibody IgA",
+    "match_names": ["Endomysial Antibody IgA"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Endomysial Antibody IgA",
+        "unit": "U/mL",
+        "reference_range_male": "0 - 150",
+        "reference_range_display": "0 - 150",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "THYROID PROFILE-5 (FT3 FT4 T3 T4 TSH )",
+    "match_names": ["THYROID PROFILE-5 (FT3 FT4 T3 T4 TSH )"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "TOTAL TRIIODOTHYRONINE (T3)",
+        "unit": "ng/ml",
+        "method": "CLIA",
+        "reference_range_male": "0.6 - 1.81",
+        "reference_range_display": "0.6 - 1.81\n126 – 258 : 1 Yr – 5 Yr; 96 – 227 : 6 Yr – 15 Yr; 91 – 164 : 16 Yr – 18 Yr; 60 – 181 : > 18 years",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "TOTAL THYROXINE (T4)",
+        "unit": "µg/dl",
+        "method": "CLIA",
+        "reference_range_male": "6 - 12.23",
+        "reference_range_display": "6 - 12.23\n1st Trimester : 6 – 16.5; 2nd & 3rd Trimester: 6 – 18.5",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "THYROID STIMULATING HORMONE (TSH)",
+        "unit": "mIU/ml",
+        "method": "CLIA",
+        "reference_range_male": "0.35 - 5.5",
+        "reference_range_display": "0.35 - 5.5\n0.46 – 8.10 : 1 Yrs – 5 Yrs; 0.36 – 5.80 : 6 Yrs – 18 Yrs; 0.35 – 5.50 : 18 Yrs – 55 Yrs; 0.50 – 8.90 : >55 yrs",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "Triiodothyronine Free (FT3)",
+        "unit": "pg/mL",
+        "method": "CLIA",
+        "reference_range_male": "2.3 - 4.2",
+        "reference_range_display": "2.3 - 4.2\nPregnancy 2.0 - 3.8",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "Thyroxine - Free (FT4)",
+        "unit": "ng/dL",
+        "method": "CLIA",
+        "reference_range_male": "0.89 - 1.76",
+        "reference_range_display": "0.89 - 1.76\nAdults (21 - 87 Yrs) Pregnancy; 0.7 - 2.0 : First Trimester; 0.5 - 1.6 : 2nd and 3rd Tri",
+        "sort_order": 5
+      },
+      {"parameter_name": "Note:", "sort_order": 6}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "JAK2 Mutation Analysis",
+    "match_names": ["JAK2 Mutation Analysis"],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "JAK 2 Mutation",
+        "method": "RT PCR",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Uses: To help diagnose bone marrow disorders known as myeloproliferative neoplasms (MPNs) in which the bone marrow produces too many of one or more types of blood cells, When your health care practitioner suspects that you may have a bone marrow disorder, including polycythemia vera, essential thrombocythemia, or primary myelofibrosis.\n\nNotes: The Janus Kinase 2 gene, called JAK2 for short, provides instructions to cells for making the JAK2 protein. This protein promotes cell growth and division and is especially important for controlling blood cell production within the bone marrow. This test looks for mutations in JAK2 that are associated with bone marrow disorders caused by the production of too many blood cells. The bone marrow disorders caused by JAK2 mutations are known as myeloproliferative neoplasms (MPNs) in which the bone marrow produces too many white blood cells, red blood cells, and/or platelets. Some of the MPNs most commonly associated with JAK2 mutations are: Polycythemia vera (PV)—the bone marrow makes too many red blood cells. Essential thrombocythemia (ET)—there are too many platelet-producing cells (megakaryocytes) in the bone marrow. Primary myelofibrosis (PMF), also known as chronic idiopathic myelofibrosis or agnogenic myeloid metaplasia—there are too many platelet-producing cells and cells that produce scar tissue in the bone marrow."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "POC microarray",
+    "match_names": ["POC microarray"],
+    "sample_type": "POC",
+    "parameters": [
+      {"parameter_name": "Sample Description:", "sort_order": 1},
+      {"parameter_name": "Result type", "sort_order": 2},
+      {"parameter_name": "Result-", "sort_order": 3},
+      {"parameter_name": "ADDITIONAL FINDINGS", "sort_order": 4},
+      {"parameter_name": "LOH", "sort_order": 5},
+      {
+        "parameter_name": "Test Methodology:",
+        "sample_value": "Chromosomal microarray analysis (CMA) was performed using an Affymetrix CytoScanTM 315K array. CytoScan® Optima Array content has been empirically selected from CytoScan® HDArray and consists of a total of 315,608 features covering control, copy number (CN), and single-nucleotide polymorphism (SNP) probes. There is a total of 18,018 CN and 148,450 SNP markers uniformly spaced over the genome with enhanced interrogation of 396 regions of prenatal interest. Cumulatively, through the collection of SNPs and non-polymorphic probes, the application provides the ability to support detection of CNVs, enable the elucidation of allelic imbalance, identify copy number neutral abnormalities such as LOH, and characterize unbalanced translocation events in the samples of interest. Genomic DNA extracted from Peripheral Blood, Saliva, Amniotic fluid, CVS, POC, Cord Blood, or any other standard source is used for further protocol of Affymetrix CytoScanTM Optima 315K assay.\nData was analyzed using Chromosome Analysis Suite (Hg19).",
+        "sort_order": 6
+      }
+    ],
+    "report_extra_sections": {"_report_layout": "table"},
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Phenytoin",
+    "match_names": ["Phenytoin"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Phenytoin (Dilantin/Eptoin/Epsolin)",
+        "unit": "ug/ml",
+        "method": "CLIA",
+        "reference_range_male": "10 - 20",
+        "reference_range_display": "range Therapeutic range : 10 - 20 ug/ml\nToxic levels : > 20 ug/ml",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Comments": "Phenytoin is commonly monitored by immunoassay because total circulating levels of the drug correlate more strongly with therapeutic effect and toxicity than does the administered dose. Dosage optimization must take into account the patient's clinical response to the drug. Low levels may be associated with inadequate control and high levels may be associated with symptoms of neurotoxicity."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "ORGANIC ACIDS URINE",
+    "match_names": ["ORGANIC ACIDS URINE"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "Oxalic acid", "reference_range_male": "0.0 - 1.0", "reference_range_display": "0.0 - 1.0", "sort_order": 1},
+      {"parameter_name": "2-Hydroxybutyric acid", "reference_range_male": "0.0 - 0.50", "reference_range_display": "0.0 - 0.50", "sort_order": 2},
+      {"parameter_name": "3-Hydroxypropionic acid", "reference_range_male": "0.0 - 1.95", "reference_range_display": "0.0 - 1.95", "sort_order": 3},
+      {"parameter_name": "Pyruvic acid-oxime", "reference_range_male": "0.0 - 32.61", "reference_range_display": "0.0 - 32.61", "sort_order": 4},
+      {"parameter_name": "Valproic acid", "reference_range_male": "0.0 - 0.50", "reference_range_display": "0.0 - 0.50", "sort_order": 5},
+      {"parameter_name": "Malonic acid", "reference_range_male": "0.0 - 0.50", "reference_range_display": "0.0 - 0.50", "sort_order": 6},
+      {"parameter_name": "3-Hydroxyisovaleric acid", "reference_range_male": "0.0 - 6.10", "reference_range_display": "0.0 - 6.10", "sort_order": 7},
+      {"parameter_name": "2-Keto-isovaleric acid-oxime", "reference_range_male": "0.0 - 0.50", "reference_range_display": "0.0 - 0.50", "sort_order": 8},
+      {"parameter_name": "3-Hydroxyvaleric acid", "reference_range_male": "0.0 - 0.50", "reference_range_display": "0.0 - 0.50", "sort_order": 9},
+      {"parameter_name": "Glycerol", "reference_range_male": "0.0 - 2.70", "reference_range_display": "0.0 - 2.70", "sort_order": 10},
+      {"parameter_name": "Phosphoric acid", "reference_range_male": "0.0 - 72.70", "reference_range_display": "0.0 - 72.70", "sort_order": 11},
+      {"parameter_name": "Maleic acid", "reference_range_male": "0.0 - 0.55", "reference_range_display": "0.0 - 0.55", "sort_order": 12},
+      {"parameter_name": "Fumaric acid", "reference_range_male": "0.0 - 10.36", "reference_range_display": "0.0 - 10.36", "sort_order": 13},
+      {"parameter_name": "Propionylglycine1", "reference_range_male": "0.0 - 0.50", "reference_range_display": "0.0 - 0.50", "sort_order": 14},
+      {"parameter_name": "5-Oxoproline", "reference_range_male": "0.0 - 10.48", "reference_range_display": "0.0 - 10.48", "sort_order": 15}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "BLOOD C/S BACTEC",
+    "match_names": ["BLOOD C/S BACTEC"],
+    "sample_type": "Blood",
+    "parameters": [
+      {
+        "parameter_name": "BLOOD C/S BACTEC",
+        "sample_value": "Preliminary Report: No bacterial growth was observed after 48 hours of aerobic incubation.\nSecondary Report: No bacterial growth was observed after 72 hours of aerobic incubation.\nOrganism Isolated: Nil\nAntibiogram: -\nSensitive to: Nil\nIntermediate to: Nil\nResistant to: Nil\nFINAL REPORT: No bacterial growth was observed after 1 week of aerobic incubation.\nNOTE: -",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {"_report_layout": "table"},
+    "report_comments": "~~End of report~~"
+  }
+]

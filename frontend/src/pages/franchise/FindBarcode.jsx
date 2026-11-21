@@ -58,7 +58,6 @@ export default function FindBarcode() {
             </ul>
           </nav>
           <h2 className="page-heading">Find Barcode</h2>
-          <p className="portfolio-intro">Search a sample barcode to locate the linked booking.</p>
         </header>
 
         <section className="franchise-module-panel test-addition-search">

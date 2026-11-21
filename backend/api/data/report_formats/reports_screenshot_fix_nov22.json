@@ -1,0 +1,190 @@
+[
+  {
+    "test_name": "HERPES SIMPLEX VIRUS (HSV) TYPE 1 & 2, PCR, QUALITATIVE SERUM",
+    "match_names": ["HERPES SIMPLEX VIRUS (HSV) TYPE 1 & 2, PCR, QUALITATIVE SERUM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "HSV-1 DNA", "method": "(Real Time PCR)", "sort_order": 1},
+      {"parameter_name": "HSV-2 DNA", "unit": "Real Time PCR", "sort_order": 2}
+    ],
+    "report_extra_sections": {
+      "REFERENCE": "RESULT OF HSV1 & HSV-2    REMARKS\nPositive    Sample provided contains HSV-1 / HSV-2 DNA\nIndeterminate    Presence of inhibitors in the sample\nNegative    Sample provided does not contain HSV-1 / HSV-2 DNA or number of viral DNA copies are below the detection limit of the assay",
+      "CLINICAL INFORMATION": "Herpes simplex virus (HSV) is a common, quickly spread virus that causes a long-term viral infection. This test is used to help find out if you have the Herpes Simplex virus. Tests look for viral genetic material or DNA in blood samples that have been taken from someone who has a virus. Generic herpes is caused by HSV-2, which is the leading cause.\n\nHerpes is a virus that can spread through skin-to-skin contact, even when people are having sex. People with type 1 herpes are more likely to get oral herpes. People who have Type 2 aren't as familiar as those with genital herpes. Both types of the virus can be spread to either area, depending on how the virus is spread. The most common sign of a Herpes infection is when there are outbreaks of sores around the area that has been infected. There are times when herpes doesn't show up for years at a time. The virus can spread even if the person who has it doesn't show any signs, which is called \"asymptomatic shedding.\" Chronic Herpes infections can damage the nervous system and make it more likely that you will get other STDs, like HIV."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "PIVKA- II",
+    "match_names": ["PIVKA- II"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "PIVKA- II",
+        "unit": "mAU/mL",
+        "method": "CMIA",
+        "reference_range_male": "0 - 40",
+        "reference_range_display": "0 - 40",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Comments": "1. Patient samples may contain heterophilic antibodies or mouse monoclonal antibodies that could react in immunoassays to give a falsely elevated or depressed result. 2. Results should always be interpreted in conjunction with the patient's medical history, clinical presentation and other findings. 3. False low values may be observed in patients receiving vitamin K analogues. 4. False high values may be observed in patients receiving vitamin K antagonists, antimicrobial drugs, with diet low in vitamin K or in patients with ongoing alcohol intake. Comment: Des-gamma carboxyprothrombin (DCP) also known as PIVKA II (Prothrombin induced by Vitamin K antagonist II) is an abnormal prothrombin that is increased in the sera of patients with Hepatocellular Carcinoma (HCC). Unlike AFP, it is not elevated in Chronic Liver Disease, Cirrhosis, pregnancy or Germ Cell Tumors. It is a complementary biomarker to AFP in HCC and increases the sensitivity (83%) and specificity (84%) for HCC when used in combination. It is recommended to measure two or more different tumor markers (AFP, DCP or AFP L3) for the diagnosis of HCC at an early stage. 1,2 DCP has also been found to correlate better with tumor size, histological grade, portal vein invasion and/or intrahepatic metastasis in patients with HCC."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Non-Metanepherin Serum",
+    "match_names": ["Non-Metanepherin Serum"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "NON Metanephrine serum",
+        "unit": "nmol/L",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Catecholamines are produced by the adrenal glands (as hormones), small triangular organs located on top of each kidney, and by cells of the sympathetic nervous system (called neurotransmitter substances or neurotransmitters). The primary catecholamines are dopamine, epinephrine (adrenaline), and norepinephrine. Catecholamines are released in response to physical or emotional stress. They help transmit nerve impulses in the brain, increase glucose and fatty acid release for energy, dilate small air passages in the lungs called bronchioles, and dilate the pupils. Norepinephrine also constricts blood vessels, which increases blood pressure, and epinephrine increases heart rate and the rate at which the body uses energy (metabolism).\n\nAfter completing their actions, catecholamines are metabolized to inactive compounds. Epinephrine breaks down into metanephrine and vanillylmandelic acid (VMA) and norepinephrine becomes normetanephrine and VMA. Both the hormones and their metabolites are eliminated from the body in the urine.\n\nCatecholamines and their breakdown products are normally found in small fluctuating quantities in the blood and urine and only increase appreciably during and shortly after a stressful situation.\n\nHowever, rare tumors of the adrenal glands called pheochromocytomas and rare tumors that occur outside the adrenal glands called paragangliomas can produce large amounts of the hormones, resulting in significantly increased concentrations in both the blood and urine. (These syndromes are often grouped together and abbreviated as PPGL.) This can cause persistent or episodic periods of high blood pressure, which may lead to severe headaches. Other symptoms include palpitations, sweating, nausea, anxiety, and tingling in the hands and feet."
+  },
+  {
+    "test_name": "Anti Desmoglein Antibody -DSG1 & DSG 3",
+    "match_names": ["Anti Desmoglein Antibody -DSG1 & DSG 3"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "Anti Desmoglein I Antibody (DSG I)", "unit": "RU/mL", "method": "ELISA", "reference_range_male": "0 - 20", "reference_range_display": "0 - 20", "sort_order": 1},
+      {"parameter_name": "Anti Desmoglein III Antibody (DSG III)", "unit": "RU/mL", "method": "ELISA", "reference_range_male": "0 - 20", "reference_range_display": "0 - 20", "sort_order": 2}
+    ],
+    "report_extra_sections": {
+      "Interpretation": "In mucosal predominant Pemphigus vulgaris (PV), Desmoglein-3 (Dsg3) autoantibodies are present.\nIn mucocutaneous PV - antibodies to both Dsg1 and Dsg3 are present.\nIn Pemphigus foliaceus (PF), antibodies to Dsg1 are present and not to Dsg3.\nThe severity of skin and oral disease in Pemphigus is determined by the quantities of Desmoglein-1 (Dsg1) and Desmoglein-3 (Dsg3) antibodies."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "urine electrolyte",
+    "match_names": ["urine electrolyte"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "SODIUM URINE", "unit": "mmol/L", "method": "Electrolytes", "reference_range_male": "10 - 500", "reference_range_display": "10 - 500", "sort_order": 1},
+      {"parameter_name": "POTASSIUM, URINE", "unit": "mmol/L", "method": "Electrolytes", "reference_range_male": "5 - 200", "reference_range_display": "5 - 200", "sort_order": 2},
+      {"parameter_name": "CHLORIDE, URINE", "unit": "mmol/L", "method": "Electrode", "reference_range_male": "15 - 400", "reference_range_display": "15 - 400", "sort_order": 3}
+    ],
+    "clinical_significance": "The Urinary Electrolytes test measures 3 important electrolytes in the body, namely sodium, potassium, and chloride. Electrolytes are electrically charged minerals that move fluid in and out of the cells. They transport the nutrients into the cells and flush out the waste products. They also help maintain water balance and pH levels by keeping the acids and bases in your blood balanced. Hence, the body needs to maintain an optimal balance of fluids and electrolytes for proper functioning.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Phospholipase A2 Receptor Antibody IgG (PLA2R)",
+    "match_names": ["Phospholipase A2 Receptor Antibody IgG (PLA2R)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "PLA2R Ab IgG",
+        "unit": "RU/mL",
+        "method": "ELISA",
+        "reference_range_male": "0 - 14",
+        "reference_range_display": "0 - 14",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Biological Reference Interval": "<14 : Negative\n14 to <20 : Borderline\n>=20 : Positive",
+      "Clinical Application": "Autoantibodies of class IgG against phospholipase A2 receptors (PLA2R) are highly specific for the diagnosis of primary MGN. They can be detected in the serum of upto 70 % to 75 % patients. The ELISA allows qualitative and quantitative determination of human autoantibodies of class IgG against PLA2R. The anti-PLA2R antibody titer is suited for assessing the therapy success. A titer increase, decrease or disappearance recedes a change in the clinical status. Thus, the determination of the antibody titer has a high predictive value with respect to clinical remission or relapse and risk estimation after kidney transplantation."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "RICKETTSIA DNA PCR",
+    "match_names": ["RICKETTSIA DNA PCR"],
+    "sample_type": "EDTA",
+    "parameters": [
+      {"parameter_name": "RICKETTSIA DNA PCR", "method": "RTPCR", "sort_order": 1}
+    ],
+    "clinical_significance": "Molecular diagnosis using real-time polymerase chain reaction (PCR) may allow earlier diagnosis of rickettsiosis. We developed a duplex real-time PCR that amplifies (1) DNA of any rickettsial species and (2) DNA of both typhus group rickettsia, that is, Rickettsia prowazekii and Rickettsia typhi. Primers and probes were selected to amplify a segment of the 16S rRNA gene of Rickettsia spp. for the pan-rickettsial PCR and the citrate synthase gene (gltA) for the typhus group rickettsia PCR. Analytical sensitivity was 10 copies of control plasmid DNA per reaction. No cross-amplification was observed when testing human DNA and 22 pathogens or skin commensals. Real-time PCR was applied to 16 clinical samples. Rickettsial DNA was detected in the skin biopsies of three patients. In one patient with severe murine typhus, the typhus group PCR was positive in a skin biopsy from a petechial lesion and seroconversion was later documented. The two other patients with negative typhus group PCR suffered from Mediterranean and African spotted fever, respectively; in both cases, skin biopsy was performed on the eschar. Our duplex real-time PCR showed a good analytical sensitivity and specificity, allowing early diagnosis of rickettsiosis among three patients, and recognition of typhus in one of them.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "CHIKUNGUNYA RAPID TEST (IGG/IGM)",
+    "match_names": ["CHIKUNGUNYA RAPID TEST (IGG/IGM)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "Chikungunya - IgG", "method": "RAPID", "sort_order": 1},
+      {"parameter_name": "Chikungunya - IgM", "method": "RAPID", "sort_order": 2}
+    ],
+    "clinical_significance": "IgM and IgG Negative:\n-No serologic evidence of exposure to Chikungunya virus. Repeat testing on a new specimen collected in 5 to 10 days is recommended if clinical suspicion persists.\nIgM and IgG Positive:\n-IgM and IgG antibodies to Chikungunya virus detected, suggesting recent or past infection. IgM antibodies to Chikungunya virus may remain detectable for 3 to 4 months post-infection.\nIgM Positive, IgG Negative:\n-IgM antibodies to Chikungunya virus detected, suggesting recent infection. Repeat testing in 5 to 10 days is recommended to demonstrate anti-Chikungunya virus IgG seroconversion to confirm current infection.\nIgM Negative, IgG Positive:\n-IgG antibodies to Chikungunya virus detected, suggesting past infection.\nIgM and/or IgG Borderline:\n-Repeat testing in 10 to 14 days is recommended.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Blood Toxic Element Profile 21 test",
+    "match_names": ["Blood Toxic Element Profile 21 test"],
+    "sample_type": "EDTA",
+    "parameters": [
+      {"parameter_name": "CADMIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0- 1.5", "reference_range_display": "0.0- 1.5", "sort_order": 1},
+      {"parameter_name": "MERCURY", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0- 5.0", "reference_range_display": "0.0- 5.0", "sort_order": 2},
+      {"parameter_name": "LEAD", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.10- 150.0", "reference_range_display": "0.10- 150.0", "sort_order": 3},
+      {"parameter_name": "CHROMIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.10 - 3.99", "reference_range_display": "0.10 - 3.99", "sort_order": 4},
+      {"parameter_name": "BARIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0 - 30.0", "reference_range_display": "0.0 - 30.0", "sort_order": 5},
+      {"parameter_name": "COBALT", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.10 - 1.5", "reference_range_display": "0.10 - 1.5", "sort_order": 6},
+      {"parameter_name": "CAESIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.10 - 1.5", "reference_range_display": "0.10 - 1.5", "sort_order": 7},
+      {"parameter_name": "SELENIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "60 - 340", "reference_range_display": "60 - 340", "sort_order": 8},
+      {"parameter_name": "BLOOD TOXIC", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0 - 5.0", "reference_range_display": "0.0 - 5.0", "sort_order": 9},
+      {"parameter_name": "ARSENIC", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0 - 5.0", "reference_range_display": "0.0 - 5.0", "sort_order": 10},
+      {"parameter_name": "THALLIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0 - 1.0", "reference_range_display": "0.0 - 1.0", "sort_order": 11},
+      {"parameter_name": "STRONTIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "8.0 - 38", "reference_range_display": "8.0 - 38", "sort_order": 12},
+      {"parameter_name": "ANTIMONY", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.10 - 0.18", "reference_range_display": "0.10 - 0.18", "sort_order": 13},
+      {"parameter_name": "TIN", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0 - 2.0", "reference_range_display": "0.0 - 2.0", "sort_order": 14},
+      {"parameter_name": "MOLYBDENUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.70 - 4.0", "reference_range_display": "0.70 - 4.0", "sort_order": 15},
+      {"parameter_name": "SILVER", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0 - 4.0", "reference_range_display": "0.0 - 4.0", "sort_order": 16},
+      {"parameter_name": "VANADIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.10 - 0.80", "reference_range_display": "0.10 - 0.80", "sort_order": 17},
+      {"parameter_name": "BISMUTH", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.10 - 0.80", "reference_range_display": "0.10 - 0.80", "sort_order": 18},
+      {"parameter_name": "ALUMINIUM", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "0.0 - 30.0", "reference_range_display": "0.0 - 30.0", "sort_order": 19},
+      {"parameter_name": "NICKEL", "unit": "ug/l", "method": "ICP-MS", "reference_range_male": "7.10 - 20.0", "reference_range_display": "7.10 - 20.0", "sort_order": 20}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "DENGUE IgG,IgM,NS1 RAPID",
+    "match_names": ["DENGUE IgG,IgM,NS1 RAPID"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "DENGUE IGG", "sort_order": 1},
+      {"parameter_name": "DENGUE IGM", "sort_order": 2},
+      {"parameter_name": "DENGUE NS1", "sort_order": 3}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Metanephrine free serum",
+    "match_names": ["Metanephrine free serum"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Metanephrine free serum",
+        "unit": "nmol/L",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Catecholamines are produced by the adrenal glands (as hormones), small triangular organs located on top of each kidney, and by cells of the sympathetic nervous system (called neurotransmitter substances or neurotransmitters). The primary catecholamines are dopamine, epinephrine (adrenaline), and norepinephrine. Catecholamines are released in response to physical or emotional stress. They help transmit nerve impulses in the brain, increase glucose and fatty acid release for energy, dilate small air passages in the lungs called bronchioles, and dilate the pupils. Norepinephrine also constricts blood vessels, which increases blood pressure, and epinephrine increases heart rate and the rate at which the body uses energy (metabolism).\nAfter completing their actions, catecholamines are metabolized to inactive compounds. Epinephrine breaks down into metanephrine and vanillylmandelic acid (VMA) and norepinephrine becomes normetanephrine and VMA. Both the hormones and their metabolites are eliminated from the body in the urine.\nCatecholamines and their breakdown products are normally found in small fluctuating quantities in the blood and urine and only increase appreciably during and shortly after a stressful situation.\nHowever, rare tumors of the adrenal glands called pheochromocytomas and rare tumors that occur outside the adrenal glands called paragangliomas can produce large amounts of the hormones, resulting in significantly increased concentrations in both the blood and urine. (These syndromes are often grouped together and abbreviated as PPGL.) This can cause persistent or episodic periods of high blood pressure, which may lead to severe headaches. Other symptoms include palpitations, sweating, nausea, anxiety, and tingling in the hands and feet."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "CA 19.9 (FLUID)",
+    "match_names": ["CA 19.9 (FLUID)"],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "CA 19.9 :PANCREATIC CANCER MARKER,",
+        "unit": "U/mL",
+        "method": "CLIA",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "The CA 72.4 test is used for monitoring or screening the treatment of gastrointestinal cancer. It can measure the amount of tumor marker related to glycoprotein 72 in the bloodstream that is generally increased in the case of gastric carcinoma. Usually, gastric carcinoma comes with non-specific and vague symptoms that make it difficult to diagnose it in the early stages. Some of the most common symptoms of this are bloated feeling, indigestion, loss of appetite, and heartburn.\n\nEven though it is slow-growing cancer, an asymptomatic precancerous alternation can easily be seen in the stomach's inner lining. CA 72.4 helps in the early detection of stomach carcinoma."
+    },
+    "report_comments": "~~End of report~~"
+  }
+]

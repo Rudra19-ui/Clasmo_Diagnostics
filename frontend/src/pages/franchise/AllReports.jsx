@@ -109,11 +109,6 @@ export default function AllReports() {
             </ul>
           </nav>
           <h2 className="page-heading">All Reports</h2>
-          <p className="portfolio-intro">
-            {isTechnician
-              ? 'Search by barcode or patient name. Click a patient name to open the result entry page.'
-              : 'Browse bookings and reports filtered by date. Click a patient name to open the full report view.'}
-          </p>
         </header>
 
         <section className="franchise-module-panel">

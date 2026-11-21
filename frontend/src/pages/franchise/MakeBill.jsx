@@ -80,7 +80,6 @@ export default function MakeBill() {
             </ul>
           </nav>
           <h2 className="page-heading">Make Bill</h2>
-          <p className="portfolio-intro">Search by barcode. Bills are generated using MRP only.</p>
         </header>
 
         <section className="franchise-module-panel test-addition-search">

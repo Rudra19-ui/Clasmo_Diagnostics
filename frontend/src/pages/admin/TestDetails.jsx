@@ -203,9 +203,6 @@ export default function TestDetails() {
           <div className="admin-module-header" style={{ marginBottom: 12 }}>
             <div>
               <h2 className="change-password-title">Test Details</h2>
-              <p className="admin-module-desc">
-                View and edit every test parameter with unit, method, and reference ranges.
-              </p>
             </div>
             <Link to="/administration" className="btn-outline">← Back to Administration</Link>
           </div>
@@ -252,7 +249,6 @@ export default function TestDetails() {
               {!selectedTest ? (
                 <div className="admin-module-placeholder">
                   <h3>Select a test</h3>
-                  <p>Choose a test on the left to view parameter, unit, and reference range details.</p>
                 </div>
               ) : (
                 <>

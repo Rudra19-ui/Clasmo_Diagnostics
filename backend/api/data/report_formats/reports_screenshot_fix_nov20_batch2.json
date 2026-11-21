@@ -1,0 +1,116 @@
+[
+  {
+    "test_name": "Fluid C/S",
+    "match_names": ["FLUID C/S"],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "FLUID C/S",
+        "unit": "",
+        "method": "Disc Diffusion",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Incubation period",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "Colony count",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 3
+      }
+    ],
+    "report_extra_sections": {
+      "REMARKS": "Condition which can cause a false negative Cultures :\n1. Patient is on Antibiotics.\n2. Anaerobic bacteria.\n3. Fastidious aerobic bacteria which are not able to grow on routine culture media.\n4. Besides all these factors, at least in 25-40 % of cases there is on direct correlation between in vivo clinincal pictures and in-vitro culture result.",
+      "INTERPRETATION": "(++++) or (+++) : maximum sensitivity\n(++) : moderate sensitivity\n(+) : minimum sensitivity\n(R) : resistant"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Iron",
+    "match_names": ["IRON"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "IRON",
+        "unit": "µg/dl",
+        "method": "FERROZINE METHOD WITHOUT DEPROTEINIZATION",
+        "reference_range_male": "65 - 175",
+        "reference_range_display": "65 - 175",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Ferritin",
+    "match_names": ["FERRITIN"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "FERRITIN",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "reference_range_male": "22 - 322",
+        "reference_range_display": "The following Reference Range patients with several diagnosed conditions were determined (ng/mL)\nIron Deficiency: 0.68–34.5\nOther Anemias: 13.0–1390\nIron Overload: 334.6–8573\nRenal Dialysis: 31.3–1321\nChronic Liver Disease: 7.9–12,826",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Summary and Explanation of the Test": "Ferritin plays a significant role in the absorption, storage, and release of iron. As the storage form of iron, ferritin remains in body tissues until needed for erythropoiesis. When required, iron molecules are released from the apoferritin shell and bind to transferrin, the circulating plasma protein that transports iron to erythropoietic cells.\n\nAlthough dietary iron is poorly absorbed, the body carefully conserves its iron stores, reabsorbing most of the iron released from the breakdown of red blood cells. The body typically loses only 1 to 2 mg of iron per day, which is generally restored by iron absorbed in the small intestine from dietary sources. Ferritin is found in serum in low concentrations and is directly proportional to the body’s iron stores. Serum ferritin concentration, when analyzed with other factors such as serum iron, iron-binding capacity, and tissue iron stores, is valuable in diagnosing iron-deficiency anemias, anemias of chronic infection, and conditions like thalassemia and hemochromatosis associated with iron overload."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Sputum Afb",
+    "match_names": ["SPUTUM AFB"],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "Type of Specimen",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "AFB (Ziehl Neelsen) Stain",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 2
+      }
+    ],
+    "report_note": "Recommended to collect early morning deep cough sputum sample.",
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields — Negative\n<9 AFB in 100 Oil Immersion Fields — +\n10-99 AFB in 100 Oil Immersion Fields — ++\n1-9 AFB per Oil Immersion Field — +++\n>10 AFB per Oil Immersion Field — ++++"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Helicobacter Pylori - IgM",
+    "match_names": ["HELICOBACTER PYLORI - IGM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HELICOBACTER PYLORI-IGM",
+        "unit": "U/ml",
+        "method": "CLIA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "A positive Helicobacter pylori IgM indicates serologic reactivity to H. pylori, whereas a negative result argues against such antibody response but does not by itself define current infection status. Serum testing for H. pylori IgM and IgG detects antibodies, not bacterial antigen or organisms Meets the assay’s threshold for positivity and indicates the presence of IgM-class antibodies to H. pylori. Like IgG serology, this reflects an immune response but does not by itself distinguish active from past infection or confirm eradication. Negative IgM indicates no detectable IgM response by that assay.\n\nDoes not exclude prior exposure, which may still be reflected by IgG. Role in diagnosis and follow up Current practice favors non serologic tests for diagnosing active Helicobacter Pylori Infection and confirming eradication: Stool antigen and urea breath test are validated noninvasive options for active infection and post treatment test of cure.\n\nSerologic testing (IgM/IgG) has poor specificity for assessing success or failure of eradication and is not recommended as a test of cure.",
+    "report_comments": "~~End of report~~"
+  }
+]

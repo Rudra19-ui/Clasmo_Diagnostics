@@ -70,10 +70,6 @@ export default function ParameterImport() {
     <Layout activePage="clinical">
       <main className="dash-main">
         <h2 className="page-heading">Parameter Import & Sample Reports</h2>
-        <p className="page-sub">
-          Bulk-load parameters for hundreds of tests from one CSV, or auto-create placeholder
-          parameters so every test gets a sample report format instantly.
-        </p>
 
         <section className="clinical-panel">
           <h3>Coverage</h3>
@@ -116,10 +112,6 @@ export default function ParameterImport() {
 
         <section className="clinical-panel">
           <h3>1. Auto-generate sample report parameters</h3>
-          <p className="page-sub">
-            One click creates a single result row for every test without parameters.
-            Sample Report then shows the shared format with blank machine placeholders.
-          </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn-blue" disabled={busy} onClick={handleAutoGenerate}>
               {busy ? 'Working…' : 'Auto-generate for missing tests'}
@@ -136,10 +128,6 @@ export default function ParameterImport() {
 
         <section className="clinical-panel">
           <h3>2. Bulk CSV import (recommended for real ranges)</h3>
-          <p className="page-sub">
-            Columns: test_code / test_name, parameter_name, unit, method, reference ranges,
-            sample_value, sort_order. Matching uses test_code first, then exact test name.
-          </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
             <button
               type="button"

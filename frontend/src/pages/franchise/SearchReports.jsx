@@ -62,9 +62,6 @@ export default function SearchReports() {
             </ul>
           </nav>
           <h2 className="page-heading">Search Reports</h2>
-          <p className="portfolio-intro">
-            Search by doctor, lab, patient name, test, or barcode. Click a patient name to open details.
-          </p>
         </header>
 
         <section className="franchise-module-panel">

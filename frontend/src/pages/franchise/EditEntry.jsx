@@ -352,10 +352,6 @@ export default function EditEntry() {
             </ul>
           </nav>
           <h2 className="page-heading">Edit Entry</h2>
-          <p className="portfolio-intro">
-            Edit patient and test details only within 12 hours of registration. New tests you add
-            stay on the same Lab Code — enter barcodes for any new sample types before saving.
-          </p>
         </header>
 
         <section className="franchise-module-panel test-addition-search">

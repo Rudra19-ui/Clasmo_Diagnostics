@@ -80,10 +80,6 @@ export default function FranchiseSubList() {
         </div>
 
         <p className="portfolio-intro">
-          {isSupreme
-            ? 'All Sub-Franchise accounts under your Supreme network.'
-            : 'All Sub-Franchise accounts under your Prime login.'}
-          {' '}
           {!isSupreme && (
             <>
               <Link to="/franchise/create-sub">Create Sub</Link>

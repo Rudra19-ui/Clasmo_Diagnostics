@@ -161,10 +161,6 @@ export default function ResultEntry() {
         <h2 className="page-heading">
           {canEnter && !canVerify ? 'Machine Result Entry' : 'Result Entry & Verification'}
         </h2>
-        <p className="portfolio-intro">
-          Patient details are filled from the booking. Enter machine readings in the empty result fields,
-          submit for pathologist review, then approve to release the final report to the franchisee.
-        </p>
 
         {!searchParams.get('registrationId') && (
           <section className="clinical-panel no-print">
@@ -198,7 +194,7 @@ export default function ResultEntry() {
                   {!registrations.length ? (
                     <tr>
                       <td colSpan="6" className="empty-msg" data-label="">
-                        Search by lab code, or scan a sample barcode to open this report format.
+                        No bookings.
                       </td>
                     </tr>
                   ) : registrations.map((r) => (
@@ -292,15 +288,7 @@ export default function ResultEntry() {
                         reportComments={ordered?.report_comments || meta.report_comments || ''}
                         clinicalSignificance={ordered?.clinical_significance || meta.clinical_significance || ''}
                         reportExtraSections={ordered?.report_extra_sections || meta.report_extra_sections || null}
-                        footerNote={
-                          index === Object.keys(parameterGroups).length - 1
-                            ? (isVerified
-                              ? 'This final report is approved and available to the franchisee account.'
-                              : isEntered
-                                ? 'Machine readings submitted. Pathologist must cross-verify and approve before franchisee access.'
-                                : 'Same Clasmo letterhead as Sample Report. Enter machine readings in the result placeholders.')
-                            : ''
-                        }
+                        footerNote=""
                         actions={index === Object.keys(parameterGroups).length - 1 ? (
                           <>
                             {canEnter && !isVerified && (

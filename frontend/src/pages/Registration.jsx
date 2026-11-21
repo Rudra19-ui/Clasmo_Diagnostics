@@ -321,9 +321,6 @@ export default function Registration({
               </ul>
             </nav>
             <h2 className="page-heading">{pageTitle || 'New Entry'}</h2>
-            <p className="portfolio-intro">
-              Same registration form and catalog data used for Test Registration — create a new patient booking here.
-            </p>
           </header>
         )}
         <section className="reg-sketch-panel" aria-label="Patient information">

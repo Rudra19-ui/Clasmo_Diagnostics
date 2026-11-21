@@ -156,42 +156,35 @@ export const RECEPTION_PAGES = [
     path: 'sample-accession',
     title: 'Sample Accession',
     activePage: 'sample-accession',
-    description: 'Accession incoming samples, link barcodes, and mark samples received in the lab.',
   },
   {
     path: 'extra-sample',
     title: 'Extra Sample',
     activePage: 'extra-sample',
-    description: 'Scan unlinked barcodes and save them as extra samples for follow-up.',
   },
   {
     path: 'out-sources',
     title: 'Out Sources',
     activePage: 'out-sources',
-    description: 'Track samples and tests sent to external / outsource partner laboratories.',
   },
   {
     path: 'out-received',
     title: 'Out Received',
     activePage: 'out-received',
-    description: 'Record and review results received back from outsource partner laboratories.',
   },
   {
     path: 'sample-rack',
     title: 'Sample Rack',
     activePage: 'sample-rack',
-    description: 'Assign samples to storage racks and shelf positions in the lab.',
   },
   {
     path: 'sample-log',
     title: 'Sample Log',
     activePage: 'sample-log',
-    description: 'View the chronological log of sample collection, movement, and status changes.',
   },
   {
     path: 'scan-log',
     title: 'Scan Log',
     activePage: 'scan-log',
-    description: 'Audit trail of barcode / tube scans performed at reception and accession.',
   },
 ];

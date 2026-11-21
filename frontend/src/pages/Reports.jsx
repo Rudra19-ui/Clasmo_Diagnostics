@@ -6,10 +6,10 @@ import { api } from '../services/api';
 import { formatDate } from '../utils/date';
 
 const REPORTS = [
-  { id: 'daily', label: 'Daily Summary', desc: 'registrations and revenue for the day' },
-  { id: 'collection', label: 'Collection Report', desc: 'home collection and phlebotomy' },
-  { id: 'outstanding', label: 'Outstanding Report', desc: 'pending payments' },
-  { id: 'tat', label: 'TAT Report', desc: 'turnaround time analysis' },
+  { id: 'daily', label: 'Daily Summary' },
+  { id: 'collection', label: 'Collection Report' },
+  { id: 'outstanding', label: 'Outstanding Report' },
+  { id: 'tat', label: 'TAT Report' },
 ];
 
 export default function Reports() {
@@ -44,12 +44,11 @@ export default function Reports() {
         <ul className="report-links">
           {REPORTS.map((r) => (
             <li key={r.id} id={r.id}>
-              <a href={`#${r.id}`} onClick={(e) => { e.preventDefault(); generate(r.id); }}>{r.label}</a> — {r.desc}
+              <a href={`#${r.id}`} onClick={(e) => { e.preventDefault(); generate(r.id); }}>{r.label}</a>
             </li>
           ))}
         </ul>
         <section className="content-panel">
-          <p>Select a report from the list above. Use filters and click Generate.</p>
           <FilterPanel filters={filters} onChange={setFilters} onSearch={() => generate()} />
           <button type="button" className="btn-blue" onClick={() => generate()}>Generate Report</button>
           <div className="card-placeholder tall" style={{ marginTop: 12 }}>

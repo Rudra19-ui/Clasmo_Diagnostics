@@ -183,10 +183,6 @@ export default function FranchiseTransferPricingPanel({ mode = 'admin' }) {
 
         <h2 className="page-heading">{config.pageTitle}</h2>
         <p className="portfolio-intro">
-          {config.allowLevelSelect
-            ? 'Copy saved per-test rates between accounts of the same level (Supreme→Supreme, Prime→Prime, or Sub→Sub).'
-            : `Copy saved per-test rates from one ${roleLabel} account to another.`}
-          {' '}
           <Link to={config.bulkPricingPath}>Back to rate list</Link>
         </p>
 

@@ -1,0 +1,18 @@
+[
+  {
+    "test_name": "Fibrinogen",
+    "match_names": ["FIBRINOGEN"],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "FIBRINOGEN",
+        "unit": "mg/dl",
+        "method": "Clauss",
+        "reference_range_male": "200 - 400",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "~~End of report~~"
+  }
+]

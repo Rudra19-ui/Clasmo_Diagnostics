@@ -18,7 +18,6 @@ export default function AdminModule({ module }) {
           <div>
             <p className="admin-module-category">{module.columnTitle}</p>
             <h2 className="page-heading">{module.label}</h2>
-            <p className="admin-module-desc">{module.desc}</p>
           </div>
           <Link to="/administration" className="btn-outline">← Back to Administration</Link>
         </div>
@@ -26,7 +25,6 @@ export default function AdminModule({ module }) {
           <div className="admin-module-placeholder">
             <span className="admin-module-icon" aria-hidden>⚙</span>
             <h3>{module.label}</h3>
-            <p>This module is available from the Administration menu.</p>
           </div>
         </section>
       </main>

@@ -105,8 +105,6 @@ export default function FranchiseSupremeList() {
         </div>
 
         <p className="portfolio-intro">
-          All Supreme, Prime, and Sub-Franchise accounts in your scope.
-          {' '}
           <Link to="/admin/add-franchisee">Add Franchisee</Link>
           {' · '}
           <Link to="/admin/franchise-bulk-pricing">Franchise Pricing</Link>

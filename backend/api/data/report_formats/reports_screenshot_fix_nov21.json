@@ -1,0 +1,194 @@
+[
+  {
+    "test_name": "Chromosome Analysis, Blood (Karyotyping)",
+    "match_names": ["Chromosome Analysis, Blood (Karyotyping)"],
+    "sample_type": "SODIUM HEPARIN",
+    "parameters": [
+      {
+        "parameter_name": "Specimen",
+        "unit": "",
+        "method": "",
+        "sample_value": "Sample quality is optimum for the test",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "CYTOGENETICS REPORT",
+        "unit": "",
+        "method": "",
+        "sample_value": "METAPHASES COUNTED: 20\nCULTURE TYPE: 72 HRS PHA STIMULATED\nMETAPHASES ANALYZED: 20\nBANDING TECHNIQUE: GTG\nMETAPHASES KARYOTYPED: 20\nBANDING RESOLUTION: 400",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "RESULTS",
+        "unit": "",
+        "method": "",
+        "sample_value": "KARYOTYPE : 46,XY",
+        "sort_order": 3
+      }
+    ],
+    "report_extra_sections": {
+      "_report_layout": "table",
+      "Comments": "The karyotype report is enclosed herewith and is normal.\n\nWe examined the metaphases for any structural or numerical chromosomal abnormalities. No evidence of defects was found.\n\nThe metaphases showed normal and uniform patterns across the sample."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Cardiolipin Antibodies IgM",
+    "match_names": ["Cardiolipin Antibodies IgM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Cardiolipin Antibodies IgM",
+        "unit": "Index Value",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_display": "0 - 0.8",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Reference Range\n< 0.8 : Negative\n0.8-1.2 : Equivocal\n> 1.2 : Positive",
+      "Comments": "Anticardiolipin antibodies (ACA) belong to the group of Antiphospholipid antibodies which are positive in 30-40% cases of Systemic lupus erythematosus and also in patients with other Rheumatic diseases. Presence of cardiolipin antibodies is considered to be of significant diagnostic relevance in cases of Venous/Arterial thrombosis, Thrombocytopenia, Livedo reticularis, Habitual abortions and Neurological manifestations. Elevated ACA levels are also seen in patients with Cardiovascular insufficiency and Myocardial infarction."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Vitamin E",
+    "match_names": ["VITAMIN E"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "VITAMIN E (TOCOPHEROL), SERUM",
+        "unit": "mg/L",
+        "method": "HPLC",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Interpretation :\nREFERENCE GROUP | REFERENCE RANGE IN mg/L\nPremature infants | 1-5\n1-12 years | 3-9\n13-19 years | 6-10\nAdults | 5-18\n\nCRITERIA | LEVELS OF VITAMIN E IN mg/L\nSignificant deficiency | < 3\nSignificant excess | > 40",
+      "Comments": "Vitamin E / Tocopherol is a fat-soluble vitamin which has antioxidant properties. Corn & soybeans are rich in vitamin E. Deficiency is uncommon but may occur as a result of malabsorption, in total parenteral nutrition, and in premature infants. Deficiency in children leads to reversible motor and sensory neuropathies. Vitamin E toxicity has not been established clearly. Low blood levels of vitamin E may be associated with Abetalipoproteinemia. Chronic excessive ingestion has been implicated as a cause of Thrombophlebitis.",
+      "USES": "Evaluation of individuals with motor and sensory neuropathies.\nMonitoring Vitamin E status of premature infants requiring oxygenation.\nEvaluation of individuals with intestinal malabsorption of lipids."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Fluid C/S",
+    "match_names": ["FLUID C/S"],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "FLUID C/S",
+        "unit": "",
+        "method": "Disc Diffusion",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Incubation period",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "Colony count",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 3
+      }
+    ],
+    "report_extra_sections": {
+      "REMARKS": "Condition which can cause a false negative Cultures :\n1. Patient is on Antibiotics.\n2. Anaerobic bacteria.\n3. Fastidious aerobic bacteria which are not able to grow on routine culture media.\n4. Besides all these factors, at least in 25-40 % of cases there is on direct correlation between in vivo clinincal pictures and in-vitro culture result.",
+      "INTERPRETATION": "(++++) or (+++) : maximum sensitivity\n(++) : moderate sensitivity\n(+) : minimum sensitivity\n(R) : resistant"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Iron",
+    "match_names": ["IRON"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "IRON",
+        "unit": "µg/dl",
+        "method": "FERROZINE METHOD WITHOUT DEPROTEINIZATION",
+        "reference_range_male": "65 - 175",
+        "reference_range_display": "65 - 175",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Ferritin",
+    "match_names": ["FERRITIN"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "FERRITIN",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "reference_range_male": "22 - 322",
+        "reference_range_display": "The following Reference Range patients with several diagnosed conditions were determined (ng/mL)\nIron Deficiency: 0.68–34.5\nOther Anemias: 13.0–1390\nIron Overload: 334.6–8573\nRenal Dialysis: 31.3–1321\nChronic Liver Disease: 7.9–12,826",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Summary and Explanation of the Test": "Ferritin is a compound of iron molecules bound to apoferritin, a protein shell that comprises nearly 25% of total body iron. Ferritin plays a significant role in the absorption, storage, and release of iron. As the storage form of iron, ferritin remains in body tissues until needed for erythropoiesis. When required, iron molecules are released from the apoferritin shell and bind to transferrin, the circulating plasma protein that transports iron to erythropoietic cells.\n\nAlthough dietary iron is poorly absorbed, the body carefully conserves its iron stores, reabsorbing most of the iron released from the breakdown of red blood cells. The body typically loses only 1 to 2 mg of iron per day, which is generally restored by iron absorbed in the small intestine from dietary sources. Ferritin is found in serum in low concentrations and is directly proportional to the body’s iron stores. Serum ferritin concentration, when analyzed with other factors such as serum iron, iron-binding capacity, and tissue iron stores, is valuable in diagnosing iron-deficiency anemias, anemias of chronic infection, and conditions like thalassemia and hemochromatosis associated with iron overload. Measurement of serum ferritin is particularly valuable in distinguishing iron-deficiency anemias caused by low iron stores from those due to inadequate iron utilization."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Sputum Afb",
+    "match_names": ["SPUTUM AFB"],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "Type of Specimen",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "AFB (Ziehl Neelsen) Stain",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 2
+      }
+    ],
+    "report_note": "Recommended to collect early morning deep cough sputum sample.",
+    "clinical_significance": "Most samples that are submitted for acid-fast bacilli (AFB) testing are collected because the health care practitioner suspects that a person has tuberculosis (TB), a lung infection caused by Mycobacterium tuberculosis. Mycobacteria are called acid-fast bacilli because they are a group of rod-shaped bacteria (bacilli) that can be seen under the microscope following a staining procedure where the bacteria retain the color of the stain after an acid wash (acid-fast). AFB laboratory tests detect the bacteria in a person's sample and help identify an infection caused by AFB. There are several types of AFB that may be detected with this testing; however, the most common and medically important ones are members of the genus Mycobacterium. Mycobacterium tuberculosis is one of the most prevalent and infectious species of mycobacteria. Since TB is transmitted through the air when an infected person sneezes, coughs, speaks, or sings, it is a public health risk. It can spread in confined populations, such as in the home and schools, correctional facilities, and nursing homes. Those who are very young, elderly, or have preexisting diseases and conditions, such as AIDS, that compromise their immune systems tend to be especially vulnerable. AFB testing can help diagnose, track, and minimize the spread of TB in these populations and help determine the effectiveness of treatment. Another group of mycobacteria referred to as nontuberculous mycobacteria (NTM) can also cause infections. However, only a few of the more than 60 species of mycobacteria that have been identified cause infections in humans. Some examples include Mycobacterium avium-intracellulare complex (MAC), which can cause lung infection and disseminated disease in people with weakened immune systems. In addition to TB, AFB testing can help identify infections caused by these nontuberculous mycobacteria.",
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields — Negative\n<9 AFB in 100 Oil Immersion Fields — +\n10-99 AFB in 100 Oil Immersion Fields — ++\n1-9 AFB per Oil Immersion Field — +++\n>10 AFB per Oil Immersion Field — ++++"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Fibrinogen Degradation Product (Fdp)",
+    "match_names": ["Fibrinogen Degradation Product (FDP)", "Fibrinogen Degradation Product (Fdp)"],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "FIBRINOGEN DEGRADATION PRODUCTS (FDP)",
+        "unit": "ug/mL",
+        "method": "Latex Agglutination",
+        "reference_range_male": "0 - 5",
+        "reference_range_display": "0 - 5",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Reference Range\n<5 : Negative\n5-20 : Positive\n>20 : Strongly Positive",
+      "Comments": "Fibrin Degradation Products (FDP) indicate only plasmin-cleaved fibrinogen / soluble or insoluble fibrin, unlike D-dimer, which indicates both thrombin & plasmin formation. In Disseminated Intravascular Coagulation (DIC), both thrombin and plasmin are generated."
+    },
+    "report_comments": "~~End of report~~"
+  }
+]

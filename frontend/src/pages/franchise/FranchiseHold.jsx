@@ -66,10 +66,6 @@ export default function FranchiseHold() {
             </ul>
           </nav>
           <h2 className="page-heading">Hold Tests</h2>
-          <p className="portfolio-intro">
-            Tests put on hold for bookings you (or your franchises) created.
-            Lab staff place holds by barcode; those records appear here only for your entries.
-          </p>
         </header>
 
         {error && <p className="login-error" role="alert">{error}</p>}

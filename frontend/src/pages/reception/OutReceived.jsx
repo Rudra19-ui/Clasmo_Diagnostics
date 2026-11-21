@@ -127,10 +127,6 @@ export default function OutReceived() {
             </ul>
           </nav>
           <h2 className="page-heading">Out Received</h2>
-          <p className="portfolio-intro">
-            Scan outsourced samples arriving at your zone. Rows turn yellow when received and green
-            after the lab report is uploaded.
-          </p>
         </header>
 
         <section className="franchise-module-panel">

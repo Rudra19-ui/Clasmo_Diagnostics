@@ -1,0 +1,135 @@
+[
+  {
+    "test_name": "Afb C/S (Any Fluid)",
+    "match_names": ["AFB C/S (ANY FLUID)"],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "Sample Type Preliminary Z-N Stain Report",
+        "unit": "2nd Week Result",
+        "method": "",
+        "sample_value": "1st Week Result",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "3rd Week Result",
+        "unit": "5th Week Report",
+        "sample_value": "4th Week Result",
+        "sort_order": 2
+      }
+    ],
+    "report_extra_sections": {},
+    "report_comments": ""
+  },
+  {
+    "test_name": "Helicobacter Pylori - IgG",
+    "match_names": ["HELICOBACTER PYLORI - IGG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HELICOBACTER PYLORI - IGG",
+        "unit": "U/ml",
+        "method": "CLIA",
+        "reference_range_male": "0 - 0.9",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Blood testing detects antibodies, not H. pylori antigen or the organism itself,A positive IgG indicates that the patient has been infected with H. pylori at some point; it is positive, not necessarily current infection. Usefulness and limitations: Serologic testing has poor specificity for evaluating success or failure of H. pylori treatment, because antibodies may remain elevated for months to years after eradication. Therefore, IgG must not be used as test-of-cure. Instead, use a stool antigen test or urea breath test performed ≥4 weeks after completion of therapy. Interpreting a result: Elevated H. pylori antigen levels are indicative of active infection and may be associated with various gastrointestinal disorders, including acute or chronic gastritis, gastric and duodenal ulcers, and, in some cases, gastric carcinoma. In the pretreatment setting, positive antigen results indicate infection with H. pylori and negative results indicate lack of infection. In the posttreatment setting, negative antigen results indicate eradication if testing is performed at least 4 weeks after therapy is completed. Positive results indicate treatment failure. Equivocal results with the polyclonal EIA test indicate that the optical density detected falls between positive and negative cutoff values, and the test likely needs to be repeated. Serologic testing has poor specificity for evaluating success or failure of H. pylori treatment regimens.",
+    "report_comments": ""
+  },
+  {
+    "test_name": "HELICOBACTER PYLORI - IgA",
+    "match_names": ["HELICOBACTER PYLORI - IgA", "HELICOBACTER PYLORI - IGA"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HELICOBACTER PYLORI - IgA",
+        "unit": "U/ml",
+        "method": "CLIA",
+        "reference_range_male": "0 - 0.9",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "Negative : < 0.90 Borderline : 0.9 - 1.1 Positive : >= 1.1 Blood tests detect antibodies against H. pylori, not bacterial antigen; they therefore indicate immune exposure, not the presence of organism in the stomach at the time of testing."
+    },
+    "report_comments": ""
+  },
+  {
+    "test_name": "AFB Stain (Z-N Stain) 1ST Sample FOR SPUTUM",
+    "match_names": ["AFB Stain (Z-N Stain) 1ST Sample FOR SPUTUM"],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "AFB Stain (Z-N Stain) 1ST Sample FOR SPUTUM",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields - Negative <9 AFB in 100 Oil Immersion Fields - + 10-99 AFB in 100 Oil Immersion Fields - ++ 1-9 AFB per Oil Immersion Field - +++ >10 AFB per Oil Immersion Field - ++++"
+    },
+    "report_comments": ""
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 2Nd Sample For Sputum",
+    "match_names": ["AFB Stain (Z-N Stain) 2ND Sample FOR SPUTUM"],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "AFB Stain (Z-N Stain) 2ND Sample FOR SPUTUM",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields - Negative <9 AFB in 100 Oil Immersion Fields - + 10-99 AFB in 100 Oil Immersion Fields - ++ 1-9 AFB per Oil Immersion Field - +++ >10 AFB per Oil Immersion Field - ++++"
+    },
+    "report_comments": ""
+  },
+  {
+    "test_name": "Sputum Afb Culture For Att",
+    "match_names": ["SPUTUM AFB CULTURE FOR ATT"],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "Sample Type : AFB Culture (VersaTREK) Method",
+        "unit": "2nd Week Result",
+        "method": "VersaTREK Automated Culture System",
+        "sample_value": "1st Week Result",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "3rd Week Result",
+        "unit": "5th Week Report",
+        "sample_value": "4th Week Result",
+        "sort_order": 2
+      }
+    ],
+    "report_comments": ""
+  },
+  {
+    "test_name": "Afb Stain (Z-N Stain) 3RD Sample FOR SPUTUM",
+    "match_names": ["AFB Stain (Z-N Stain) 3RD Sample FOR SPUTUM"],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {
+        "parameter_name": "AFB Stain (Z-N Stain) 3RD Sample FOR SPUTUM",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields - Negative <9 AFB in 100 Oil Immersion Fields - + 10-99 AFB in 100 Oil Immersion Fields - ++ 1-9 AFB per Oil Immersion Field - +++ >10 AFB per Oil Immersion Field - ++++"
+    },
+    "report_comments": ""
+  }
+]

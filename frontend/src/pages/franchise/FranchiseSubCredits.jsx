@@ -104,10 +104,6 @@ export default function FranchiseSubCredits() {
 
         <h2 className="page-heading">Sub Credits</h2>
         <p className="portfolio-intro">
-          {isSupreme
-            ? 'Credit or debit wallet balances for Sub accounts in your network.'
-            : 'Credit or debit wallet balances for Sub accounts under your Prime login.'}
-          {' '}
           <Link to="/franchise/sub-franchisee">Sub List</Link>
         </p>
 

@@ -56,7 +56,6 @@ export default function BillingList() {
             </ul>
           </nav>
           <h2 className="page-heading">Billing List</h2>
-          <p className="portfolio-intro">Search generated bills by date.</p>
         </header>
 
         <section className="franchise-module-panel">

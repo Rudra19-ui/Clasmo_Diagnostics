@@ -1197,11 +1197,11 @@ class RegistrationSerializer(serializers.ModelSerializer):
             price = item.get('price', test.price)
             registration_tests.append(
                 RegistrationTest(
-                    registration=registration,
-                    test=test,
-                    price=price,
-                    discount=item.get('discount', 0),
-                    refund=item.get('refund', 0),
+                registration=registration,
+                test=test,
+                price=price,
+                discount=item.get('discount', 0),
+                refund=item.get('refund', 0),
                 )
             )
             total += float(price)

@@ -256,15 +256,6 @@ export default function SampleReport() {
     loadPatientReport(barcodeInput);
   }
 
-  function selectLinkedFormat(asset) {
-    if (asset.test) {
-      setSelectedId(String(asset.test));
-      clearPatientReport();
-      const linkedTest = tests.find((test) => String(test.id) === String(asset.test));
-      if (linkedTest?.name) setSearch(linkedTest.name);
-    }
-  }
-
   const isLive = Boolean(patientReport?.found);
   const demographics = isLive
     ? (patientReport?.demographics || PLACEHOLDER_DEMOGRAPHICS)
@@ -277,8 +268,7 @@ export default function SampleReport() {
   }));
   const sampleRows = parameters.map((param) => ({
     ...param,
-    result: '',
-    sample_value: '',
+    result: (param.sample_value || '').trim(),
   }));
   const sheetRows = isLive ? liveRows : sampleRows;
   const porPdfs = useMemo(
@@ -302,11 +292,6 @@ export default function SampleReport() {
             ? `Reports Format — ${packageInfo.name}`
             : 'Reports Format'}
         </h2>
-        <p className="portfolio-intro">
-          {packageMode
-            ? `Blank sample formats for all ${packageInfo?.test_count || packageReports.length || ''} tests in this profile. Print / PDF opens every sheet.`
-            : 'One Clasmo letterhead format for the whole catalog. Choose any test — only the test name, sample type, and parameters change. You can refine parameters later via CSV Import.'}
-        </p>
         {isAdmin && coverage && (
           <div className="sample-report-coverage-banner no-print">
             <p>
@@ -345,50 +330,6 @@ export default function SampleReport() {
             ))}
           </div>
         )}
-
-        <section className={`content-panel portfolio-panel${franchise ? ' franchise-module-panel' : ''}`}>
-          <h3 className="test-addition-subtitle">Sample report files</h3>
-          <div className="report-format-grid">
-            {formats.length === 0 && !loading && (
-              <p className="portfolio-empty">No sample report files uploaded yet.</p>
-            )}
-            {formats.map((asset) => {
-              const href = asset.file_url || asset.external_url;
-              const isActive = selectedId && String(asset.test) === String(selectedId);
-              return (
-                <article
-                  key={asset.id}
-                  className={`report-format-card${isActive ? ' is-active' : ''}`}
-                >
-                  <div className={`report-format-badge report-format-badge--${asset.file_type}`}>
-                    {asset.file_type === 'pdf' ? 'PDF' : 'Image'}
-                    {asset.test_name ? ` · ${asset.test_name}` : (asset.is_demo ? ' · Demo' : ' · Master')}
-                  </div>
-                  <h3>{asset.title}</h3>
-                  <p>{asset.description || 'Sample report format'}</p>
-                  <div className="report-format-card-actions">
-                    {asset.test ? (
-                      <button
-                        type="button"
-                        className="portfolio-profile-link"
-                        onClick={() => selectLinkedFormat(asset)}
-                      >
-                        Open format preview →
-                      </button>
-                    ) : null}
-                    {href ? (
-                      <a href={href} target="_blank" rel="noreferrer" className="portfolio-profile-link">
-                        Open {asset.file_type === 'pdf' ? 'PDF' : 'image'} →
-                      </a>
-                    ) : (
-                      <span className="report-format-placeholder">File placeholder — upload via admin media later</span>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
 
         <section className={`content-panel portfolio-panel${franchise ? ' franchise-module-panel' : ''}`}>
           <h3 className="test-addition-subtitle">
@@ -470,11 +411,7 @@ export default function SampleReport() {
                   clinicalSignificance={report.clinical_significance || ''}
                   reportExtraSections={report.report_extra_sections || null}
                   emptyMessage="No parameters for this test yet."
-                  footerNote={
-                    index === packageReports.length - 1
-                      ? `Blank formats for ${packageInfo?.name || 'this profile'} — use Print / PDF to save all sheets.`
-                      : ''
-                  }
+                  footerNote=""
                 />
               ))}
             </div>
@@ -559,11 +496,7 @@ export default function SampleReport() {
                         </div>
                       ) : null
                     )}
-                    footerNote={
-                      isLive
-                        ? 'Patient demographics and results loaded via sample barcode. Machine values appear after analyzer ingest or result entry.'
-                        : 'This is the shared Clasmo letterhead. Change the selected test to swap parameters; refine units/ranges later anytime.'
-                    }
+                    footerNote=""
                     actions={(
                       <>
                         <Link to="/clinical/result-entry" className="sample-report-btn">

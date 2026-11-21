@@ -1,0 +1,273 @@
+[
+  {
+    "test_name": "Cold agglutinin test",
+    "match_names": ["Cold agglutinin test"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "COLD AGGLUTININ",
+        "method": "Semi-Quantitative Hemagglutination",
+        "reference_range_male": "<1:32",
+        "reference_range_display": "<1:32",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "interpretation": "Titers of 1:32 or higher are considered elevated by this technique. Elevated titers are rarely seen except in primary atypical pneumonia and in certain hemolytic anemias. If the agglutination is not reversible after incubation at 37°C, then the reaction is not due to cold agglutinins."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Triple H Rapid - (HIV,HBsAg,HCV)",
+    "match_names": ["Triple H Rapid - (HIV,HBsAg,HCV)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "HIV 1 Antibody (HIV)", "unit": "-", "method": "RAPID", "sort_order": 1},
+      {"parameter_name": "HIV 2 Antibody (HIV)", "unit": "-", "method": "RAPID", "sort_order": 2},
+      {"parameter_name": "Hepatitis B surface antigen (HBs Ag)", "unit": "-", "method": "Rapid", "sort_order": 3},
+      {"parameter_name": "Hepatitis C virus (HCV )", "unit": "-", "method": "Rapid", "sort_order": 4}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "CA 19.9 (FLUID)",
+    "match_names": ["CA 19.9 (FLUID)"],
+    "sample_type": "Fluid",
+    "parameters": [
+      {
+        "parameter_name": "CA 19.9 :PANCREATIC CANCER MARKER,",
+        "unit": "U/mL",
+        "method": "CLIA",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "The CA 72.4 test is used for monitoring or screening the treatment of gastrointestinal cancer. It can measure the amount of tumor marker related to glycoprotein 72 in the bloodstream that is generally increased in the case of gastric carcinoma. Usually, gastric carcinoma comes with non-specific and vague symptoms that make it difficult to diagnose it in the early stages. Some of the most common symptoms of this are bloated feeling, indigestion, loss of appetite, and heartburn.\n\nEven though it is slow-growing cancer, an asymptomatic precancerous alternation can easily be seen in the stomach's inner lining. CA 72.4 helps in the early detection of stomach carcinoma."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "EGG ALLERGY",
+    "match_names": ["EGG ALLERGY"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "EGG",
+        "unit": "kUA/L",
+        "method": "EIA",
+        "reference_range_male": "0.0 - 0.35",
+        "reference_range_display": "0.0 - 0.35",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Symptoms of an egg allergy reaction can range from mild, such as hives, to severe, such as anaphylaxis. Allergic reactions can be unpredictable, and even very small amounts of egg can cause one.\n\nIf you have an egg allergy, keep an epinephrine injection device with you at all times. Epinephrine is the first-line treatment for anaphylaxis.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Anti ds DNA Antibody",
+    "match_names": ["Anti ds DNA Antibody"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Anti- Ds Dna Antibody",
+        "unit": "Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9\nNormal : < 0.9\nBorderline : 0.91 - 1.2\nHigh : > 1.2",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "dsDNA antibodies are detectable in approximately 85% of patients with untreated SLE, and are rarely detectable in other connective tissue diseases. Weakly positive results caused by low-avidity antibodies to dsDNA are not specific for SLE and can occur in a variety of diseases. Testing for IgG antibodies to dsDNA is indicated in patients who have a positive test for antinuclear antibodies (ANA) along with signs and symptoms that are compatible with the diagnosis of SLE. If the ANA test is negative, there is no reason to test for antibodies to dsDNA. The levels of IgG antibodies to dsDNA in serum are known to fluctuate with disease activity in lupus erythematosus, often increasing prior to an increase in inflammation and decreasing in response to therapy.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "ANTI GLIADIN ANTIBODY",
+    "match_names": ["ANTI GLIADIN ANTIBODY"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANTI GLIADIN ANTIBODY IGA",
+        "method": "Immunoassay (IA)",
+        "reference_range_male": "0 - 19",
+        "reference_range_display": "0 - 19",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "ANTI GLIADIN ANTIBODY IGG",
+        "method": "Immunoassay (IA)",
+        "reference_range_male": "0 - 19",
+        "reference_range_display": "0 - 19",
+        "sort_order": 2
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "• The uses of Gliadin Antibodies take serological tests to diagnose the sensitivity in celiac disease and help doctors to treat the condition accordingly.\n• The test detects the presence of overall anti-gliadin antibodies (AGA) levels inside a body that attack the protein.\n• This is a vigilant test. In patients with celiac disease or allergies, the Gliadin Antibody test gives proper condition as denoted. In addition, test looms 90% accuracy and potentially offers positive results after the definitive diagnostic test.\n• This screening test can be used to find the need for biopsy in a patient.\n• The test is required to diagnose Dermatitis Herpetiformis."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Beta-2- Glycoprotein-1 IgG",
+    "match_names": ["Beta-2- Glycoprotein-1 IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "BETA 2 GLYCOPROTEIN IgG",
+        "unit": "U/ml",
+        "method": "ELISA",
+        "reference_range_male": "0 - 12",
+        "reference_range_display": "Negative: < 12.0\nEquivocal: 12.0-18.0\nPositive: >18.0",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "This test detects and measures one or more classes (IgG,) of beta-2 glycoprotein 1 antibodies. Beta-2 glycoprotein 1 antibody is one of three primary antiphospholipid antibodies, which are autoantibodies that target the body's own lipid-proteins (phospholipids) found in the outermost layer of cells (cell membranes) and platelets. It is less common than the other two, cardiolipin antibody and lupus anticoagulant. Antiphospholipid antibodies interfere with the body's blood clotting process in a way that is not fully understood. Their presence increases a person's risk of developing inappropriate blood clots (thrombi) in both arteries and veins. Antiphospholipid antibodies are most frequently seen in those with antiphospholipid syndrome (APS), an autoimmune disorder associated with blood clots (thrombotic episodes), a low platelet count (thrombocytopenia), or with pregnancy complications such as pre-eclampsia and recurrent miscarriages, especially in the 2nd and 3rd trimesters.\nOne or more antiphospholipid antibodies may also be seen with other autoimmune disorders, such as systemic lupus erythematosus (SLE)."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Chromosome Analysis, Blood (Karyotyping)",
+    "match_names": ["Chromosome Analysis, Blood (Karyotyping)"],
+    "sample_type": "SODIUM HEPARIN",
+    "parameters": [
+      {
+        "parameter_name": "Specimen",
+        "sample_value": "Sample quality is optimum for the test",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "CYTOGENETICS REPORT",
+        "sample_value": "METAPHASES COUNTED: 20\nCULTURE TYPE: 72 HRS PHA STIMULATED\nMETAPHASES ANALYZED: 20\nBANDING TECHNIQUE: GTG\nMETAPHASES KARYOTYPED: 20\nBANDING RESOLUTION: 400",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "RESULTS",
+        "sample_value": "KARYOTYPE : 46,XY",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "COMMENTS :",
+        "sample_value": "The karyotype report is enclosed herewith and is normal.\nWe examined the metaphases for any structural or numerical chromosomal abnormalities. No evidence of defects was found.\nThe metaphases showed normal and uniform patterns across the sample.",
+        "sort_order": 4
+      }
+    ],
+    "report_extra_sections": {"_report_layout": "table"},
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "TPMT Genotyping",
+    "match_names": ["TPMT Genotyping"],
+    "sample_type": "EDTA",
+    "parameters": [
+      {"parameter_name": "TPMT*1", "sort_order": 1},
+      {"parameter_name": "TPMT*2", "sort_order": 2},
+      {"parameter_name": "TPMT*3A", "sort_order": 3},
+      {"parameter_name": "TPMT*3B", "sort_order": 4},
+      {"parameter_name": "TPMT*3C", "sort_order": 5},
+      {"parameter_name": "Test Result", "sort_order": 6}
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "TPMT Allele    GENETIC VARIANT    PREDICTED ENZYME ACTIVITY\n*1    None    Normal enzyme activity\n*2    c.238G>C    Reduced enzyme activity\n*3A    c.460>A and c.719A>G    No enzyme activity\n*3B    c.460G>A    Reduced enzyme activity\n*3C    c.719A>G    Reduced enzyme activity\n\nClinical Background:\nThiopurine drugs (azathioprine, 6-mercaptopurine, and 6-thioguanine) are used to treat patients with leukemia, rheumatic disease, inflammatory bowel disease, or solid organ transplant. These drugs must be metabolized to 6-thioguanine nucleotides (6-TGN) for activity. Thiopurine methyltransferase (TPMT) plays an active role in this drug metabolism pathway, and suboptimal activity of TPMT results in impaired drug metabolism causing adverse drug reactions or lack of therapeutic response.\n\nPolymorphisms in the TPMT gene result in reduced enzymatic activity. TPMT*2 (238G>C), TPMT*3A (460G>A and 719A>G), TPMT*3B (460>A), and TPMT*3C (719A>G) account for reduced TPMT activity in >95% of cases. Patients without a wild-type allele of the TPMT gene are at risk of severe hematological toxicities if standard dosages of thiopurine medications are administered to them.\n\nLimitations:\nThis assay screens only the above-mentioned alleles in the TPMT gene. In cases where none of the variant alleles are detected, a wild-type allele (*1) is reported. Kindly note this does not rule out the absence of rare TPMT genetic variants not screened in this test. This test covers more than 95 percent of non-functional alleles for the tested population. Drug metabolism may be affected by non-genetic factors. Rare diagnostic errors may occur due to primer-site mutations.\n\nNote :\n1. This test predicts the TPMT enzyme activity based on polymorphism at three positions 238, 460, and 719 of the TPMT gene.\n2. Current TPMT phenotype may not be reproducible in patients who have received blood transfusions within 30-60 days of testing."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Rubella -IgG ,CMV-IgG",
+    "match_names": ["Rubella -IgG ,CMV-IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "RUBELLA VIRUS",
+        "unit": "IU/ml",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "CMV IGG",
+        "unit": "IU/ml",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sort_order": 2
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "< 0.90 IU/ml          Negative\n0.90 - 1.10 IU/ml    Borderline\n> 1.10 IU/ml         Positive"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Hepatitis A virus IgM Antibodies (HAV IgM)",
+    "match_names": ["Hepatitis A virus IgM Antibodies (HAV IgM)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HEPATITIS A VIRUS IgM",
+        "unit": "OD Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "REFERENCE": "Negative : < 0.90\nBorderline : 0.9 - 1.1\nPositive : >= 1.1"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "SPUTUM FOR Fungus Culture",
+    "match_names": ["SPUTUM FOR Fungus Culture"],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {"parameter_name": "RESULT", "method": "Disc diffusion", "sort_order": 1},
+      {"parameter_name": "INCUBATION PERIOD", "sort_order": 2},
+      {"parameter_name": "COLONY COUNT", "sort_order": 3},
+      {"parameter_name": "INTERPRETATION:", "sample_value": "(S)- Sensitive (R)-Resistant", "sort_order": 4}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Beta Human Chorionic Gonodotropin Hormone (Bhcg)",
+    "match_names": ["Beta Human Chorionic Gonodotropin Hormone (BHCG)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "BETA HCG",
+        "unit": "mIU/ml",
+        "method": "CLIA",
+        "reference_range_male": "0 - 5",
+        "reference_range_display": "0 - 5\nWeeks 2–4    39.1–8388\nWeeks 5–6    861–88769\nWeeks 6–8    18700–244467\nWeeks 8–10   18700–244467\nWeeks 10–12  143–181899\nWeeks 13–27  6303–97171\nWeeks 28–40  4360–74883",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Comments": "Quantitative test results are reported in milli-international units per millilitre (mIU/mL). hCG should not be detectable if you are not pregnant. If you are pregnant, hCG doubles approximately every two to three days during the first one to two months of the pregnancy. The level of hCG keeps rising throughout the first trimester and declines slowly during the second and third trimesters. The results of quantitative test results may also be considered if hCG testing is being done related to an abnormal pregnancy or other health conditions. Talking with a health care professional is the best way to learn more about your test results and the next steps in your care. Here are some questions you can ask your doctor after taking a pregnancy test:"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Urine 24 hrs Non metanephrine",
+    "match_names": ["Urine 24 hrs Non metanephrine"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "Total volume", "sort_order": 1},
+      {
+        "parameter_name": "Urine 24 hrs Non metanephrine",
+        "unit": "ug24 hrs",
+        "reference_range_male": "75 - 275",
+        "reference_range_display": "75 - 275",
+        "sort_order": 2
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Pheochromocytoma is a rare, though potentially lethal, tumor of chromaffin cells of the adrenal medulla that produces episodes of hypertension with palpitations, severe headaches, and sweating (spells). Patients with pheochromocytoma may also be asymptomatic and present with sustained hypertension or an incidentally discovered adrenal mass.\nPheochromocytomas and other tumors derived from neural crest cells (eg, paragangliomas and neuroblastomas) secrete catecholamines (epinephrine, norepinephrine, and dopamine). Metanephrine and normetanephrine are the 3-methoxy metabolites of epinephrine and norepinephrine, respectively. Metanephrine and normetanephrine are both further metabolized to vanillylmandelic acid. Pheochromocytoma cells also have the ability to oxymethylate catecholamines into metanephrines, which are secreted into circulation."
+    },
+    "report_comments": "~~End of report~~"
+  }
+]

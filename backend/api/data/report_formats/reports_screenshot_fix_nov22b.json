@@ -1,0 +1,292 @@
+[
+  {
+    "test_name": "B K VIRUS",
+    "match_names": ["B K VIRUS"],
+    "sample_type": "PLASMA",
+    "parameters": [
+      {"parameter_name": "BK VIRUS, PCR, QUANTITATIVE", "method": "(Real Time PCR)", "sort_order": 1}
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "RESULT in copies/mL    REMARKS\nNot detected    Sample provided does not contain BKV DNA\n< 50    BKV DNA detected below the linear range of the assay\n50 to 1 X 1000000000    BKV DNA detected within the linear range of the assay",
+      "CLINICAL INFORMATION": "Comment BK Virus (BKV) is an important cause of Interstitial nephritis and associated Nephropathy in recipients of kidney transplants. Upto 5% of renal allograft recipients can be affected by BKV about 40 weeks post transplantation. Presence of BKV DNA in plasma reflects the dynamics of the disease - conversion of plasma from negative to positive for BKV DNA post transplantation , persistence of Nephropathy and reduction in BKV DNA levels after initiating Immunosuppressive therapy. BKV DNA is detectable in urine prior to plasma and hence serves as an indication of impending BKV nephropathy. Viral Loads >100,000 copies / mL in urine also indicate a risk for BKV Nephropathy"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "24 HOURS BENCE JONES PROTEIN URINE",
+    "match_names": ["24 HOURS BENCE JONES PROTEIN URINE"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "24 HOURS BENCE JONES PROTEIN URINE", "sort_order": 1}
+    ],
+    "clinical_significance": "The Bence-Jones protein urine test is used most often to diagnose and check on multiple myeloma, a type of cancer. Or an abnormal Bence-Jones test result may mean you have a type of malignant lymphoma. These are cancers of the lymphatic system. Multiple myeloma is a type of blood cancer that affects plasma cells. These are immune system cells that make antibodies to help fight infections. Most plasma cells live in bone marrow, so multiple myeloma tumors are often found in bone. Bone marrow is where blood cells are made. Multiple myeloma takes up space and leaves less space for normal bone marrow. This can cause problems, such as:\n\nAnemia. This is not enough red blood cells. It can lead to weakness and tiredness.\n\nThrombocytopenia. This is not enough blood platelets called thrombocytes. These are needed to form blood clots. This causes excess bleeding or bruising.\n\nLeukopenia. This is not enough white blood cells. It can lead to a weakening of the immune system.\n\nHealthy plasma cells are just 1 kind of blood cell affected by multiple myeloma. Myeloma tumors also make monoclonal antibodies. Monoclonal means they are all of 1 kind. This makes them ineffective and even harmful. These cells do not fight infections, and they also can damage the kidneys. The monoclonal antibodies are made of 2 types of proteins. Bence-Jones proteins are 1 type. These proteins show up in the urine in many people with multiple myeloma. Myeloma cells also make chemical signals that tell osteoclasts to work a lot. Osteoclasts are cells that break down bone. Because of this, multiple myeloma can weaken bones and cause breaks. The breakdown of bone can also lead to higher levels of calcium in the blood. High blood calcium (hypercalcemia) can cause many problems. These include from thirst and excess urination to dehydration, numbness, weakness, and kidney problems. In rare cases, this may cause coma.\n\nBence-Jones protein can also be in your urine if you have monoclonal gammopathy of undetermined significance (MGUS). With this condition, your plasma cells make more of 1 kind of antibody than they should. But they don't form a tumor or make enough antibodies to do damage. MGUS doesn't generally need treatment. But if you have MGUS, you are at higher risk for multiple myeloma. You are also at higher risk for lymphoma, a cancer affecting white blood cells. You are also at higher risk for amyloidosis. This is the buildup of certain proteins in tissues. For these reasons, you should be watched by a healthcare provider."
+  },
+  {
+    "test_name": "Serotonin-(5-Hydroxy Tryptamine)",
+    "match_names": ["Serotonin-(5-Hydroxy Tryptamine)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Serotonin-(5-Hydroxy Tryptamine)",
+        "unit": "ng/mL",
+        "method": "EIA",
+        "reference_range_male": "70 - 270",
+        "reference_range_display": "70 - 270",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "This is a blood test to measure the level of serotonin in the blood. It is also known as 5 – Hydroxytryptamine (5-HT) test. Serotonin is a neurotransmitter in the brain responsible for transmitting messages between nerve cells and also plays a role in the wake-sleep cycle. Normally, serotonin is present in small amounts in the blood. Large quantities may be secreted continuously or intermittently by some carcinoid tumours. The serotonin test is used as a diagnostic test for carcinoid tumours. Carcinoid tumours are tumour masses that form in the gastrointestinal tracts and the lungs. The test may be performed in individuals with symptoms like flushing of face and neck, abdominal pain, nocturnal diarrhoea, vomiting and nausea."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "CEA (FLUID)",
+    "match_names": ["CEA (FLUID)"],
+    "sample_type": "FLUID",
+    "parameters": [
+      {
+        "parameter_name": "CEA; CARCINO EMBRYONIC ANTIGEN, FLUID",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "This test is not recommended for cancer screening in the general population. 2. False negative / positive results are observed in patients receiving mouse monoclonal antibodies for diagnosis or therapy. 3. Patients with confirmed carcinoma may show normal pre-treatment CEA levels. Hence this assay, regardless of level, should not be interpreted as absolute evidence for presence or absence of malignant disease. The assay value should be used in conjunction with findings from clinical evaluation and other diagnostic procedures. 4. Persistently elevated CEA levels are usually indicative of progressive malignant disease and poor therapeutic response. 5. The concentration of CEA in a given specimen, determined with assays from different manufacturers, may not be comparable due to differences in assay methods, calibration, and reagent specificity."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "ANTI GLIADIN ANTIBODY IGA",
+    "match_names": ["ANTI GLIADIN ANTIBODY IGA"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "ANTI GLIADIN ANTIBODY IGA",
+        "unit": "-",
+        "method": "-",
+        "reference_range_male": "0 - 19",
+        "reference_range_display": "0 - 19",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "Gliadin Antibodies are used in serological tests to diagnose sensitivity in celiac disease and guide treatment.\nThe test detects overall anti-gliadin antibody (AGA) levels that attack the protein in the body.\nIt is a vigilant test, offering 90% accuracy and positive results after the definitive diagnostic test in patients with celiac disease or allergies.\nThis screening test helps determine the need for a biopsy.\nThe test is also essential for diagnosing Dermatitis Herpetiformis."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Pus c/s BACTEC Aerobic",
+    "match_names": ["Pus c/s BACTEC Aerobic"],
+    "sample_type": "PUS",
+    "parameters": [
+      {
+        "parameter_name": "Pus c/s BACTEC Aerobic",
+        "sample_value": "Preliminary Report: No bacterial growth was observed after 48 hours of aerobic incubation.\nSecondary Report: No bacterial growth was observed after 72 hours of aerobic incubation.\nOrganism Isolated: Nil\nAntibiogram: -\nSensitive to: Nil\nIntermediate to: Nil\nResistant to: Nil\nFINAL REPORT: No Bacterial Growth\nNOTE: -",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {"_report_layout": "table"},
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Gene Xpert (CB NAAT) URINE",
+    "match_names": ["Gene Xpert (CB NAAT) URINE"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "Sample Type", "sort_order": 1},
+      {"parameter_name": "Mycobacterium tuberculosis Complex", "method": "(Real Time PCR)", "sort_order": 2},
+      {"parameter_name": "Rifampicin resistance", "sort_order": 3}
+    ],
+    "report_extra_sections": {
+      "_report_layout": "table",
+      "Interpretation": "MYCOBACTERIUM TUBERCULOSIS (MTB) | RIFAMPICIN RESISTANCE | REMARKS\nDETECTED | DETECTED | TARGET DNA DETECTED RESISTANT TO RIFAMPICIN\nNOT DETECTED | NOT DETECTED | TARGET DNA NOT DETECTED\nDETECTED | NOT DETECTED | TARGET DNA DETECTED SENSITIVE TO RIFAMPICIN\nDETECTED | INDETERMINATE | TARGET DNA CONCENTRATION VERY LOW TO DETERMINE RIFAMPICIN RESISTANCE\nINDETERMINATE | INDETERMINATE | TARGET DNA COULD NOT BE DETECTED MAY BE DUE TO PRESENCE TO INHIBITORS",
+      "Note": "A positive result does not necessarily indicate presence of viable organisms. However it indicates a presumptive presence of MTB.\nA negative result does not preclude Mycobacterium Tuberculosis infection because results depend adequate specimen collection, absence of inhibitors, and sufficient DNA to be detected.\nResults may be affected by antecedent or concurrent antibiotic therapy. Hence therapeutic success or failure cannot be assessed by this test as DNA might per following antimicrobial therapy.",
+      "Comments": "Mycobacterium tuberculosis complex (M. tuberculosis, M.bovis, M.microti & M.africanum) are the only Mycobacteria that are transmitted from person to person and therefore are of public health importance. These infections are usually treated by 4 common first line drugs- Rifampicin, Ethambutol, Pyrazinamide & Isoniazid. As documented by WHO Rifampicin resistance is rarely encountered by itself and usually indicates resistance to a number of other anti-tubercular drugs. Resistance t Rifampicin or other first-line drugs usually indicates the need for full susceptibility testing, including testing against second-line agents."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Mycobacterium TB PCR - Qualitative (URINE)",
+    "match_names": ["Mycobacterium TB PCR - Qualitative (URINE)"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "Mycobacterium TB PCR - Qualitative (URINE)", "sort_order": 1}
+    ],
+    "report_extra_sections": {
+      "_report_layout": "table",
+      "Interpretation": "Results | Comments\nMycobacterium tuberculosis complex & Non tuberculosis mycobacteria – Non Detected | Mycobacteria not detected in the sample provided.\nMycobacterium tuberculosis complex Detected | Infection likely with any of the following species – Mycobacterium tuberculosis, Mycobacterium africanum, Mycobacterium bovis, Mycobacterium bovis BCG, Mycobacterium microti, Mycobacterium canettii, Mycobacterium pinnipedi and Mycobacterium mungi.\nNon tuberculous mycobacteria Detected | Infection likely with mycobacterium other than tuberculosis complex.",
+      "Methodology": "MTB/NTM detection is based on amplification of region of IS6110 and MPB64 gene of Mycoplasma tuberculosis (TB) and ITS gene of Nontuberculous mycobacteria (NTM) and for a region of partial sequence of the Paulownia tomentosa external transcribed spacer (Internal control).",
+      "Clinical Significance": "Tuberculosis, or TB, is an infectious bacterial disease caused by Mycobacterium tuberculosis, which most commonly affects the lungs. It is transmitted from person to person via droplets from the throat and lungs of people with the active respiratory disease. The classic symptoms of active TB infection are a chronic cough with blood tinged sputum, fever, night sweats, and weight loss. Infection of other organs carries a wide range of symptoms.",
+      "Recommendation": "Positive PCR results should always be correlated with clinical status and history of the patient. A positive PCR finding in a symptomatic patient, irrespective of the findings on smear and/or culture, warrants active treatment for the Mycobacterium tuberculosis infection. This treatment should be instituted for the recommended length of time and should not be interrupted or discontinued before the entire period has been covered, in spite of symptomatic recovery being achieved partly early in the course of therapy."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Mycoplasma Pneumoniae IgM",
+    "match_names": ["Mycoplasma Pneumoniae IgM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "M.pneumoniae IgM",
+        "unit": "Index",
+        "method": "EIA",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_display": "0 - 0.8",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Interpretation": "RESULT (INDEX)    REMARKS\n< 0.8    NEGATIVE\n0.8 - 1.2    EQUIVOCAL\n> 1.2    POSITIVE",
+      "NOTE": "1. Positive IgM results are consistent with acute infection but false positives may occur. A single positive IgG result only indicates previous immunologic exposure.\n2. This assay should not be used as a screening procedure for the general population. Testing is recommended only if clinical evidence suggests the diagnosis of Mycoplasma pneumoniae associated disease.\n3. Continued presence or absence of antibodies cannot be used to determine success or failure of therapy.\n4. Results should be interpreted in conjunction with clinical evaluation and other diagnostic procedures.",
+      "Comments": "Mycoplasma pneumoniae accounts for nearly 20% of all cases of pneumonia leading to Primary Atypical pneumonia. The disease has an insidious onset with fever and headache before the onset of respiratory symptoms. Symptomatic infections most commonly occur in children and young adults from 2-19 years. Negative IgG / IgM result does not rule out the presence of Mycoplasma pneumonia associated disease as the specimen may have been drawn before the appearance of detectable antibodies. If Mycoplasma infection is clinically indicated, a second specimen should be submitted at least 14 days later."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "ANTI PHOSPHOLIPID ANTIBODY (APL) - IgG,IgM",
+    "match_names": ["ANTI PHOSPHOLIPID ANTIBODY (APL) - IgG,IgM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "ANTI PHOSPHOLIPID ANTIBODY (APL) - IGG", "unit": "U/ml", "method": "ELISA", "reference_range_male": "0 - 12", "reference_range_display": "0 - 12", "sort_order": 1},
+      {"parameter_name": "ANTI PHOSPHOLIPID ANTIBODY (APL) - IGM", "unit": "U/ml", "method": "ELISA", "reference_range_male": "0 - 12", "reference_range_display": "0 - 12", "sort_order": 2}
+    ],
+    "report_extra_sections": {
+      "Interpretation": "<12    Negative\n12-18    Equivocal\n>18    Positive"
+    },
+    "clinical_significance": "Antiphospholipid antibodies are present in 15-20% of all cases of deep vein thrombosis (blood clots) and in one-third of new strokes occurring in people under the age of 50.\nAntiphospholipid antibodies are a major cause of recurrent miscarriages and pregnancy complications when no other causes are found.\nOnce the disease is diagnosed, adequate therapy in most cases can prevent the recurrence of the symptoms. APS is an autoimmune disease which can cause frequent clotting in arteries and veins and/or miscarriages. The clotting results from the presence of proteins in the blood called anti-phospholipid autoantibodies (commonly called aPL) formed against the person's own tissues. These autoantibodies interfere with coagulation, leading to increased clot formation or thrombosis (in which blood flow stops due to a clot).\nThe damage caused by this clotting can vary depending on the site of the clot. For instance, repeated small clots in the heart can cause heart valve thickening or damage, with the risk of releasing clots into blood (called an arterial embolism). aPL also may be associated with heart attacks in young people without any known cardiac risk factors. Blood clots in the arteries in the heart can lead to heart attacks, while blood clots in the arteries in the brain can result in strokes. Blood clots from aPL can occur anywhere in the circulation and can affect any organ in the body."
+  },
+  {
+    "test_name": "COW MILK C/S",
+    "match_names": ["COW MILK C/S"],
+    "sample_type": "MILK",
+    "parameters": [
+      {"parameter_name": "Results", "method": "Disc Diffusion", "sort_order": 1},
+      {"parameter_name": "Incubation period", "sort_order": 2},
+      {"parameter_name": "Colony count", "sort_order": 3}
+    ],
+    "report_extra_sections": {
+      "_report_layout": "table",
+      "INTERPRETATION": "(++++) or (+++) : maximum sensitivity\n(++) : moderate sensitivity\n(+) : minimum sensitivity\n(R) : resistant"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Troponin - I (Quantitative)",
+    "match_names": ["Troponin - I (Quantitative)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "TROPONIN I, SERUM",
+        "unit": "pg/mL",
+        "method": "HIGH SENSITIVE (CMIA)",
+        "reference_range_male": "0 - 25",
+        "reference_range_display": "0 - 25",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "COMMENTS": "Troponin-I is a cardiac marker elevated only in patients suffering from acute Myocardial Infarction. Patients with renal disease or acute muscle injury show normal levels. High sensitivity assays can detect elevated levels of Troponin-I (above the 99th percentile of an apparently healthy reference population) within 3 hours after the onset of chest pain."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "SWAB C/S",
+    "match_names": ["SWAB C/S"],
+    "sample_type": "SWAB",
+    "parameters": [
+      {"parameter_name": "Results", "method": "Disc Diffusion", "sort_order": 1},
+      {"parameter_name": "Incubation period", "sort_order": 2},
+      {"parameter_name": "Colony count", "sort_order": 3}
+    ],
+    "report_extra_sections": {
+      "_report_layout": "table",
+      "Interpretation": "(++++) or (+++) : Maximum sensitivity\n(++) : Moderate sensitivity\n(+) : Minimum sensitivity\n(R) : Resistant"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "TACROLIMUS",
+    "match_names": ["TACROLIMUS"],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Tacrolimus",
+        "unit": "ng/mL",
+        "method": "Chemiluminescent microparticle immunoassay",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "KIDNEY TRANSPLANT RECIPIENT\nRANGES FOR TROUGH LEVEL (ng/ml):\n- 1 Month post-transplant: 12-15\n- 2 to 3 months post-transplant: 10-12\n- 4 to 6 months post-transplant: 5-10\n- >6 months in selected patients: <5 (if graft function is stable, but immunosuppression is highly variable)\nLIVER TRANSPLANT RECIPIENTS: 5-20\nHEART TRANSPLANT RECIPIENTS:\nPEDIATRIC:\n- 0-12 months post-transplant: 10-15\n- >12 months post-transplant: 5-10\nADULT:\n- 0-3 months post-transplant: 10-15\n- 3-6 months post-transplant: 8-12\n- 6-12 months post-transplant: 6-12\n- >12 months post-transplant: 6-10\nTACROLIMUS RESULTS CAN SHOW VARIATIONS DEPENDING ON:\n- Different route of administration, time of collection\n- Time after transplant, type of allograft\n- Different amount & time of dosage, drug distribution (depends on hematocrit & plasma proteins concentration)\n- Different drug company\n- Co-morbid conditions, concomitant use of immunosuppressants & other drugs (e.g., calcium channel blockers, antifungal agents, antibiotics) that inhibit or induce metabolism for Tacrolimus\n- Different test methodologies (advisable to monitor drug levels using the same testing method & laboratory)"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "SPOT urine Protein/Creatinine Ratio",
+    "match_names": ["SPOT urine Protein/Creatinine Ratio"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "Urinary Protein, Total", "unit": "mg/dL", "method": "Spectrophotometry", "reference_range_male": "0 - 25", "reference_range_display": "0 - 25", "sort_order": 1},
+      {"parameter_name": "Urinary Creatinine", "unit": "mg/dL", "method": "Spectrophotometry", "reference_range_male": "30 - 250", "reference_range_display": "30 - 250", "sort_order": 2},
+      {"parameter_name": "PROTEIN/CREATININE RATIO", "method": "CALCULATED", "reference_range_male": "0 - 0.2", "reference_range_display": "0 - 0.2", "sort_order": 3}
+    ],
+    "report_extra_sections": {
+      "Interpretation": "PROTEIN CREATININE RATIO    REMARKS\n<0.20    Normal\n0.20-1.00    Low grade proteinuria\n1.00-5.00    Moderate proteinuria\n>5.00    Nephrosis",
+      "Comments": "Urinary total proteins are nearly negligible in healthy adults. The Protein Creatinine ratio is a simple and convenient method to quantitate and monitor proteinuria in adults with chronic kidney disease. Patients with 2 or more positive results within a period of 1-2 weeks should be labeled as having persistent proteinuria and investigated further."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "FLUORESCENT TREPONEMAL ANTIBODIES; FTA-ABS, SERUM",
+    "match_names": ["FLUORESCENT TREPONEMAL ANTIBODIES; FTA-ABS, SERUM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "FLUORESCENT TREPONEMAL ANTIBODIES; FTA-ABS,", "sort_order": 1}
+    ],
+    "report_extra_sections": {
+      "Note": "1. A negative result does not exclude the possibility of exposure to infection by Treponema pallidum.\n2. False reactive reactions in FTA-ABS are seen in 1% population in patients suffering from chronic diseases like Leprosy & Malaria and Autoimmune diseases like SLE\n3. This test is used for confirmation of syphilis due to its high sensitivity and specificity .",
+      "Comments": "Syphilis is a systemic infectious disease caused by Treponema pallidum. Early Syphilis is not life threatening, but late manifestations affect the life span and patient's productivity. Untreated primary infections in the mother affect the fetus.\nSTATE OF THE DISEASE    PERCENTAGE POSITIVITY\nPrimary Syphilis    80-90\nSecondary Syphilis    99-100\nTertiary Syphilis    98"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "PHENOL URINE, RANDOM",
+    "match_names": ["PHENOL URINE, RANDOM"],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "PHENOL URINE, RANDOM",
+        "unit": "mg/L",
+        "method": "HPLC",
+        "reference_range_male": "0 - 10",
+        "reference_range_display": "0 - 10",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Anti-NMO (AQUAPORIN 4)",
+    "match_names": ["Anti-NMO (AQUAPORIN 4)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "AQP4 (NMO-IgG) Autoantibody Test",
+        "unit": "u/mL",
+        "method": "ELISA",
+        "reference_range_male": "0 - 3",
+        "reference_range_display": "0 - 3",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "DIAGNOSIS OF": "Diagnosis of neuromyelitis optica spectrum disorder (NMOSD).\nDiagnosis of autoimmune AQP4 channelopathy.\nDiagnosis of neuromyelitis optica (NMO).\nDistinguishing NMOSD from multiple sclerosis early in the course of disease.",
+      "CLINICAL INFORMATION": "Neuromyelitis optica (NMO), sometimes called Devic disease or opticospinal multiple sclerosis (MS), is a severe, relapsing, autoimmune, inflammatory, and demyelinating central nervous system disease that predominantly affects optic nerves and spinal cord.\nDetection of NMO/APO4-IgG allows distinction of NMOSD from MS and is indicative of a relapsing disease, mandating initiation of immunosuppression, even after the first attack, thereby reducing attack frequency and disability in the future.",
+      "INTERPRETATION": "A positive value is consistent with a neuromyelitis optica spectrum disorder (NMOSD) and justifies initiation of appropriate immunosuppressive therapy at the earliest possible time. This allows early initiation and maintenance of optimal therapy. Recommend follow-up in 3 to 6 months if NMOSD is suspected.",
+      "CAUTIONS": "AQP4-IgG antibodies may drop below detectable levels in setting of therapies for acute attack (IV methylprednisolone or plasmapheresis) or attack prevention (immunosuppressants)."
+    },
+    "report_comments": "~~End of report~~"
+  }
+]

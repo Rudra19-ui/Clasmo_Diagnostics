@@ -1327,59 +1327,62 @@
       "FINE NEEDLE ASPIRATION CYTOLOGY"
     ],
     "sample_type": "SLIDE",
+    "report_comments": "~~End of report~~",
+    "report_extra_sections": {
+      "_report_layout": "narrative"
+    },
     "parameters": [
       {
-        "parameter_name": "Specimen Type / Site",
+        "parameter_name": "FNAC SITE",
         "unit": "",
         "method": "",
         "reference_range_male": "",
-        "sample_value": "Fnac site not provided.",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "",
         "sort_order": 1
       },
       {
-        "parameter_name": "Clinical History",
+        "parameter_name": "GROSS",
         "unit": "",
         "method": "",
         "reference_range_male": "",
-        "sample_value": "No relevant clinical history is provided.",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Received Three unstained slides.",
         "sort_order": 2
-      },
-      {
-        "parameter_name": "Gross",
-        "unit": "",
-        "method": "",
-        "reference_range_male": "",
-        "sample_value": "Received three air-dried unstained smears for reporting.",
-        "sort_order": 3
-      },
-      {
-        "parameter_name": "Staining Method",
-        "unit": "",
-        "method": "",
-        "reference_range_male": "",
-        "sample_value": "1 Papanicolaou & 1 Giemsa stain.",
-        "sort_order": 4
-      },
-      {
-        "parameter_name": "Specimen Adequacy",
-        "unit": "",
-        "method": "",
-        "reference_range_male": "",
-        "sample_value": "Adequate.",
-        "sort_order": 5
       },
       {
         "parameter_name": "MICROSCOPY",
         "unit": "",
         "method": "",
         "reference_range_male": "",
-        "sample_value": "Smear shows sheets and clusters of polymorphs, histiocytes, and degenerated cells in a necrotic background.",
-        "sort_order": 6
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Smears show abundant neutrophils and polymorphous population of lymphoid cells in a background of extensive necrotic debris and proteinaceous material. No malignant cells are identified in the examined smears.",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "IMPRESSION",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Features are consistent with an acute suppurative inflammatory lesion (lymph node)",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "Advise",
+        "unit": "",
+        "method": "",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "sample_value": "Clinicoradiological correlation and microbiological culture are advised.",
+        "sort_order": 5
       }
-    ],
-    "report_extra_sections": {
-      "IMPRESSION": "F/S/O Acute suppurative abscess. ADVICE: Clinical correlation is advised."
-    }
+    ]
   },
   {
     "test_name": "IMMUNOGLOBULIN-IgE (Total IgE)",
@@ -4444,16 +4447,18 @@
     "match_names": [
       "FT3, FT4, TSH"
     ],
-    "sample_type": "Serum",
+    "sample_type": "SERUM",
+    "report_comments": "Please correlate with clinical conditions.",
     "parameters": [
       {
-        "parameter_name": "TriIodothyronine Free (FT3)",
+        "parameter_name": "Trilodothyronine Free (FT3)",
         "unit": "pg/mL",
         "method": "CLIA",
         "reference_range_male": "2.3 - 4.2",
-        "reference_range_female": "",
+        "reference_range_female": "Pregnancy 2.0 - 3.8",
         "reference_range_child": "",
-        "sample_value": "3.25",
+        "reference_range_display": "2.3 - 4.2\nPregnancy 2.0 - 3.8",
+        "sample_value": "3.5",
         "sort_order": 1
       },
       {
@@ -4463,17 +4468,19 @@
         "reference_range_male": "0.89 - 1.76",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "1.15",
+        "reference_range_display": "0.89 - 1.76\nAdults (21 - 87 Yrs)\nPregnancy\n0.7 - 2.0 : First Trimester\n0.5 - 1.6 : 2nd and 3rd Tri",
+        "sample_value": "1.25",
         "sort_order": 2
       },
       {
-        "parameter_name": "TSH",
+        "parameter_name": "THYROID STIMULATING HORMONE (TSH ULTRASENSITIVE)",
         "unit": "mIU/ml",
         "method": "CLIA",
         "reference_range_male": "0.35 - 5.50",
-        "reference_range_female": "0.4-4.0",
-        "reference_range_child": "0.7-6.4",
-        "sample_value": "",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "reference_range_display": "0.35 - 5.50\n0.46 – 8.10 : 1 Yrs – 5 Yrs\n0.36 – 5.80 : 6 Yrs – 18 Yrs\n0.35 – 5.50 : 18 Yrs – 55 Yrs\n0.50 – 8.90 : >55 yrs\nPregnancy Ranges-\n1st Trimester :0.37 - 3.6\n2nd Trimester :0.38 - 4.04\n3rd Trimester :0.3 - 3.5",
+        "sample_value": "25.7",
         "sort_order": 3
       }
     ]
@@ -4900,7 +4907,12 @@
       "LH,FSH,PRL",
       "LH,Fsh,PRL"
     ],
-    "sample_type": "Serum",
+    "sample_type": "SERUM",
+    "report_comments": "~~End of report~~",
+    "report_extra_sections": {
+      "_report_layout": "table"
+    },
+    "clinical_significance": "Clinical Use — Diagnosis of gonadal function disorders · Management and treatment of infertility in both genders.\n\nDecreased levels — Pituitary deficiency: Pituitary necrosis / infarction · Bromocriptine administration · Pseudohypoparathyroidism.",
     "parameters": [
       {
         "parameter_name": "LUTEINISING HORMONE (LH)",
@@ -4909,6 +4921,7 @@
         "reference_range_male": "",
         "reference_range_female": "",
         "reference_range_child": "",
+        "reference_range_display": "Normally menstruating\nFollicular phase 1.9–12.5\nMidcycle peak 8.7–76.3\nLuteal phase 0.5–16.9\nPregnant < 0.1–1.5\nPostmenopausal 15.9–54.0\nContraceptives 0.7–5.6",
         "sample_value": "3.09",
         "sort_order": 1
       },
@@ -4919,6 +4932,7 @@
         "reference_range_male": "",
         "reference_range_female": "",
         "reference_range_child": "",
+        "reference_range_display": "Normally menstruating\nFollicular Phase 2.5–10.2\nMidcycle Peak 3.4–33.4\nLuteal Phase 1.5–9.1\nPregnant < 0.3\nPostmenopausal 23.0–116.3",
         "sample_value": "6.11",
         "sort_order": 2
       },
@@ -4929,16 +4943,11 @@
         "reference_range_male": "",
         "reference_range_female": "",
         "reference_range_child": "",
+        "reference_range_display": "Nonpregnant 2.8–29.2\nPregnant 9.7–208.5\nPostmenopausal 1.8–20.3",
         "sample_value": "9.45",
         "sort_order": 3
       }
-    ],
-    "report_extra_sections": {
-      "Clinical Information": ". Clinical Use · Diagnosis of gonadal function disorders · Management and treatment of infertility in both genders Decreased levels · Pituitary deficiency: Pituitary necrosis / infarction · Bromocriptine administration · Pseudohypoparathyroidism",
-      "LH reference intervals": "Normally menstruating follicular phase 1.9-12.5; midcycle peak 8.7-76.3; luteal phase 0.5-16.9; Pregnant <0.1-1.5; Postmenopausal 15.9-54.0; Contraceptives 0.7-5.6 mIU/ml.",
-      "FSH reference intervals": "Follicular phase 2.5-10.2; midcycle peak 3.4-33.4; luteal phase 1.5-9.1; Pregnant <0.3; Postmenopausal 23.0-116.3 mIU/ml.",
-      "Prolactin reference intervals": "Nonpregnant 2.8-29.2; Pregnant 9.7-208.5; Postmenopausal 1.8-20.3 ng/ml."
-    }
+    ]
   },
   {
     "test_name": "Lipoprotein (a) [Lp(a)]",
@@ -5025,14 +5034,13 @@
         "reference_range_male": "0.28 - 1.22",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "",
+        "sample_value": "4.36",
+        "reference_range_display": "Menstruation period\n0.15-1.40   Follicular phase\n3.34-25.56 Luteal phase\n4.44-28.03   Mid Luteal phase\n<0.73 post menopause\nPregnancy\nfrist primester-11.22-90.0\nsecond trimester-25.55-89.40\nthird trimester-48.40-422.4",
         "sort_order": 1
       }
     ],
-    "clinical_significance": "Progesterone, in conjunction with estrogens, regulates reproductive tract functions during the menstrual cycle. Progesterone is critical in preparing the endometrium for blastocyst implantation and maintaining pregnancy. The major sources of progesterone are the corpus luteum and the placenta in women. Minor sources of progesterone include the adrenal cortex in men and women and the testes in men. Progesterone levels are low during the follicular phase of the menstrual cycle. After ovulation, progesterone production by the corpus luteum increases rapidly, reaching a maximum concentration 4 to 7 days after ovulation. These levels are maintained for 4 to 6 days, then fall to baseline levels, inducing menstruation. During pregnancy, progesterone levels rise steadily to their highest levels in the third trimester. Clinical evaluation of progesterone confirms ovulation and normal luteal function in nonpregnant women. Inadequate progesterone production by the corpus luteum may indicate luteal phase deficiency (LPD), which is associated with infertility and early miscarriage.",
-    "report_extra_sections": {
-      "Reference Range": "Menstruation period 0.15-1.40 Follicular phase 3.34-25.56 Luteal phase 4.44-28.03 Mid Luteal phase <0.73 post menopause Pregnancy frist primester-11.22-90.0 second primester-25.55-89.40 third primester-48.40-422.4"
-    }
+    "clinical_significance": "Progesterone, in conjunction with estrogens, regulates reproductive tract functions during the menstrual cycle. Progesterone is critical in preparing the endometrium for blastocyst implantation and the maintenance of pregnancy. The major sources of progesterone are the corpus luteum and the placenta in women. Minor sources of progesterone are the adrenal cortex in men and women, and the testes in men. Progesterone levels are low during the follicular phase of the menstrual cycle. After ovulation, progesterone production by the corpus luteum increases rapidly, reaching a maximum concentration 4 to 7 days after ovulation. These levels are maintained for 4 to 6 days then fall to baseline levels, inducing menstruation. During pregnancy, progesterone levels rise steadily to their highest levels in the third trimester.",
+    "report_extra_sections": {}
   },
   {
     "test_name": "PSA- Free (Prostrate Specific Antigen Free)",
@@ -5117,26 +5125,29 @@
     "parameters": [
       {
         "parameter_name": "Typhi D -IgG",
-        "unit": "0 - 0.9",
+        "unit": "Index Value",
         "method": "ELISA",
-        "reference_range_male": "< 1.0 : Negative",
+        "reference_range_male": "0 - 0.9",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "Index Value",
+        "reference_range_display": "0 - 0.9\n< 1.0 : Negative\n> 1.0 : Positive",
+        "sample_value": "0.62",
         "sort_order": 1
       },
       {
         "parameter_name": "Typhi D -IgM",
-        "unit": "0 - 0.9",
+        "unit": "Index Value",
         "method": "-",
-        "reference_range_male": "< 1.0 : Negative",
+        "reference_range_male": "0 - 0.9",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "Index Value",
+        "reference_range_display": "0 - 0.9\n< 1.0 : Negative\n> 1.0 : Positive",
+        "sample_value": "0.79",
         "sort_order": 3
       }
     ],
-    "clinical_significance": "The Typhidot is easy to perform, and requires no special equipment or training of staff for interpretation of results. It will be a useful complementary test to blood culture and the Widal test in the diagnosis of typhoid fever."
+    "clinical_significance": "The Typhidot is easy to perform, and requires no special equipment or training of staff for interpretation of results. It will be a useful complementary test to blood culture and the Widal test in the diagnosis of typhoid fever.",
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Stool Examination",
@@ -5538,13 +5549,13 @@
         "reference_range_male": "0 - 0.9",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "",
+        "sample_value": "0.75",
         "sort_order": 1
       }
     ],
     "clinical_significance": "Chlamydia testing looks for evidence of infection with the bacteria Chlamydia trachomatis. There are several types of tests that can be used to detect chlamydia, including molecular testing, also called Nucleic Acid Amplification Test (NAAT), and cell culture. NAAT is the preferred method for detecting a chlamydia infection. This type of test detects the genetic material (DNA or RNA) of Chlamydia trachomatis. It can be performed using a urine sample or swab of fluid taken from a site of potential infection such as the urethra, vagina, rectum, or eye. Traditionally, NAAT takes a day or more to provide results, but there have also been rapid chlamydia tests developed using NAAT methods. Rapid chlamydia tests can often provide a result within 30 to 90 minutes and are typically performed on urine samples or swabs of fluid taken from the vagina or cervix. Although much less commonly used, cell cultures can help diagnose an infection. Chlamydia cell cultures may be used in children with a suspected infection, when evaluating potential infections in the anus or rectum, and when initial treatment is unsuccessful. In these cases of treatment failure, doctors may use a cell culture to understand which treatments may be most effective for an individual’s infection.",
     "report_extra_sections": {
-      "Reference Range": "Negative: < 0.9 equivocal: 0.9 - 1.1 positive: > 1.1"
+      "Reference Range": "Negative: < 0.9\nequivocal: 0.9 - 1.1\npositive: > 1.1"
     }
   },
   {
@@ -5561,21 +5572,26 @@
         "reference_range_male": "",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "NEGATIVE",
+        "reference_range_display": "",
+        "sample_value": "",
         "sort_order": 1
       },
       {
         "parameter_name": "Titre",
         "unit": "",
         "method": "",
-        "reference_range_male": "- - >1:80",
+        "reference_range_male": ">1:80",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "1:10",
+        "reference_range_display": "",
+        "sample_value": "",
         "sort_order": 2
       }
     ],
-    "clinical_significance": "Autoantibodies directed against the contractile elements of striated muscle are found in 30% of adult patients with myasthenia gravis and in 80% of those with thymoma. These antibodies may also be detected in patients with: Lambert-Eaton myasthenic syndrome, small-cell lung carcinoma, breast carcinoma, patients treated with D-penicillamine, bone marrow transplant recipients having graft-versus-host disease, and autoimmune liver disorders. While this test is used as a serological aid in the diagnosis of thymoma, especially in patients with onset of myasthenia gravis (MG) younger than 45 years, it is more predictive of thymoma when accompanied by a muscle acetylcholine receptor (AChR) modulating antibody value of 90% or greater AChR loss and is most predictive of thymoma when accompanied by collapsin response-mediator protein-5-IgG (CRMP-5-IgG). Serial measurements are useful after treatment of thymoma. Measurements of muscle AChR binding, muscle AChR modulating antibody, and CRMP-5-IgG (if initially positive) are also recommended. Please correlate with clinical conditions"
+    "clinical_significance": "Autoantibodies directed against the contractile elements of striated muscle are found in 30% of adult patients with myasthenia gravis and in 80% of those with thymoma. These antibodies may also be detected in patients with: Lambert-Eaton myasthenic syndrome, small-cell lung carcinoma, breast carcinoma, patients treated with D-penicillamine, bone marrow transplant recipients having graft-versus-host disease, and autoimmune liver disorders.\n\nWhile this test is used as a serological aid in the diagnosis of thymoma, especially in patients with onset of myasthenia gravis (MG) younger than 45 years, it is more predictive of thymoma when accompanied by a muscle acetylcholine receptor (AChR) modulating antibody value of 90% or greater AChR loss and is most predictive of thymoma when accompanied by collapsin response-mediator protein-5-IgG (CRMP-5-IgG). Serial measurements are useful after treatment of thymoma. Measurements of muscle AChR binding, muscle AChR modulating antibody, and CRMP-5-IgG (if initially positive) are also recommended.",
+    "report_extra_sections": {},
+    "report_note": "",
+    "report_comments": ""
   },
   {
     "test_name": "Apolipoprotein B/A1",
@@ -5725,11 +5741,11 @@
         "reference_range_male": "22 - 29",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "",
+        "sample_value": "24",
         "sort_order": 1
       }
     ],
-    "clinical_significance": "This test measures the total carbon dioxide in your blood. It checks for an electrolyte or acid-base (pH) imbalance and is almost always done along with other electrolytes to show whether your sodium, potassium, chloride, and bicarbonate levels are in balance. It is often ordered as part of a renal profile, a collection of tests that help investigate the kidneys. When you breathe, you bring oxygen (O2) into your lungs and release carbon dioxide (CO2). The bicarbonate test measures the total carbon dioxide in your blood which is present in three forms: carbonic acid, carbon dioxide dissolved in blood, and bicarbonate, the dominant form. Your body needs bicarbonate to help keep a normal acid-base (pH) balance. Bicarbonate also works together with sodium, potassium and chloride to maintain electrical neutrality in the cells. Since it measures all three forms of carbon dioxide at once, the bicarbonate test gives your doctor a rough estimation of acid-base balance. This is usually sufficient, but measurements of gases dissolved in the blood may also be done if more information is needed. Blood gas tests, in which blood is drawn from an artery instead of a vein, can give your doctor a more accurate assessment of the body's pH status and show whether your body is taking in enough oxygen and getting rid of enough carbon dioxide.Bicarbonate may also be measured along with sodium, potassium, and possibly chloride in an electrolyte profile as it is the balance of three out of four that gives your doctor the most information."
+    "clinical_significance": "This test measures the total carbon dioxide in your blood. It checks for an electrolyte or acid-base (pH) imbalance and is almost always done along with other electrolytes to show whether your sodium, potassium, chloride, and bicarbonate levels are in balance. It is often ordered as part of a renal profile, a collection of tests that help investigate the kidneys. When you breathe, you bring oxygen (O2) into your lungs and release carbon dioxide (CO2). The bicarbonate test measures the total carbon dioxide in your blood which is present in three forms: carbonic acid, carbon dioxide dissolved in blood, and bicarbonate, the dominant form. Your body needs bicarbonate to help keep a normal acid-base (pH) balance. Bicarbonate also works together with sodium, potassium and chloride to maintain electrical neutrality in the cells. Since it measures all three forms of carbon dioxide at once, the bicarbonate test gives your doctor a rough estimation of acid-base balance. This is usually sufficient, but measurements of gases dissolved in the blood may also be done if more information is needed. Blood gas tests, in which blood is drawn from an artery instead of a vein, can give your doctor a more accurate assessment of the body's pH status and show whether your body is taking in enough oxygen and getting rid of enough carbon dioxide. Bicarbonate may also be measured along with sodium, potassium, and possibly chloride in an electrolyte profile as it is the balance of three out of four that gives your doctor the most information."
   },
   {
     "test_name": "Blood Toxic Element Profile 9 Test",
@@ -5900,13 +5916,13 @@
         "reference_range_male": "70 - 140",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "",
+        "sample_value": "95",
         "sort_order": 1
       }
     ],
     "clinical_significance": "High levels of free copper in the bloodstream can be exceedingly harmful. The eyes, brain, and renal tissue start to absorb the free copper, impairing organ function as copper accumulates and damages surrounding cells. Wilson's disease is an ailment that interferes with the body's ability to eliminate copper. As a result, copper levels in the blood continue to rise. The liver, responsible for converting excess copper into waste for excretion, holds a significant amount of the body's copper. In Wilson's disease, the liver cannot properly filter copper, leading to blood levels of free copper up to six times higher than normal. People with severe Wilson's disease may develop a coppery ring around the irises (the colored part of the eye). Wilson's disease is most commonly detected through a Copper Plasma test, also called a Copper Serum test.",
     "report_extra_sections": {
-      "REFERENCE": "< 6 months 20-70 6 months – 18 years 90-190 Adults · Males 70-140 · Females 80-155"
+      "Reference Range": "REFERENCE GROUP\n< 6 months\t20-70\n6 months – 18 years\t90-190\nAdults\n· Males\t70-140\n· Females\t80-155"
     }
   },
   {
@@ -5938,9 +5954,7 @@
     "test_name": "Dehydroepiandrosterone (Dhea)",
     "match_names": [
       "Dehydroepiandrosterone (Dhea)",
-      "Dhea",
-      "DEHYDROEPIANDROSTERONE (DHEA)",
-      "DHEA"
+      "DEHYDROEPIANDROSTERONE (DHEA)"
     ],
     "sample_type": "SERUM",
     "parameters": [
@@ -5951,7 +5965,7 @@
         "reference_range_male": "34.5 - 568.9",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "",
+        "sample_value": "285",
         "sort_order": 1
       }
     ],
@@ -5965,7 +5979,6 @@
       "Dehydroepiandrosterone Sulphate (Dhea-S)",
       "Dhea-S",
       "DEHYDROEPIANDROSTERONE SULPHATE (DHEA-S)",
-      "DEHYDROEPIANDROSTERONE",
       "Dehydroepiandrosterone Sulphate (DHEA-S)",
       "DHEA-S",
       "Dhea S",
@@ -5980,12 +5993,12 @@
         "reference_range_male": "34.5 - 568.9",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "",
+        "sample_value": "185",
         "sort_order": 1
       }
     ],
     "report_extra_sections": {
-      "INTERPRETATION": "DHEAS testing detects the presence of dehydroepiandrosterone sulphate (DHEAS) in your blood. DHEA sulphate, a steroid hormone found in both sexes, is produced by your adrenal glands. DHEAS levels typically peak around puberty and then decline naturally with age. Dehydroepiandrosterone sulphate This test may be required if you have symptoms of high or low DHEA sulphate levels (DHEAS). Men may not exhibit any symptoms of DHEAS excess. High DHEAS levels in women and girls can cause the following symptoms: Excessive hair growth Voice deepening Irregular menstruation Acne Muscularity Increase Hair thinning"
+      "INTERPRETATION": "DHEAS testing detects the presence of dehydroepiandrosterone sulphate (DHEAS) in your blood. DHEA sulphate, a steroid hormone found in both sexes, is produced by your adrenal glands. DHEAS levels typically peak around puberty and then decline naturally with age.\n\nDehydroepiandrosterone sulphate\n\nThis test may be required if you have symptoms of high or low DHEA sulphate levels (DHEAS). Men may not exhibit any symptoms of DHEAS excess. High DHEAS levels in women and girls can cause the following symptoms:\nExcessive hair growth\nVoice deepening\nIrregular menstruation\nAcne\nMuscularity Increase\nHair thinning"
     }
   },
   {
@@ -6004,34 +6017,20 @@
         "reference_range_male": "0 - 29",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "",
+        "reference_range_display": "0 - 29\n29 AU/mL or less: Negative\n30-40 AU/mL: Equivocal\n41 AU/mL or greater: Positive",
+        "sample_value": "18",
         "sort_order": 1
-      },
-      {
-        "parameter_name": "29 AU/mL or less",
-        "unit": "",
-        "method": "",
-        "reference_range_male": "",
-        "sample_value": "Negative 30-40 AU/",
-        "sort_order": 2
-      },
-      {
-        "parameter_name": "mL",
-        "unit": "",
-        "method": "",
-        "reference_range_male": "",
-        "sample_value": "Equivocal 41 AU/mL or greater:",
-        "sort_order": 3
       }
     ],
-    "report_comments": "Anti-SSA/Ro autoantibodies are used in clinical settings as a diagnostic tool to identify patients with SLE and Sjögren's syndrome. In clinical tests for autoimmune disease, Anti-Ro antibodies are some of the most consistently and frequently detected among autoantibodies."
+    "report_extra_sections": {
+      "Comments": "Anti-SSA/Ro autoantibodies are used in clinical settings as a diagnostic tool to identify patients with SLE and Sjögren's syndrome. In clinical tests for autoimmune disease, Anti-Ro antibodies are some of the most consistently and frequently detected among autoantibodies."
+    },
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Anti SS-B (LA) Antibody",
     "match_names": [
-      "Anti SS-B (LA) Antibody",
-      "LA",
-      "ANTI SS-B (LA) ANTIBODY"
+      "Anti SS-B (LA) Antibody"
     ],
     "sample_type": "SERUM",
     "parameters": [
@@ -6042,36 +6041,37 @@
         "reference_range_male": "0 - 29",
         "reference_range_female": "",
         "reference_range_child": "",
+        "reference_range_display": "0 - 29\n29 AU/mL or less: Negative\n30-40 AU/mL: Equivocal\n41 AU/mL or greater: Positive",
         "sample_value": "",
         "sort_order": 1
-      },
-      {
-        "parameter_name": "29 AU/mL or less",
-        "unit": "",
-        "method": "",
-        "reference_range_male": "",
-        "sample_value": "Negative 30-40 AU/",
-        "sort_order": 2
-      },
-      {
-        "parameter_name": "mL",
-        "unit": "",
-        "method": "",
-        "reference_range_male": "",
-        "sample_value": "Equivocal 41 AU/mL or greater:",
-        "sort_order": 3
       }
     ],
-    "report_comments": "SS-B/La is an extractable nuclear antigen (ENA) composed of a 48-kD protein combined with RNA species. SS-B/La antibodies are found primarily in patients with Sjogren syndrome or lupus erythematosus (LE), where they occur with frequencies of approximately 60% and 15%, respectively."
+    "report_extra_sections": {
+      "Comments": "SS-B/La is an extractable nuclear antigen (ENA) composed of a 48-kD protein combined with RNA species. SS-B/La antibodies are found primarily in patients with Sjogren syndrome or lupus erythematosus (LE), where they occur with frequencies of approximately 60% and 15%, respectively."
+    },
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Cardiolipin Antibodies IgA",
     "match_names": [
-      "Cardiolipin Antibodies IgA",
-      "CARDIOLIPIN ANTIBODIES IGA"
+      "Cardiolipin Antibodies IgA"
     ],
     "sample_type": "SERUM",
-    "parameters": []
+    "parameters": [
+      {
+        "parameter_name": "Cardiolipin Antibodies IgA",
+        "unit": "Index Value",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_display": "0 - 0.8",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "Anticardiolipin antibodies(ACA) belong to the group of Antiphospholipid antibodies which are positive in 30-40% cases of Systemic lupus erythematosus and also in patients with other Rheumatic diseases.\n\nPresence of cardiolipin antibodies is considered to be of significant diagnostic relevance in cases of Venous/Arterial thrombosis, Thrombocytopenia, Livedo reticularis, Habitual abortions and Neurological manifestations.\n\nElevated ACA levels are also seen in patients with Cardiovascular insufficiency and Myocardial infarction.",
+    "report_extra_sections": {
+      "Reference Range": "Reference Range\n< 0.8 : Negative\n0.8-1.2 : Equivocal\n> 1.2 : Positive"
+    }
   },
   {
     "test_name": "Cardiolipin Antibodies IgA,IgG,IgM",
@@ -6124,30 +6124,44 @@
       "CARDIOLIPIN ANTIBODIES IGG"
     ],
     "sample_type": "SERUM",
-    "parameters": []
+    "parameters": [
+      {
+        "parameter_name": "Cardiolipin Antibodies IgG",
+        "unit": "Index Value",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_female": "",
+        "reference_range_child": "",
+        "reference_range_display": "0 - 0.8\n< 0.8 : Negative\n0.8-1.2 : Equivocal\n> 1.2 : Positive",
+        "sample_value": "0.45",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "< 0.8 : Negative\n0.8-1.2 : Equivocal\n> 1.2 : Positive"
+    }
   },
   {
     "test_name": "Cardiolipin Antibodies IgM",
     "match_names": [
-      "Cardiolipin Antibodies IgM",
-      "CARDIOLIPIN ANTIBODIES IGM"
+      "Cardiolipin Antibodies IgM"
     ],
     "sample_type": "SERUM",
     "parameters": [
       {
         "parameter_name": "Cardiolipin Antibodies IgM",
-        "unit": "0 - 0.8",
+        "unit": "Index Value",
         "method": "ELISA",
-        "reference_range_male": "",
-        "reference_range_female": "",
-        "reference_range_child": "",
-        "sample_value": "Index Value",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_display": "0 - 0.8",
+        "sample_value": "",
         "sort_order": 1
       }
     ],
-    "report_comments": "Anticardiolipin antibodies (ACA) belong to the group of Antiphospholipid antibodies which are positive in 30-40% cases of Systemic lupus erythematosus and also in patients with other Rheumatic diseases. Presence of cardiolipin antibodies is considered to be of significant diagnostic relevance in cases of Venous/Arterial thrombosis, Thrombocytopenia, Livedo reticularis, Habitual abortions and Neurological manifestations. Elevated ACA levels are also seen in patients with Cardiovascular insufficiency and Myocardial infarction.",
+    "report_comments": "~~End of report~~",
     "report_extra_sections": {
-      "Reference Range": "< 0.8 : Negative 0.8-1.2 : Equivocal > 1.2 : Positive"
+      "Reference Range": "Reference Range\n< 0.8 : Negative\n0.8-1.2 : Equivocal\n> 1.2 : Positive",
+      "Comments": "Anticardiolipin antibodies (ACA) belong to the group of Antiphospholipid antibodies which are positive in 30-40% cases of Systemic lupus erythematosus and also in patients with other Rheumatic diseases. Presence of cardiolipin antibodies is considered to be of significant diagnostic relevance in cases of Venous/Arterial thrombosis, Thrombocytopenia, Livedo reticularis, Habitual abortions and Neurological manifestations. Elevated ACA levels are also seen in patients with Cardiovascular insufficiency and Myocardial infarction."
     }
   },
   {
@@ -12562,24 +12576,37 @@
   {
     "test_name": "Chromosome Analysis, Blood (Karyotyping)",
     "match_names": [
-      "Chromosome Analysis, Blood (Karyotyping)",
-      "Karyotyping",
-      "CHROMOSOME ANALYSIS, BLOOD (KARYOTYPING)",
-      "CHROMOSOME ANALYSIS, BLOOD",
-      "KARYOTYPING"
+      "Chromosome Analysis, Blood (Karyotyping)"
     ],
     "sample_type": "SODIUM HEPARIN",
     "parameters": [
       {
-        "parameter_name": "Chromosome Analysis, Blood (Karyotyping)",
+        "parameter_name": "Specimen",
         "unit": "",
         "method": "",
-        "reference_range_male": "",
-        "sample_value": "Specimen",
+        "sample_value": "Sample quality is optimum for the test",
         "sort_order": 1
+      },
+      {
+        "parameter_name": "CYTOGENETICS REPORT",
+        "unit": "",
+        "method": "",
+        "sample_value": "METAPHASES COUNTED: 20\nCULTURE TYPE: 72 HRS PHA STIMULATED\nMETAPHASES ANALYZED: 20\nBANDING TECHNIQUE: GTG\nMETAPHASES KARYOTYPED: 20\nBANDING RESOLUTION: 400",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "RESULTS",
+        "unit": "",
+        "method": "",
+        "sample_value": "KARYOTYPE : 46,XY",
+        "sort_order": 3
       }
     ],
-    "report_comments": "The karyotype report is enclosed herewith and is normal. We examined the metaphases for any structural or numerical chromosomal abnormalities. No evidence of defects was found. The metaphases showed normal and uniform patterns across the sample."
+    "report_comments": "~~End of report~~",
+    "report_extra_sections": {
+      "_report_layout": "table",
+      "Comments": "The karyotype report is enclosed herewith and is normal.\n\nWe examined the metaphases for any structural or numerical chromosomal abnormalities. No evidence of defects was found.\n\nThe metaphases showed normal and uniform patterns across the sample."
+    }
   },
   {
     "test_name": "Immunoglobulin (Iga)",
@@ -12633,12 +12660,7 @@
   {
     "test_name": "Fibrinogen Degradation Product (Fdp)",
     "match_names": [
-      "Fibrinogen Degradation Product (Fdp)",
-      "Fdp",
-      "FIBRINOGEN DEGRADATION PRODUCT (FDP)",
-      "FIBRINOGEN DEGRADATION PRODUCT",
-      "Fibrinogen Degradation Product (FDP)",
-      "FDP"
+      "Fibrinogen Degradation Product (FDP)"
     ],
     "sample_type": "SODIUM CITRATE",
     "parameters": [
@@ -12647,15 +12669,15 @@
         "unit": "ug/mL",
         "method": "Latex Agglutination",
         "reference_range_male": "0 - 5",
-        "reference_range_female": "",
-        "reference_range_child": "",
+        "reference_range_display": "0 - 5",
         "sample_value": "",
         "sort_order": 1
       }
     ],
-    "report_comments": "Fibrin Degradation Products (FDP) indicate only plasmin-cleaved fibrinogen / soluble or insoluble fibrin, unlike D-dimer, which indicates both thrombin & plasmin formation. In Disseminated Intravascular Coagulation (DIC), both thrombin and plasmin are generated.",
+    "report_comments": "~~End of report~~",
     "report_extra_sections": {
-      "Reference Range": "RESULT REMARKS <5 Negative 5-20 Positive >20 Strongly Positive"
+      "Reference Range": "Reference Range\n<5 : Negative\n5-20 : Positive\n>20 : Strongly Positive",
+      "Comments": "Fibrin Degradation Products (FDP) indicate only plasmin-cleaved fibrinogen / soluble or insoluble fibrin, unlike D-dimer, which indicates both thrombin & plasmin formation. In Disseminated Intravascular Coagulation (DIC), both thrombin and plasmin are generated."
     }
   },
   {
@@ -12809,7 +12831,8 @@
         "sort_order": 1
       }
     ],
-    "clinical_significance": "A positive Helicobacter pylori IgM indicates serologic reactivity to H. pylori, whereas a negative result argues against such antibody response but does not by itself define current infection status. Serum testing for H. pylori IgM and IgG detects antibodies, not bacterial antigen or organisms Meets the assay’s threshold for positivity and indicates the presence of IgM-class antibodies to H. pylori. Like IgG serology, this reflects an immune response but does not by itself distinguish active from past infection or confirm eradication. Negative IgM indicates no detectable IgM response by that assay. Does not exclude prior exposure, which may still be reflected by IgG. Role in diagnosis and follow up Current practice favors non serologic tests for diagnosing active Helicobacter Pylori Infection and confirming eradication: Stool antigen and urea breath test are validated noninvasive options for active infection and post treatment test of cure Serologic testing (IgM/IgG) has poor specificity for assessing success or failure of eradication and is not recommended as a test of cure."
+    "clinical_significance": "A positive Helicobacter pylori IgM indicates serologic reactivity to H. pylori, whereas a negative result argues against such antibody response but does not by itself define current infection status. Serum testing for H. pylori IgM and IgG detects antibodies, not bacterial antigen or organisms Meets the assay’s threshold for positivity and indicates the presence of IgM-class antibodies to H. pylori. Like IgG serology, this reflects an immune response but does not by itself distinguish active from past infection or confirm eradication. Negative IgM indicates no detectable IgM response by that assay.\n\nDoes not exclude prior exposure, which may still be reflected by IgG. Role in diagnosis and follow up Current practice favors non serologic tests for diagnosing active Helicobacter Pylori Infection and confirming eradication: Stool antigen and urea breath test are validated noninvasive options for active infection and post treatment test of cure.\n\nSerologic testing (IgM/IgG) has poor specificity for assessing success or failure of eradication and is not recommended as a test of cure.",
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Karyotyping-POC",
@@ -13173,7 +13196,6 @@
   {
     "test_name": "Ferritin",
     "match_names": [
-      "Ferritin",
       "FERRITIN"
     ],
     "sample_type": "SERUM",
@@ -13183,13 +13205,15 @@
         "unit": "ng/mL",
         "method": "CLIA",
         "reference_range_male": "22 - 322",
-        "reference_range_female": "",
-        "reference_range_child": "",
+        "reference_range_display": "The following Reference Range patients with several diagnosed conditions were determined (ng/mL)\nIron Deficiency: 0.68–34.5\nOther Anemias: 13.0–1390\nIron Overload: 334.6–8573\nRenal Dialysis: 31.3–1321\nChronic Liver Disease: 7.9–12,826",
         "sample_value": "",
         "sort_order": 1
       }
     ],
-    "clinical_significance": "Ferritin plays a significant role in the absorption, storage, and release of iron. As the storage form of iron, ferritin remains in body tissues until needed for erythropoiesis. When required, iron molecules are released from the apoferritin shell and bind to transferrin, the circulating plasma protein that transports iron to erythropoietic cells. Although dietary iron is poorly absorbed, the body carefully conserves its iron stores, reabsorbing most of the iron released from the breakdown of red blood cells. The body typically loses only 1 to 2 mg of iron per day, which is generally restored by iron absorbed in the small intestine from dietary sources. Ferritin is found in serum in low concentrations and is directly proportional to the body’s iron stores. Serum ferritin concentration, when analyzed with other factors such as serum iron, iron-binding capacity, and tissue iron stores, is valuable in diagnosing iron-deficiency anemias, anemias of chronic infection, and conditions like thalassemia and hemochromatosis associated with iron overload. Measurement of serum ferritin is particularly valuable in distinguishing iron-deficiency anemias caused by low iron stores from those due to inadequate iron utilization."
+    "report_extra_sections": {
+      "Summary and Explanation of the Test": "Ferritin is a compound of iron molecules bound to apoferritin, a protein shell that comprises nearly 25% of total body iron. Ferritin plays a significant role in the absorption, storage, and release of iron. As the storage form of iron, ferritin remains in body tissues until needed for erythropoiesis. When required, iron molecules are released from the apoferritin shell and bind to transferrin, the circulating plasma protein that transports iron to erythropoietic cells.\n\nAlthough dietary iron is poorly absorbed, the body carefully conserves its iron stores, reabsorbing most of the iron released from the breakdown of red blood cells. The body typically loses only 1 to 2 mg of iron per day, which is generally restored by iron absorbed in the small intestine from dietary sources. Ferritin is found in serum in low concentrations and is directly proportional to the body’s iron stores. Serum ferritin concentration, when analyzed with other factors such as serum iron, iron-binding capacity, and tissue iron stores, is valuable in diagnosing iron-deficiency anemias, anemias of chronic infection, and conditions like thalassemia and hemochromatosis associated with iron overload. Measurement of serum ferritin is particularly valuable in distinguishing iron-deficiency anemias caused by low iron stores from those due to inadequate iron utilization."
+    },
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Folic Acid",
@@ -14091,30 +14115,35 @@
   {
     "test_name": "Sputum Afb",
     "match_names": [
-      "Sputum Afb",
       "SPUTUM AFB"
     ],
     "sample_type": "SPUTUM",
     "parameters": [
       {
-        "parameter_name": "Sputum Afb",
+        "parameter_name": "Type of Specimen",
         "unit": "",
         "method": "",
-        "reference_range_male": "",
-        "sample_value": "Type of Specimen",
+        "sample_value": "",
         "sort_order": 1
+      },
+      {
+        "parameter_name": "AFB (Ziehl Neelsen) Stain",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 2
       }
     ],
-    "report_note": ": Recommended to collect early morning deep cough sputum sample .",
-    "clinical_significance": "Most samples that are submitted for acid-fast bacilli (AFB) testing are collected because the health care practitioner suspects that a person has tuberculosis (TB), a lung infection caused by Mycobacterium tuberculosis. Mycobacteria are called acid-fast bacilli because they are a group of rod-shaped bacteria (bacilli) that can be seen under the microscope following a staining procedure where the bacteria retain the color of the stain after an acid wash (acid-fast). AFB laboratory tests detect the bacteria in a person’s sample and help identify an infection caused by AFB. There are several types of AFB that may be detected with this testing; however, the most common and medically important ones are members of the genus Mycobacterium. Mycobacterium tuberculosis is one of the most prevalent and infectious species of mycobacteria. Since TB is transmitted through the air when an infected person sneezes, coughs, speaks, or sings, it is a public health risk. It can spread in confined populations, such as in the home and schools, correctional facilities, and nursing homes. Those who are very young, elderly, or have preexisting diseases and conditions, such as AIDS, that compromise their immune systems tend to be especially vulnerable. AFB testing can help diagnose, track, and minimize the spread of TB in these populations and help determine the effectiveness of treatment. Another group of mycobacteria referred to as nontuberculous mycobacteria (NTM) can also cause infections. However, only a few of the more than 60 species of mycobacteria that have been identified cause infections in humans. Some examples include Mycobacterium avium-intracellulare complex (MAC), which can cause lung infection and disseminated disease in people with weakened immune systems. In addition to TB, AFB testing can help identify infections caused by these nontuberculous mycobacteria.",
+    "report_note": "Recommended to collect early morning deep cough sputum sample.",
     "report_extra_sections": {
-      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields - Negative <9 AFB in 100 Oil Immersion Fields - + 10-99 AFB in 100 Oil Immersion Fields - ++ 1-9 AFB per Oil Immersion Field - +++ >10 AFB per Oil Immersion Field - ++++"
-    }
+      "INTERPRETATION": "No acid fast bacilli / 100 Oil Immersion Fields — Negative\n<9 AFB in 100 Oil Immersion Fields — +\n10-99 AFB in 100 Oil Immersion Fields — ++\n1-9 AFB per Oil Immersion Field — +++\n>10 AFB per Oil Immersion Field — ++++"
+    },
+    "report_comments": "~~End of report~~",
+    "clinical_significance": "Most samples that are submitted for acid-fast bacilli (AFB) testing are collected because the health care practitioner suspects that a person has tuberculosis (TB), a lung infection caused by Mycobacterium tuberculosis. Mycobacteria are called acid-fast bacilli because they are a group of rod-shaped bacteria (bacilli) that can be seen under the microscope following a staining procedure where the bacteria retain the color of the stain after an acid wash (acid-fast). AFB laboratory tests detect the bacteria in a person's sample and help identify an infection caused by AFB. There are several types of AFB that may be detected with this testing; however, the most common and medically important ones are members of the genus Mycobacterium. Mycobacterium tuberculosis is one of the most prevalent and infectious species of mycobacteria. Since TB is transmitted through the air when an infected person sneezes, coughs, speaks, or sings, it is a public health risk. It can spread in confined populations, such as in the home and schools, correctional facilities, and nursing homes. Those who are very young, elderly, or have preexisting diseases and conditions, such as AIDS, that compromise their immune systems tend to be especially vulnerable. AFB testing can help diagnose, track, and minimize the spread of TB in these populations and help determine the effectiveness of treatment. Another group of mycobacteria referred to as nontuberculous mycobacteria (NTM) can also cause infections. However, only a few of the more than 60 species of mycobacteria that have been identified cause infections in humans. Some examples include Mycobacterium avium-intracellulare complex (MAC), which can cause lung infection and disseminated disease in people with weakened immune systems. In addition to TB, AFB testing can help identify infections caused by these nontuberculous mycobacteria."
   },
   {
     "test_name": "Iron",
     "match_names": [
-      "Iron",
       "IRON"
     ],
     "sample_type": "SERUM",
@@ -14124,46 +14153,47 @@
         "unit": "µg/dl",
         "method": "FERROZINE METHOD WITHOUT DEPROTEINIZATION",
         "reference_range_male": "65 - 175",
-        "reference_range_female": "",
-        "reference_range_child": "",
+        "reference_range_display": "65 - 175",
         "sample_value": "",
         "sort_order": 1
       }
-    ]
+    ],
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Fluid C/S",
     "match_names": [
-      "Fluid C/S",
       "FLUID C/S"
     ],
     "sample_type": "Fluid",
     "parameters": [
       {
         "parameter_name": "FLUID C/S",
-        "unit": "Colony count",
+        "unit": "",
         "method": "Disc Diffusion",
-        "reference_range_male": "",
-        "reference_range_female": "",
-        "reference_range_child": "",
-        "sample_value": "Incubation period",
+        "sample_value": "",
         "sort_order": 1
       },
       {
-        "parameter_name": "REMARKS : Condition which can cause a false negative Cultures :",
-        "unit": "2. Anaerobic bacteria.",
+        "parameter_name": "Incubation period",
+        "unit": "",
         "method": "",
-        "reference_range_male": "",
-        "reference_range_female": "",
-        "reference_range_child": "",
-        "sample_value": "1. Patient is on Antibiotics.",
+        "sample_value": "",
         "sort_order": 2
+      },
+      {
+        "parameter_name": "Colony count",
+        "unit": "",
+        "method": "",
+        "sample_value": "",
+        "sort_order": 3
       }
     ],
-    "clinical_significance": "3. Fastidious aerobic bacteria which are not able to grow on routine culture media. 4. Besides all these factors, at least in 25-40 % of cases there is on direct correlation between in vivo clinincal pictures and in-vitro culture result.",
     "report_extra_sections": {
-      "INTERPRETATION": "(++++) or (+++) : maximum sensitivity (++) : moderate sensitivity (+) : minimum sensitivity (R) : resistant"
-    }
+      "REMARKS": "Condition which can cause a false negative Cultures :\n1. Patient is on Antibiotics.\n2. Anaerobic bacteria.\n3. Fastidious aerobic bacteria which are not able to grow on routine culture media.\n4. Besides all these factors, at least in 25-40 % of cases there is on direct correlation between in vivo clinincal pictures and in-vitro culture result.",
+      "INTERPRETATION": "(++++) or (+++) : maximum sensitivity\n(++) : moderate sensitivity\n(+) : minimum sensitivity\n(R) : resistant"
+    },
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Stool C/S",
@@ -14218,7 +14248,6 @@
   {
     "test_name": "Vitamin E",
     "match_names": [
-      "Vitamin E",
       "VITAMIN E"
     ],
     "sample_type": "SERUM",
@@ -14227,17 +14256,15 @@
         "parameter_name": "VITAMIN E (TOCOPHEROL), SERUM",
         "unit": "mg/L",
         "method": "HPLC",
-        "reference_range_male": "",
-        "reference_range_female": "",
-        "reference_range_child": "",
         "sample_value": "",
         "sort_order": 1
       }
     ],
-    "report_comments": "Vitamin E / Tocopherol is a fat-soluble vitamin which has antioxidant properties. Corn & soybeans are rich in vitamin E. Deficiency is uncommon but may occur as a result of malabsorption, in total parenteral nutrition, and in premature infants. Deficiency in children leads to reversible motor and sensory neuropathies. Vitamin E toxicity has not been established clearly. Low blood levels of vitamin E may be associated with Abetalipoproteinemia. Chronic excessive ingestion has been implicated as a cause of Thrombophlebitis.",
+    "report_comments": "~~End of report~~",
     "report_extra_sections": {
-      "REFERENCE": "Premature infants 1-5 1-12 years 3-9 13-19 years 6-10 Adults 5-18 CRITERIA LEVELS OF VITAMIN E IN mg/L Significant deficiency < 3 Significant excess > 40",
-      "USES": "Evaluation of individuals with motor and sensory neuropathies. Monitoring Vitamin E status of premature infants requiring oxygenation. Evaluation of individuals with intestinal malabsorption of lipids."
+      "INTERPRETATION": "Interpretation :\nREFERENCE GROUP | REFERENCE RANGE IN mg/L\nPremature infants | 1-5\n1-12 years | 3-9\n13-19 years | 6-10\nAdults | 5-18\n\nCRITERIA | LEVELS OF VITAMIN E IN mg/L\nSignificant deficiency | < 3\nSignificant excess | > 40",
+      "Comments": "Vitamin E / Tocopherol is a fat-soluble vitamin which has antioxidant properties. Corn & soybeans are rich in vitamin E. Deficiency is uncommon but may occur as a result of malabsorption, in total parenteral nutrition, and in premature infants. Deficiency in children leads to reversible motor and sensory neuropathies. Vitamin E toxicity has not been established clearly. Low blood levels of vitamin E may be associated with Abetalipoproteinemia. Chronic excessive ingestion has been implicated as a cause of Thrombophlebitis.",
+      "USES": "Evaluation of individuals with motor and sensory neuropathies.\nMonitoring Vitamin E status of premature infants requiring oxygenation.\nEvaluation of individuals with intestinal malabsorption of lipids."
     }
   },
   {

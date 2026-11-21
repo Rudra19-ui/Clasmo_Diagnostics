@@ -203,10 +203,6 @@ export default function OutSources() {
             </ul>
           </nav>
           <h2 className="page-heading">Out Sources</h2>
-          <p className="portfolio-intro">
-            Scan a sample barcode and choose which tests to send to another zone
-            (Nashik, Mumbai, Pune, Dhule, or Ratnagiri).
-          </p>
         </header>
 
         <section className="franchise-module-panel">

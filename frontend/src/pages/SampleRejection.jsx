@@ -143,10 +143,6 @@ export default function SampleRejection() {
             </ul>
           </nav>
           <h2 className="page-heading">Sample Rejection</h2>
-          <p className="portfolio-intro">
-            Scan or enter barcode / QR to reject a patient entry. The rejection is shown to the
-            franchise or user who created that entry.
-          </p>
         </header>
 
         <section className="franchise-module-panel">

@@ -172,10 +172,6 @@ export default function HoldTests() {
             </ul>
           </nav>
           <h2 className="page-heading">Hold Tests</h2>
-          <p className="portfolio-intro">
-            Scan or enter barcode / QR, then put selected tests on hold. Held tests are shown to the
-            franchise or user who created that patient entry.
-          </p>
         </header>
 
         <section className="franchise-module-panel">

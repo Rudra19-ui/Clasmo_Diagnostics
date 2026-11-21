@@ -123,9 +123,6 @@ export default function TestResultBatch() {
           </ul>
         </nav>
         <h2 className="page-heading">Test Result Batch</h2>
-        <p className="portfolio-intro">
-          Capture analyzer results, match the patient via sample barcode, and populate the CBC report.
-        </p>
 
         <section className="content-panel">
           <div className="instrument-ingest-tabs" role="tablist">

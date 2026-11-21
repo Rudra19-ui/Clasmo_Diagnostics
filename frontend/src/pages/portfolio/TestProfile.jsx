@@ -242,9 +242,6 @@ export default function TestProfile() {
         </nav>
 
         <h2 className="page-heading">Test Profile</h2>
-        <p className="portfolio-intro">
-          Test profiles are combinations of tests (packages). Search by profile name, or create a new profile.
-        </p>
         {porPdfs.length > 0 && (
           <div className="all-tests-por-links">
             {porPdfs.map((pdf) => (

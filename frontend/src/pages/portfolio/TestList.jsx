@@ -116,14 +116,6 @@ export default function TestList() {
         </nav>
 
         <h2 className="page-heading">All Tests</h2>
-        <p className="portfolio-intro">
-          {(() => {
-            const parts = ['Test Name', 'Sample Type', 'TAT (release time)', 'Volume (ml)'];
-            if (showPrice) parts.push('Price (B2B)');
-            if (showMrp) parts.push('MRP (patient)');
-            return `${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}.`;
-          })()}
-        </p>
         {porPdfs.length > 0 && (
           <div className="all-tests-por-links">
             {porPdfs.map((pdf) => (

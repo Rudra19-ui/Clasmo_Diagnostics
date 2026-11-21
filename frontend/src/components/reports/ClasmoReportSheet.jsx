@@ -17,6 +17,28 @@ export function isOhProgesteroneTest(name = '') {
   return /17\s*-?\s*oh\s*progesterone/i.test(name);
 }
 
+function rowIsQualitative(row) {
+  const fields = [
+    row?.unit,
+    row?.method,
+    row?.reference_range,
+    row?.reference_range_male,
+    row?.reference_range_female,
+    row?.reference_range_child,
+    row?.reference_range_display,
+  ];
+  return fields.every((value) => !(value || '').trim());
+}
+
+export function useNarrativeLayout(title, rows, reportExtraSections) {
+  const layout = reportExtraSections?._report_layout || reportExtraSections?.report_layout;
+  if (layout === 'narrative') return true;
+  if (layout === 'table') return false;
+  if (/\bfnac\b|fine needle aspiration/i.test(title || '')) return true;
+  if (!rows?.length) return false;
+  return rows.every((row) => rowIsQualitative(row));
+}
+
 function parseAgeYears(value) {
   if (value == null || value === '') return null;
   if (typeof value === 'number' && Number.isFinite(value)) return value;
@@ -71,17 +93,159 @@ function pickRangeForCategory(row, category) {
   return selected || male || female || child;
 }
 
+function shortReferenceFields(param) {
+  return [
+    (param.reference_range || '').trim(),
+    (param.reference_range_male || '').trim(),
+    (param.reference_range_female || '').trim(),
+    (param.reference_range_child || '').trim(),
+  ].filter(Boolean);
+}
+
+function useDetailedReferenceBlock(text = '') {
+  const body = String(text || '').trim();
+  if (!body) return false;
+  if (/Menstruation period|Follicular phase|Mid Luteal|post menopause/i.test(body)) return true;
+    if (/\bPregnancy\b/i.test(body) && /trimester|primester/i.test(body)
+      && /Follicular|Menstruation|post menopause/i.test(body)) return true;
+  if (/REFERENCE GROUP|< 6 months|6 months.–.18 years|· Males|· Females/i.test(body)) return true;
+  if (/Negative:\s*</i.test(body) && /equivocal/i.test(body) && /positive/i.test(body)
+    && !/< 1\.0\s*:\s*Negative/i.test(body)) {
+    return true;
+  }
+  if (/Adults/i.test(body) && (/Males|Females/i.test(body))) return true;
+  if (/Iron Deficiency/i.test(body) && /Iron Overload/i.test(body)) return true;
+  return false;
+}
+
+/** Range text for the results table (panel-style refs render in a block below the table). */
 export function referenceInterval(param, demographics = {}) {
   const category = resolveReportCategory(demographics);
   if (category) return pickRangeForCategory(param, category);
 
-  const male = (param.reference_range_male || '').trim();
-  const female = (param.reference_range_female || '').trim();
-  const child = (param.reference_range_child || '').trim();
-  const selected = (param.reference_range || '').trim();
+  const display = (param.reference_range_display || '').trim();
+  const shorts = shortReferenceFields(param);
 
-  // Sample / no patient yet: one range in the column (prefer male), not M+F+Child text.
-  return selected || male || female || child || '';
+  if (display && useDetailedReferenceBlock(display)) {
+    return shorts[0] || '';
+  }
+  if (display) return display;
+  return shorts[0] || '';
+}
+
+function isSpuriousParameterRow(row) {
+  const name = (row.parameter_name || '').trim();
+  if (/^\d+\s+AU\/mL or less$/i.test(name)) return true;
+  if (/^(mL|ML)$/i.test(name)) return true;
+  const sample = (row.sample_value || '').trim();
+  if (!name && sample) return true;
+  if (/^(Negative|Equivocal|Positive)\b/i.test(sample) && !name) return true;
+  return false;
+}
+
+function isReferenceRangeSectionKey(key = '') {
+  return /^reference\s*range$/i.test(String(key).trim());
+}
+
+function referenceRangeExtraText(reportExtraSections) {
+  if (!reportExtraSections || typeof reportExtraSections !== 'object') return '';
+  for (const [heading, text] of Object.entries(reportExtraSections)) {
+    if (isReferenceRangeSectionKey(heading) && String(text || '').trim()) {
+      return String(text).trim();
+    }
+  }
+  return '';
+}
+
+function detailedReferenceBlockText(sheetRows, reportExtraSections) {
+  const extra = referenceRangeExtraText(reportExtraSections);
+  if (extra && useDetailedReferenceBlock(extra)) return extra;
+
+  const row = sheetRows.find((r) => (r.reference_range_display || '').trim());
+  const display = (row?.reference_range_display || '').trim();
+  if (display && useDetailedReferenceBlock(display)) return display;
+  return '';
+}
+
+function normalizeReferenceLines(text) {
+  let body = String(text || '').trim();
+  if (!body) return [];
+  if (!body.includes('\n') && /Negative:\s*</i.test(body) && /equivocal/i.test(body)) {
+    body = body
+      .replace(/\s*(Negative:)/gi, '\n$1')
+      .replace(/\s*(equivocal:)/gi, '\n$1')
+      .replace(/\s*(positive:)/gi, '\n$1');
+  }
+  if (!body.includes('\n') && /REFERENCE GROUP|< 6 months/i.test(body)) {
+    body = body
+      .replace(/\s*(< 6 months)/gi, '\n$1')
+      .replace(/\s*(6 months)/gi, '\n$1')
+      .replace(/\s*(Adults)/gi, '\n$1')
+      .replace(/\s*(·\s*Males)/gi, '\n$1')
+      .replace(/\s*(·\s*Females)/gi, '\n$1');
+  }
+  if (!body.includes('\n') && /Menstruation period|Pregnancy/i.test(body)) {
+    body = body
+      .replace(/\s+(Menstruation period)/gi, '\n$1')
+      .replace(/\s+(Pregnancy)\s+/gi, '\n$1\n')
+      .replace(/\s+(Follicular phase)/gi, '\n$1')
+      .replace(/\s+(Luteal phase)/gi, '\n$1')
+      .replace(/\s+(Mid Luteal phase)/gi, '\n$1')
+      .replace(/\s+(post menopause)/gi, '\n$1')
+      .replace(/\s+((?:frist|first)\s+primester)/gi, '\n$1')
+      .replace(/\s+(second\s+trimester)/gi, '\n$1')
+      .replace(/\s+(third\s+trimester)/gi, '\n$1');
+  }
+  return body.split('\n').map((line) => line.trim()).filter((line) => line && line !== '. - .');
+}
+
+function ReferenceRangeDetailBlock({ text }) {
+  const lines = normalizeReferenceLines(text);
+  if (!lines.length) return null;
+  return (
+    <div className="clasmo-report-clinical clasmo-report-ref-detail">
+      <h4>Reference Range</h4>
+      <div className="clasmo-report-ref-detail-body">
+        {lines.map((line) => {
+          if (/^(Menstruation period|Pregnancy|Pregnancy Ranges|REFERENCE GROUP|Adults)$/i.test(line)) {
+            return <div key={line} className="clasmo-report-ref-detail-heading"><strong>{line}</strong></div>;
+          }
+          if (/^Reference Range\s*:?$/i.test(line)) {
+            return null;
+          }
+          return <div key={line}>{line}</div>;
+        })}
+      </div>
+    </div>
+  );
+}
+
+function ReferenceRangeCell({ param, demographics = {} }) {
+  const text = referenceInterval(param, demographics);
+  if (!text) return null;
+  if (String(text).includes('\n')) {
+    return (
+      <div className="clasmo-report-ref-cell">
+        {String(text).split('\n').map((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return null;
+          return <div key={trimmed}>{trimmed}</div>;
+        })}
+      </div>
+    );
+  }
+  return text;
+}
+
+function formatExtraSectionHeading(heading = '') {
+  const raw = String(heading || '').trim();
+  if (!raw) return '';
+  if (/^comments?$/i.test(raw)) return 'Comments :';
+  if (/^clinical\s+significance$/i.test(raw)) return 'Clinical significance :';
+  if (/^clinical\s+information$/i.test(raw)) return 'Clinical Information:';
+  if (/^interpretation$/i.test(raw)) return 'Interpretation:';
+  if (/^reference\s*range$/i.test(raw)) return 'Reference Range :';
+  return raw.endsWith(':') ? raw : `${raw}:`;
 }
 
 function referenceRowsForParameter(row, category) {
@@ -169,6 +333,20 @@ function Field({ label, value, blank, className = '' }) {
   );
 }
 
+function narrativeSectionText(row, editable, values, onValueChange, { showSampleValues = false } = {}) {
+  if (editable) {
+    const id = row.id ?? row.parameter_id;
+    return values[id] ?? values[row.parameter_id] ?? '';
+  }
+  if (row.result != null && String(row.result).trim() !== '') {
+    return String(row.result).trim();
+  }
+  if (showSampleValues && row.sample_value) {
+    return String(row.sample_value).trim();
+  }
+  return '';
+}
+
 function resultDisplay(row, editable, values, onValueChange, { showSampleValues = false } = {}) {
   if (editable) {
     return (
@@ -185,7 +363,12 @@ function resultDisplay(row, editable, values, onValueChange, { showSampleValues 
     return <strong>{row.result}</strong>;
   }
   if (showSampleValues && row.sample_value) {
-    return <strong title="Example sample value">{row.sample_value}</strong>;
+    const text = String(row.sample_value).trim();
+    return (
+      <strong className={text.includes('\n') ? 'clasmo-report-result-multiline' : ''} title="Example sample value">
+        {text}
+      </strong>
+    );
   }
   return <span className="report-result-placeholder">&nbsp;</span>;
 }
@@ -292,7 +475,11 @@ export default function ClasmoReportSheet({
     : (isOh ? 'Serum' : (rawSample || 'General'));
 
   const extraSections = reportExtraSections && typeof reportExtraSections === 'object'
-    ? Object.entries(reportExtraSections).filter(([, text]) => String(text || '').trim())
+    ? Object.entries(reportExtraSections).filter(
+      ([heading, text]) => !String(heading).startsWith('_')
+        && !isReferenceRangeSectionKey(heading)
+        && String(text || '').trim(),
+    )
     : [];
 
   const clinicalCustom = (clinicalSignificance || '').trim();
@@ -301,14 +488,8 @@ export default function ClasmoReportSheet({
     : (isOh ? OH_CLINICAL_PARAS : []);
 
   const preparedRows = rows.filter((row) => {
-    const hasDetail = Boolean(
-      (row.unit || '').trim()
-      || (row.method || '').trim()
-      || (row.reference_range_male || row.reference_range || '').trim()
-      || (row.reference_range_female || '').trim()
-      || (row.reference_range_child || '').trim()
-    );
-    return hasDetail;
+    if (isSpuriousParameterRow(row)) return false;
+    return Boolean((row.parameter_name || '').trim());
   });
   const sourceRows = preparedRows.length ? preparedRows : rows;
 
@@ -330,6 +511,14 @@ export default function ClasmoReportSheet({
         }
         : row
     ));
+
+  const referenceDetailText = detailedReferenceBlockText(sheetRows, reportExtraSections);
+
+  const isNarrative = !isOh && useNarrativeLayout(displayTitle, sheetRows, reportExtraSections);
+
+  const endOfReport = (reportComments || '').trim();
+  const isEndMarker = /^~~.+~~$/.test(endOfReport);
+  const showCommentsBlock = Boolean(reportComments) && !isEndMarker;
 
   const ptName = demoValue(demographics.patient_name);
   const ageSex = demoValue(demographics.age_gender || demographics.age_display);
@@ -391,22 +580,53 @@ export default function ClasmoReportSheet({
           </div>
         </div>
 
-        <h3 className="clasmo-report-test-title">{displayTitle}</h3>
-        <div className="clasmo-report-result-bar">TEST RESULT</div>
+        {!isNarrative ? (
+          <>
+            <h3 className="clasmo-report-test-title">{displayTitle}</h3>
+            <div className="clasmo-report-result-bar">TEST RESULT</div>
+          </>
+        ) : null}
 
         {loading && <p className="clasmo-report-loading">Loading parameters…</p>}
         {!loading && !sheetRows.length && (
           <p className="clasmo-report-loading">{emptyMessage}</p>
         )}
 
-        {!loading && sheetRows.length > 0 && (
+        {!loading && sheetRows.length > 0 && isNarrative ? (
+          <div className="clasmo-report-narrative">
+            <div className="clasmo-report-narrative-title">{displayTitle.toUpperCase()}</div>
+            {sheetRows.map((row) => {
+              const key = row.id || row.parameter_id || row.parameter_name;
+              const body = narrativeSectionText(row, editable, values, onValueChange, {
+                showSampleValues: isSample && !isLive,
+              });
+              const label = (row.parameter_name || '').trim();
+              const labelText = `${label}${label.endsWith(':') ? '' : ':'}`;
+              return (
+                <div key={key} className="clasmo-report-narrative-section clasmo-report-narrative-section--block">
+                  <strong>{labelText}</strong>
+                  {body ? (
+                    <span className="clasmo-report-narrative-body">{body}</span>
+                  ) : (
+                    <span className="clasmo-report-narrative-free" aria-hidden="true" />
+                  )}
+                </div>
+              );
+            })}
+            {endOfReport ? (
+              <p className="clasmo-report-end-marker">{endOfReport}</p>
+            ) : null}
+          </div>
+        ) : null}
+
+        {!loading && sheetRows.length > 0 && !isNarrative ? (
           <table className={`clasmo-report-table${showReferenceColumn ? ' clasmo-report-table--with-ref' : ''}`}>
             <thead>
               <tr>
                 <th>TEST DESCRIPTION</th>
                 <th>RESULT</th>
                 <th>UNITS</th>
-                {showReferenceColumn && <th>BIOLOGICAL REFERENCE RANGE</th>}
+                {showReferenceColumn && <th>BIO. REF. RANGES</th>}
               </tr>
             </thead>
             <tbody>
@@ -416,24 +636,26 @@ export default function ClasmoReportSheet({
                   <tr key={key}>
                     <td>
                       <span className="clasmo-report-param-name">{row.parameter_name}</span>
-                      {row.method ? <div className="clasmo-report-method">METHOD: {row.method}</div> : null}
+                      {row.method ? <div className="clasmo-report-method">Method: {row.method}</div> : null}
                       {row.flag ? <div className="clasmo-report-method">{row.flag}{row.source === 'machine' ? ' · Machine' : ''}</div> : null}
                     </td>
                     <td className="clasmo-report-result-cell">
                       {resultDisplay(row, editable, values, onValueChange, {
-                        showSampleValues: !isSample && isLive,
+                        showSampleValues: isSample && !isLive,
                       })}
                     </td>
                     <td>{row.unit || ''}</td>
                     {showReferenceColumn && (
-                      <td>{referenceInterval(row, demographics)}</td>
+                      <td>
+                        <ReferenceRangeCell param={row} demographics={demographics} />
+                      </td>
                     )}
                   </tr>
                 );
               })}
             </tbody>
           </table>
-        )}
+        ) : null}
 
         {isOh ? <OhReferenceTables /> : (
           !showReferenceColumn && (
@@ -445,6 +667,10 @@ export default function ClasmoReportSheet({
           )
         )}
 
+        {!isOh && referenceDetailText ? (
+          <ReferenceRangeDetailBlock text={referenceDetailText} />
+        ) : null}
+
         {reportNote ? (
           <div className="clasmo-report-clinical">
             <h4>NOTE</h4>
@@ -452,27 +678,31 @@ export default function ClasmoReportSheet({
           </div>
         ) : null}
 
-        {reportComments ? (
+        {showCommentsBlock ? (
           <div className="clasmo-report-clinical">
-            <h4>COMMENTS</h4>
+            <h4>Comments :</h4>
             <p style={{ whiteSpace: 'pre-wrap' }}>{reportComments}</p>
           </div>
         ) : null}
 
         {extraSections.map(([heading, text]) => (
           <div key={heading} className="clasmo-report-clinical">
-            <h4>{String(heading).toUpperCase()}</h4>
+            <h4>{formatExtraSectionHeading(heading)}</h4>
             <p style={{ whiteSpace: 'pre-wrap' }}>{text}</p>
           </div>
         ))}
 
         {clinicalParas.length > 0 ? (
-          <div className="clasmo-report-clinical clasmo-report-clinical--plain">
-            <h4>CLINICAL SIGNIFICANCE</h4>
+          <div className="clasmo-report-clinical">
+            <h4>Clinical significance :</h4>
             {clinicalParas.map((para) => (
               <p key={para.slice(0, 48)} style={{ whiteSpace: 'pre-wrap' }}>{para}</p>
             ))}
           </div>
+        ) : null}
+
+        {!isNarrative && isEndMarker ? (
+          <p className="clasmo-report-end-marker">{endOfReport}</p>
         ) : null}
       </div>
 

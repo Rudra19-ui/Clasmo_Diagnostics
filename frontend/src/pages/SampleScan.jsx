@@ -79,14 +79,6 @@ export default function SampleScan() {
       <main className="dash-main sample-scan-page">
         <section className="sample-scan-panel">
           <h1 className="sample-scan-title">Scan Sample Tube</h1>
-          <p className="sample-scan-intro">
-            Scan the tube barcode to load patient and ordered tests.
-            {canEnterResults(user)
-              ? ' After a successful scan, open the report format and enter machine readings in the placeholders.'
-              : canVerifyReports(user)
-                ? ' After entry, open Verify Report to cross-check values and approve the final report for the franchisee.'
-                : ' View patient details for this sample.'}
-          </p>
 
           <div className="sample-scan-input-row">
             <input

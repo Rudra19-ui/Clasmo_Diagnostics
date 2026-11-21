@@ -327,10 +327,6 @@ export default function TestAddition() {
             </ul>
           </nav>
           <h2 className="page-heading">Test Addition</h2>
-          <p className="portfolio-intro">
-            After New Entry, open this page later and search the same patient by barcode,
-            Lab Code, or Patient ID to add more tests on the same booking.
-          </p>
         </header>
 
         <section className="franchise-module-panel test-addition-search" aria-label="Find booking">

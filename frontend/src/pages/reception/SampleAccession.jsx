@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
 import ReportSectionTable from '../../components/franchise/ReportSectionTable';
-import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 
 function toApiDate(value) {
@@ -14,7 +13,6 @@ function toApiDate(value) {
 }
 
 export default function SampleAccession() {
-  const { user } = useAuth();
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
   const [rows, setRows] = useState([]);
@@ -68,13 +66,6 @@ export default function SampleAccession() {
           </ul>
         </nav>
         <h2 className="page-heading">Sample Accession</h2>
-        <p className="portfolio-intro">
-          All bookings in
-          {' '}
-          <strong>{user?.zone_name || 'your zone'}</strong>
-          {' '}
-          — entries from every role (Supreme, Prime, Admin, Reception, etc.) appear here for sample scanning.
-        </p>
 
         <section className="franchise-module-panel">
           <div className="franchise-report-filters">

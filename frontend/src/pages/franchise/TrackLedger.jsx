@@ -92,10 +92,6 @@ export default function TrackLedger() {
             </ul>
           </nav>
           <h2 className="page-heading">Track Ledger / Accounting</h2>
-          <p className="portfolio-intro">
-            Search by date. You see your own entries plus any commission credited to your wallet
-            (Supreme: from Prime/Sub; Prime: from Sub). Sub accounts show entries only.
-          </p>
         </header>
 
         <section className="franchise-module-panel">
@@ -156,7 +152,6 @@ export default function TrackLedger() {
 
         <section className="franchise-module-panel">
           <h3 className="test-addition-subtitle">Sample types &amp; counts / material usage</h3>
-          <p className="portfolio-intro">Search by date periods — samples sent to lab, sample types, approx page usage.</p>
           {sampleData && (
             <>
               <div className="test-addition-summary">

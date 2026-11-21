@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
 
-export default function ReceptionModule({ title, description, activePage }) {
+export default function ReceptionModule({ title, activePage }) {
   return (
     <Layout activePage={activePage}>
       <main className="dash-main franchise-module-page">
@@ -13,10 +13,6 @@ export default function ReceptionModule({ title, description, activePage }) {
           </ul>
         </nav>
         <h2 className="page-heading">{title}</h2>
-        <p className="portfolio-intro">{description}</p>
-        <section className="content-panel franchise-module-panel">
-          <p>This module is ready for live data integration. Use the sidebar to move between reception workflows.</p>
-        </section>
       </main>
       <Footer />
     </Layout>

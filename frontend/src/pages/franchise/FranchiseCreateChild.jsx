@@ -15,7 +15,6 @@ const MODES = {
       { label: 'Prime' },
       { label: 'Create Prime' },
     ],
-    intro: 'Create a new Prime account under your Supreme login. Zone is inherited from your account.',
     listPath: '/franchise/prime-list',
     listLabel: 'Prime List',
     nameLabel: 'Prime name',
@@ -30,7 +29,6 @@ const MODES = {
       { label: 'Sub' },
       { label: 'Create Sub' },
     ],
-    intro: 'Create a new Sub account under your Prime login. Zone is inherited from your account.',
     listPath: '/franchise/sub-franchisee',
     listLabel: 'Sub List',
     nameLabel: 'Sub-Franchise name',
@@ -98,8 +96,6 @@ export default function FranchiseCreateChild({ mode = 'supreme_prime' }) {
         <section className="franchise-module-panel change-password-panel user-signup-panel">
           <h2 className="page-heading">{config.pageTitle}</h2>
           <p className="portfolio-intro">
-            {config.intro}
-            {' '}
             <Link to={config.listPath}>{config.listLabel}</Link>
           </p>
 

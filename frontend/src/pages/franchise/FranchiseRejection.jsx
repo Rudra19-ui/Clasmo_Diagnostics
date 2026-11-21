@@ -66,10 +66,6 @@ export default function FranchiseRejection() {
             </ul>
           </nav>
           <h2 className="page-heading">Rejection</h2>
-          <p className="portfolio-intro">
-            Sample rejections for bookings you (or your franchisees) created.
-            Lab staff reject by barcode; those records appear here only for your entries.
-          </p>
         </header>
 
         {error && <p className="login-error" role="alert">{error}</p>}

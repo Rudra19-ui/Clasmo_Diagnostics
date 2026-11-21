@@ -9,12 +9,10 @@ import { ROLES } from '../../utils/roles';
 const CONFIG = {
   [ROLES.SUPER_FRANCHISEE]: {
     title: 'Prime Pricing',
-    description: 'Set the MRP price % and commission % charged to Prime (Franchise) accounts in your zone.',
     activePage: 'franchisee-pricing',
   },
   [ROLES.FRANCHISEE]: {
     title: 'SubFranchisee Pricing',
-    description: 'Set the MRP price % and commission % charged to Sub-Franchise accounts in your zone.',
     activePage: 'sub-franchisee-pricing',
   },
 };
@@ -25,7 +23,6 @@ export default function DownstreamPricing({ forcedRole }) {
   const meta = CONFIG[role];
   const [zoneRate, setZoneRate] = useState(null);
   const [form, setForm] = useState({ price_pct_of_mrp: '', commission_pct: '', is_active: true });
-  const [isDefault, setIsDefault] = useState(true);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -52,7 +49,6 @@ export default function DownstreamPricing({ forcedRole }) {
         api.getMyZoneFranchiseRate(),
       ]);
       setZoneRate(zone);
-      setIsDefault(Boolean(override.is_default));
       setForm({
         price_pct_of_mrp: override.price_pct_of_mrp ?? '',
         commission_pct: override.commission_pct ?? '',
@@ -80,7 +76,6 @@ export default function DownstreamPricing({ forcedRole }) {
         is_active: form.is_active,
       });
       setSuccess('Downstream pricing saved.');
-      setIsDefault(false);
       await load();
     } catch (err) {
       setError(err.message || 'Unable to save pricing.');
@@ -111,11 +106,7 @@ export default function DownstreamPricing({ forcedRole }) {
             </ul>
           </nav>
           <h2 className="page-heading">{meta.title}</h2>
-          <p className="portfolio-intro">{meta.description}</p>
           {adminBaseLabel && <p className="portfolio-intro">{adminBaseLabel}</p>}
-          {isDefault && !loading && (
-            <p className="portfolio-intro">Using admin defaults until you save an override.</p>
-          )}
         </header>
 
         <section className="franchise-module-panel">

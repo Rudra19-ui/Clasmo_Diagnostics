@@ -1,0 +1,182 @@
+[
+  {
+    "test_name": "Electrolyte Panel- (N a, K, Cl)",
+    "sample_type": "Serum",
+    "report_comments": "Electrolytes are minerals in our body that have an electric charge. They are in our blood, urine, tissues, and other body fluids. Electrolytes are important because they help: Balance the amount of water in our body. Balance our body's acid/base (pH) level. The major electrolytes: sodium, potassium, and chloride.",
+    "parameters": [
+      {"parameter_name": "SODIUM", "method": "ISE-Electrode Direct", "unit": "mEq/L", "sample_value": "141.50", "reference_range_display": "136 - 145", "sort_order": 1},
+      {"parameter_name": "POTASSIUM", "method": "ISE-Electrode Direct", "unit": "mEq/L", "sample_value": "4.39", "reference_range_display": "3.6 - 5.1", "sort_order": 2},
+      {"parameter_name": "CHLORIDE", "method": "ISE-Electrode Direct", "unit": "mEql/L", "sample_value": "100.40", "reference_range_display": "98 - 107", "sort_order": 3}
+    ]
+  },
+  {
+    "test_name": "FNAC (Fine Needle Aspiration Cytology)",
+    "sample_type": "SLIDE",
+    "report_comments": "~~End of report~~",
+    "report_extra_sections": {"_report_layout": "narrative"},
+    "parameters": [
+      {"parameter_name": "FNAC SITE", "sample_value": "", "sort_order": 1},
+      {"parameter_name": "GROSS", "sample_value": "Received Three unstained slides.", "sort_order": 2},
+      {"parameter_name": "MICROSCOPY", "sample_value": "Smears show abundant neutrophils and polymorphous population of lymphoid cells in a background of extensive necrotic debris and proteinaceous material. No malignant cells are identified in the examined smears.", "sort_order": 3},
+      {"parameter_name": "IMPRESSION", "sample_value": "Features are consistent with an acute suppurative inflammatory lesion (lymph node)", "sort_order": 4},
+      {"parameter_name": "Advise", "sample_value": "Clinicoradiological correlation and microbiological culture are advised.", "sort_order": 5}
+    ]
+  },
+  {
+    "test_name": "FT3, FT4, TSH",
+    "sample_type": "Serum",
+    "report_comments": "Please correlate with clinical conditions.",
+    "report_extra_sections": {"_report_layout": "table"},
+    "parameters": [
+      {"parameter_name": "TriIodothyronine Free (FT3)", "method": "CLIA", "unit": "pg/mL", "sample_value": "3.5", "reference_range_display": "2.3 - 4.2\nPregnancy  2.0 - 3.8", "sort_order": 1},
+      {"parameter_name": "Thyroxine - Free (FT4)", "method": "CLIA", "unit": "ng/dL", "sample_value": "1.25", "reference_range_display": "0.89 - 1.76\nAdults (21 - 87 Yrs)\nPregnancy\n0.7 - 2.0 : First Trimester\n0.5 - 1.6 : 2nd and 3rd Tri", "sort_order": 2},
+      {"parameter_name": "THYROID STIMULATING HORMONE (TSH ULTRASENSITIVE)", "method": "CLIA", "unit": "mIU/ml", "sample_value": "25.7", "reference_range_display": "0.35 - 5.50\n0.46 – 8.10 : 1 Yrs – 5 Yrs\n0.36 – 5.80 : 6 Yrs – 18 Yrs\n0.35 – 5.50 : 18 Yrs – 55 Yrs\n0.50 – 8.90 : >55 yrs\nPregnancy Ranges-\n1st Trimester :0.37 - 3.6\n2st Trimester:0.38 - 4.04\n3st Trimester:0.3 - 3.5", "sort_order": 3}
+    ]
+  },
+  {
+    "test_name": "hs-CRP (hs-C Reactive Protein )",
+    "sample_type": "Serum",
+    "report_note": "High sensitivity C-reactive protein, when used in conjunction with other clinical laboratory evaluation of acute coronary syndromes, may be useful as an independent marker of prognosis for recurrent events, in patients with stable coronary disease or acute coronary syndromes. hsCRP levels should not be substituted for assessment of traditional cardiovascular risk factors. Patients with persistently unexplained, marked evaluation of hsCRP after repeated testing should be evaluated for non - cardiovascular etiologies",
+    "clinical_significance": "hsCRP measurements may be used as an independent risk marker for the identification of individuals at risk for future cardiovascular disease. Elevated CRP values may be indicative of prognosis of individuals with acute coronary syndromes, and may be useful in the management of such individuals.",
+    "parameters": [
+      {"parameter_name": "HIGH SENSITIVITY C-REACTIVE PROTEIN (HS-CRP)", "method": "Immunoturbidimetry", "unit": "mg/L", "sample_value": "1.6", "reference_range_display": "0 - 3.0", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "LH,FSH,PRL",
+    "sample_type": "Serum",
+    "report_comments": "~~End of report~~",
+    "clinical_significance": "Clinical Information .\nClinical Use · Diagnosis of gonadal function disorders · Management and treatment of infertility in both genders\nDecreased levels · Pituitary deficiency: Pituitary necrosis / infarction · Bromocriptine administration · Pseudohypoparathyroidism",
+    "report_extra_sections": {"_report_layout": "table"},
+    "parameters": [
+      {"parameter_name": "LUTEINISING HORMONE (LH)", "method": "CLIA", "unit": "mIU/ml", "sample_value": "3.09", "reference_range_display": ". - .\nNormally menstruating\nfollicular phase 1.9–12.5\nmidcycle peak 8.7–76.3\nluteal phase 0.5–16.9\nPregnant < 0.1–1.5\nPostmenopausal 15.9–54.0\nContraceptives 0.7–5.6", "sort_order": 1},
+      {"parameter_name": "FOLLICLE STIMULATING HORMONE (FSH)", "method": "CLIA", "unit": "mIU/ml", "sample_value": "6.11", "reference_range_display": ". - .\nNormally menstruating\nFollicular Phase 2.5–10.2\nMidcycle Peak 3.4–33.4\nLuteal Phase 1.5–9.1\nPregnant < 0.3\nPostmenopausal 23.0–116.3", "sort_order": 2},
+      {"parameter_name": "PROLACTIN (PRL)", "method": "CLIA", "unit": "ng/ml", "sample_value": "9.45", "reference_range_display": ". - .\nNonpregnant 2.8–29.2\nPregnant 9.7–208.5\nPostmenopausal 1.8–20.3", "sort_order": 3}
+    ]
+  },
+  {
+    "test_name": "Lipoprotein (A) [Lp(a)]",
+    "sample_type": "Serum",
+    "clinical_significance": "Determination of LPA may be useful to guide management of individuals with a family history of CHD or with existing disease. The levels of LPA in the blood depends on genetic factors; The range of variation in a population is relatively large and hence for diagnostic purpose, results should always be assessed in conjunction with the patient’s medical history, clinical examination and other findings",
+    "parameters": [
+      {"parameter_name": "LIPOPROTEIN (A) [LP(A)]", "method": "IMMUNOTURBIDIMETRY", "unit": "mg/dl", "sample_value": "11.7", "reference_range_display": "0 - 30.0", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Lithium (Li)",
+    "sample_type": "Serum",
+    "report_note": "CRITICAL VALUE :\nPotentially toxic: >1.5 mmol/L",
+    "clinical_significance": "Lithium as lithium carbonate is used as a psychoactive agent in the treatment of manic depressive disorders. Lithium therapy demands daily monitoring of serum lithium levels until the proper dose schedule is determined. Serum elimination half-life ranges from 20 to 60 hours. Lithium is completely absorbed six to eight hours after oral administration. The plasma half-life is 17 to 36 hours, and this drug is eliminated almost entirely by the kidneys.",
+    "parameters": [
+      {"parameter_name": "Lithium , Serum", "method": "(Ion-selective electrode )", "unit": "mmol/L", "sample_value": "0.8", "reference_range_display": "0.6 - 1.2", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Magnesium",
+    "sample_type": "Serum",
+    "report_note": "High levels of magnesium may result from taking too many supplements or from a problem with excreting extra magnesium.\nSpecific conditions that can lead to high magnesium levels include kidney failure and oliguria, or low urine production.",
+    "parameters": [
+      {"parameter_name": "Magnesium , serum", "method": "XYLIDYL BLUE", "unit": "mg/dL", "sample_value": "2.10", "reference_range_display": "1.6 - 2.6", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Progesterone",
+    "sample_type": "Serum",
+    "clinical_significance": "Progesterone, in conjunction with estrogens, regulates reproductive tract functions during the menstrual cycle. Progesterone is critical in preparing the endometrium for blastocyst implantation and the maintenance of pregnancy. The major sources of progesterone are the corpus luteum and the placenta in women. Minor sources of progesterone are the adrenal cortex in men and women, and the testes in men. Progesterone levels are low during the follicular phase of the menstrual cycle. After ovulation, progesterone production by the corpus luteum increases rapidly, reaching a maximum concentration 4 to 7 days after ovulation. These levels are maintained for 4 to 6 days then fall to baseline levels, inducing menstruation. During pregnancy, progesterone levels rise steadily to their highest levels in the third trimester.",
+    "parameters": [
+      {"parameter_name": "PROGESTERONE", "method": "CLIA", "unit": "ng/mL", "sample_value": "4.36", "reference_range_display": ". - .\nMenstruation period\n0.15-1.40   Follicular phase\n3.34-25.56 Luteal phase\n4.44-28.03   Mid Luteal phase\n<0.73 post menopause\nPregnancy\nfrist trimester-11.22-90.0\nsecond trimester-25.55-89.40\nthird trimester-48.40-422.4", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "PSA- Free (Prostrate Specific Antigen Free)",
+    "sample_type": "Serum",
+    "report_note": "Free PSA values regardless of levels should not be interpreted as absolute evidence for the presence or absence of disease. All values should be correlated with clinical findings and results of other investigations 2. False negative / positive results are observed in patients receiving mouse monoclonal antibodies for diagnosis or therapy 3. Free PSA levels may appear consistently elevated / depressed due to the interference by heterophilic antibodies & nonspecific protein binding, 4. Immediate Free PSA testing following digital rectal examination, ejaculation, prostatic massage, ultrasonography and needle biopsy of prostate is not recommended as they falsely elevate levels 5. Hormone therapy affects Free PSA expression",
+    "parameters": [
+      {"parameter_name": "PSA- FREE", "method": "CLIA", "unit": "ng/mL", "sample_value": "0.14", "reference_range_display": "0 - 0.5\nREFERENCE GROUP FREE PSA 0-0.5 ng/mL\nFREE PSA >0.5-2.5 ng/mL\nFREE PSA >2.5-5.0 ng/mL\nFREE PSA >5.0-10 ng/m\nFREE PSA >10.0 ng/mL\nHealthy males 87.2 % 12.8% 0% 0% 0%\nBPH 51.9% 42.9% 4.2% 0.5% 0.5%\nStage A Prostate Cancer 38.5% 42.3% 11.5% 3.8% 3.8%\nStage B Prostate Cancer 23.9% 68.7% 7.5% 0% 0%", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Reticulocyte Count",
+    "sample_type": "EDTA Blood",
+    "report_note": "Results must be interpreted carefully and along with results of other tests, such as an RBC count, hemoglobin (Hb), hematocrit (Hct), or a full CBC. In general, the reticulocyte count (absolute number or percentage) reflects recent bone marrow activity. The results may indicate whether a disease or condition is present that is generating an increased demand for new RBCs and whether the bone marrow can respond to the extra requirement. Occasionally, results may indicate the overproduction of RBCs.",
+    "parameters": [
+      {"parameter_name": "RETICULOCYTE COUNT", "method": "microscopy", "unit": "%", "sample_value": "0.7", "reference_range_display": "0.5 - 2.0", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Rubella Virus - IgG",
+    "sample_type": "Serum",
+    "parameters": [
+      {"parameter_name": "RUBELLA VIRUS", "method": "ELISA", "unit": "OD Ratio", "sample_value": "0.53", "reference_range_display": "0 - 0.90\n<  0.90       IU/ml                    Negative\n0.90   -    1.10  IU/ml              Borderline\n>   1.10         IU/ml                   Positive", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Rubella Virus - IgM",
+    "sample_type": "Serum",
+    "parameters": [
+      {"parameter_name": "RUBELLA VIRUS", "method": "ELISA", "unit": "OD Ratio", "sample_value": "0.03", "reference_range_display": "0 - 0.90\n<  0.90       IU/ml                    Negative\n0.90   -    1.10  IU/ml              Borderline\n>   1.10         IU/ml                   Positive", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "HY FEVER-2",
+    "sample_type": "Serum",
+    "clinical_significance": "The Typhidot is easy to perform, and requires no special equipment or training of staff for interpretation of results. It will be a useful complementary test to blood culture and the Widal test in the diagnosis of typhoid fever.\nPlease correlate with clinical conditions.",
+    "parameters": [
+      {"parameter_name": "Typhi D -IgG", "method": "ELISA", "unit": "OD Ratio", "sample_value": "0.62", "reference_range_display": "0.00 - 0.90", "sort_order": 1},
+      {"parameter_name": "Typhi D -IgM", "method": ".", "unit": "OD Ratio", "sample_value": "0.79", "reference_range_display": "0.0 - 0.90", "sort_order": 2}
+    ]
+  },
+  {
+    "test_name": "Stool Examination",
+    "sample_type": "STOOL",
+    "parameters": [
+      {"parameter_name": "PHYSICAL EXAMINATION :-", "sample_value": "", "sort_order": 1},
+      {"parameter_name": "Colour", "unit": "-", "sample_value": "BROWNISH", "reference_range_display": ". - -", "sort_order": 2},
+      {"parameter_name": "Form & Consistency", "unit": "-", "sample_value": "SEMI SOLID", "reference_range_display": ". - .", "sort_order": 3},
+      {"parameter_name": "Mucus", "unit": "-", "sample_value": "ABSENT", "reference_range_display": ". - Absent", "sort_order": 4},
+      {"parameter_name": "Blood (Stool)", "unit": "-", "sample_value": "ABSENT", "reference_range_display": ". - Absent", "sort_order": 5},
+      {"parameter_name": "Parasites", "unit": "-", "sample_value": "NOT SEEN", "reference_range_display": ". - Not seen", "sort_order": 6},
+      {"parameter_name": "CHEMICAL EXAMINATION :-", "sample_value": "", "sort_order": 7},
+      {"parameter_name": "pH", "unit": "-", "sample_value": "6.5", "reference_range_display": "5.80 - 7.50", "sort_order": 8},
+      {"parameter_name": "Larvae", "unit": "-", "sample_value": "ABSENT", "reference_range_display": ". - Absent", "sort_order": 9},
+      {"parameter_name": "MICROSCOPIC EXAMINATION :-", "sample_value": "", "sort_order": 10},
+      {"parameter_name": "Red Blood Cells", "unit": "/HPF", "sample_value": "NIL", "reference_range_display": ". - NIL", "sort_order": 11},
+      {"parameter_name": "Pus Cell", "unit": "/HPF", "sample_value": "1-2", "reference_range_display": "0 - 2", "sort_order": 12},
+      {"parameter_name": "Cysts", "unit": "-", "sample_value": "ABSENT", "reference_range_display": ". - Absent", "sort_order": 13},
+      {"parameter_name": "Ova", "unit": "-", "sample_value": "ABSENT", "reference_range_display": ". - Absent", "sort_order": 14},
+      {"parameter_name": "Yeast Cells", "unit": "-", "sample_value": "ABSENT", "reference_range_display": ". - Absent", "sort_order": 15},
+      {"parameter_name": "Bacteria", "unit": "-", "sample_value": "PRESENT", "reference_range_display": ". - Absent", "sort_order": 16}
+    ]
+  },
+  {
+    "test_name": "THYROID PROFILE -3 (T3 T4 TSH)",
+    "sample_type": "Serum",
+    "report_comments": "Please correlate with clinical conditions",
+    "report_extra_sections": {
+      "Reference Range": "Thyroid hormone status during pregnancy:\nPregnancy T3 T4 TSH\n1st Trimester 0.70-1.80 6-16.5 0.37 - 3.6\n2nd & 3rd Trimester 0.80-2.00 6-18.5 0.38 - 4.04\nReference ranges by Age\n0-5 days: 0.7-15.2\n6 days-2 months: 0.7-11.0\n3-11 months: 0.7-8.4\n1-5 years: 0.7-6.0\n6-10 years: 0.6-4.8"
+    },
+    "clinical_significance": "1. Patients having low T3 and T4 levels but high TSH levels suffer from primary hypothyroidism, cretinism, juvenile myxedema or autoimmune disorders.\n2. Patients having high T3 and T4 levels but low TSH levels suffer from Grave's disease, toxic adenoma or sub-acute thyroiditis.\n3. Patients having either low or normal T3 and T4 levels but low TSH values suffer from iodine deficiency or secondary hypothyroidism.\n4. Patients having high T3 and T4 levels but normal TSH levels may suffer from toxic multinodular goiter.\n5. Patients with high or normal T3 and T4 levels and low or normal TSH levels suffer either from T3 toxicosis or T4 toxicosis respectively.\n6. In patients with non thyroidal illness abnormal test results are not necessarily indicative of thyroidism but may be due to adaptation to the catabolic state and may revert to normal when the patient recovers.\n7. There are many drugs for eg. Glucocorticoids, Dopamine, Lithium, Iodides, Oral radiographic dyes, etc. which may affect the thyroid function tests.\n8. Generally when total T3 and total T4 results are indecisive then Free T3 and Free T4 tests are recommended for further confirmation along with TSH levels.",
+    "parameters": [
+      {"parameter_name": "TOTAL TRIIODOTHYRONINE (T3)", "method": "CLIA", "unit": "ng/mL", "sample_value": "1.05", "reference_range_display": "0.60 - 1.81", "sort_order": 1},
+      {"parameter_name": "TOTAL THYROXINE (T4)", "method": "CLIA", "unit": "µg/dl", "sample_value": "5.3", "reference_range_display": "4.5 - 10.9", "sort_order": 2},
+      {"parameter_name": "THYROID STIMULATING HORMONE (TSH)", "method": "CLIA", "unit": "mIU/ml", "sample_value": "4.49", "reference_range_display": "0.35 - 5.50", "sort_order": 3}
+    ]
+  },
+  {
+    "test_name": "Troponin - I, Qualitative",
+    "sample_type": "Serum",
+    "report_comments": "A troponin test measures the levels of troponin T or troponin I proteins in the blood. These proteins are released when the heart muscle has been damaged, such as occurs with a heart attack. The more damage there is to the heart, the greater the amount of troponin T and I there will be in the blood.",
+    "parameters": [
+      {"parameter_name": "Troponin - I", "method": ".", "unit": ".", "sample_value": "NEGATIVE", "reference_range_display": ". - .", "sort_order": 1}
+    ]
+  },
+  {
+    "test_name": "Vitamin D 3 (1, 25 D ihydroxyvitamin D 3)",
+    "sample_type": "Serum",
+    "report_note": "The assay measures both D2 (Ergocalciferol) and D3 (Cholecalciferol) metabolites of vitamin D\n1,25-dihydroxy vitamin D concentrations are not a reliable indicator of vitamin D toxicity;\nnormal (or even low) results may be seen in such cases.",
+    "report_comments": "1,25dihydroxy Vitamin D is the major biologically active form of Vitamin D. Its concentration is only 1/1000 that of 25, hydroxy Vitamin D and has half life of 5 to 6 hrs. Circulating levels are regulated by PTH, phosphate & calcium. While 1,25-dihydroxy vitamin D is the most potent vitamin D metabolite, levels of the 25-OH forms of vitamin D more accurately reflect the body's vitamin D stores. However, in the presence of renal disease, 1,25-dihydroxy vitamin D levels may be needed to adequately assess vitamin D status.\nPlease correlate with clinical conditions.",
+    "parameters": [
+      {"parameter_name": "VITAMIN D, 1, 25 DIHYDROXY", "method": "CLIA", "unit": "pmol/L", "sample_value": "45.6", "reference_range_display": "76 - 190", "sort_order": 1}
+    ]
+  }
+]

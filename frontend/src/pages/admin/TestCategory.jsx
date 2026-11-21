@@ -301,7 +301,6 @@ export default function TestCategory() {
             <div>
               <p className="admin-module-category">TEST MGMT</p>
               <h2>Test Category</h2>
-              <p className="admin-module-desc">Clinical test categories. Select a type, then add tests into it.</p>
             </div>
             <Link to="/admin" className="btn-outline btn-sm">← Back to Administration</Link>
           </div>

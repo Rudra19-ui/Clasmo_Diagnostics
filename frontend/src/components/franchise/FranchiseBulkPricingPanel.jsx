@@ -408,11 +408,7 @@ export default function FranchiseBulkPricingPanel({ mode = 'admin_supreme' }) {
 
         <h2 className="page-heading">{config.pageTitle}</h2>
         <p className="portfolio-intro">
-          Rate % increases the upstream Franchisee Price (parent tier&apos;s Assigned Price, or catalog for Supreme).
-          Final Price = Franchisee Price × (1 + Rate%).
-          {' '}
           <Link to={config.transferPath}>Transfer Price</Link>
-          {' '}to copy rates between {config.entryLabel} accounts.
         </p>
 
         <section className="content-panel franchise-rate-toolbar">

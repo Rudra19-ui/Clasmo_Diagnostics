@@ -8501,10 +8501,13 @@ input, select, textarea, button {
 
 .clasmo-report-test-title {
   margin: 16px 18px 8px 22px;
-  font-size: 22px;
-  color: var(--clasmo-blue);
+  font-size: 18px;
+  color: #000;
   text-align: center;
   font-weight: 800;
+  background: var(--clasmo-light);
+  border: 1px solid #9ebed0;
+  padding: 8px 10px;
 }
 
 .clasmo-report-result-bar {
@@ -8549,6 +8552,13 @@ input, select, textarea, button {
   width: 16%;
 }
 
+.clasmo-report-result-multiline {
+  display: block;
+  white-space: pre-wrap;
+  text-align: left;
+  font-weight: 600;
+}
+
 .clasmo-report-table th:nth-child(3),
 .clasmo-report-table td:nth-child(3) {
   text-align: center;
@@ -8558,8 +8568,9 @@ input, select, textarea, button {
 .clasmo-report-table--with-ref th:nth-child(4),
 .clasmo-report-table--with-ref td:nth-child(4) {
   text-align: center;
-  width: 18%;
-  white-space: nowrap;
+  width: 22%;
+  white-space: normal;
+  vertical-align: top;
 }
 
 .clasmo-report-param-name {
@@ -8571,8 +8582,107 @@ input, select, textarea, button {
   margin-top: 3px;
   font-size: 10px;
   color: #000;
-  text-transform: uppercase;
+  text-transform: none;
   font-weight: 600;
+}
+
+.clasmo-report-ref-detail-body {
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.clasmo-report-ref-detail-body .clasmo-report-ref-detail-heading {
+  margin-top: 6px;
+}
+
+.clasmo-report-ref-detail-body .clasmo-report-ref-detail-heading:first-child {
+  margin-top: 0;
+}
+
+.clasmo-report-ref-detail h4 {
+  text-decoration: none;
+  color: #000;
+  font-weight: 800;
+}
+
+.clasmo-report-ref-cell {
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+.clasmo-report-ref-cell div + div {
+  margin-top: 2px;
+}
+
+.clasmo-report-narrative {
+  width: calc(100% - 40px);
+  margin: 0 18px 14px 22px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #111;
+}
+
+.clasmo-report-narrative-title {
+  background: #bdbdbd;
+  color: #000;
+  text-align: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  border: 1px solid #9e9e9e;
+}
+
+.clasmo-report-narrative-section {
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
+
+.clasmo-report-narrative-section strong {
+  color: #000;
+  font-weight: 800;
+}
+
+.clasmo-report-narrative-body {
+  display: inline;
+}
+
+.clasmo-report-narrative-body.is-blank {
+  display: inline-block;
+  min-width: 2em;
+}
+
+.clasmo-report-narrative-body:not(.is-blank) {
+  margin-left: 0.35em;
+}
+
+.clasmo-report-narrative-section--block .clasmo-report-narrative-body {
+  display: block;
+  margin: 4px 0 0;
+}
+
+.clasmo-report-narrative-section--block strong {
+  display: block;
+}
+
+.clasmo-report-narrative-free {
+  display: block;
+  width: 100%;
+  min-height: 2.25rem;
+  margin-top: 6px;
+}
+
+.clasmo-report-narrative-section--block:has(.clasmo-report-narrative-free) {
+  min-height: 3.5rem;
+}
+
+.clasmo-report-end-marker {
+  text-align: center;
+  margin: 18px 0 8px;
+  font-size: 13px;
+  color: #333;
 }
 
 .clasmo-report-loading {

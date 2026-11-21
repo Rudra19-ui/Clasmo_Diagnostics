@@ -102,11 +102,10 @@ const FRANCHISE_PAGES = [
     path: 'payment-history',
     title: 'Payment History',
     activePage: 'payment-history',
-    description: 'Historical payment records.',
     allowedRoles: [...FRANCHISE_ROLES, ...ADMIN_ROLES],
   },
-  { path: 'my-staff', title: 'My Staff', activePage: 'my-staff', description: 'Staff accounts under this franchise.' },
-  { path: 'update-profile', title: 'Update Profile', activePage: 'update-profile', description: 'Update franchise profile details.' },
+  { path: 'my-staff', title: 'My Staff', activePage: 'my-staff' },
+  { path: 'update-profile', title: 'Update Profile', activePage: 'update-profile' },
 ];
 
 export default function App() {
@@ -215,7 +214,6 @@ export default function App() {
                   <ReceptionModule
                     title={page.title}
                     activePage={page.activePage}
-                    description={page.description}
                   />
                 </ProtectedRoute>
               )}
@@ -374,11 +372,11 @@ export default function App() {
           <Route path="/clinical/result-entry" element={<ProtectedRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.PATHOLOGIST]}><ResultEntry /></ProtectedRoute>} />
           <Route path="/clinical/report-preview" element={<ProtectedRoute><ReportPreview /></ProtectedRoute>} />
           <Route path="/device/pickup-request" element={<ProtectedRoute><PickupRequest /></ProtectedRoute>} />
-          <Route path="/device/patient-appointment" element={<ProtectedRoute><DeviceStub title="Patient Appointment" description="Schedule home visits and appointments." /></ProtectedRoute>} />
+          <Route path="/device/patient-appointment" element={<ProtectedRoute><DeviceStub title="Patient Appointment" /></ProtectedRoute>} />
           <Route path="/device/message-to-lab" element={<ProtectedRoute><MessageToLab /></ProtectedRoute>} />
-          <Route path="/device/schedular" element={<ProtectedRoute><DeviceStub title="Schedular" description="Collection and trip schedule calendar." /></ProtectedRoute>} />
-          <Route path="/device/trip-management" element={<ProtectedRoute><DeviceStub title="Trip Management" description="Active trips list and management." /></ProtectedRoute>} />
-          <Route path="/device/batch-upload" element={<ProtectedRoute><DeviceStub title="Batch Upload" description="Upload CSV/XLSX registration batch files."><input type="file" accept=".csv,.xlsx" /></DeviceStub></ProtectedRoute>} />
+          <Route path="/device/schedular" element={<ProtectedRoute><DeviceStub title="Schedular" /></ProtectedRoute>} />
+          <Route path="/device/trip-management" element={<ProtectedRoute><DeviceStub title="Trip Management" /></ProtectedRoute>} />
+          <Route path="/device/batch-upload" element={<ProtectedRoute><DeviceStub title="Batch Upload"><input type="file" accept=".csv,.xlsx" /></DeviceStub></ProtectedRoute>} />
           <Route path="/device/test-result-batch" element={<ProtectedRoute><TestResultBatch /></ProtectedRoute>} />
           <Route
             path="/franchise/analytics"
@@ -618,7 +616,6 @@ export default function App() {
                 <ProtectedRoute allowedRoles={page.allowedRoles || FRANCHISE_ROLES}>
                   <FranchiseStub
                     title={page.title}
-                    description={page.description}
                     activePage={page.activePage}
                   />
                 </ProtectedRoute>

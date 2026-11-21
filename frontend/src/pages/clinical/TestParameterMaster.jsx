@@ -109,10 +109,7 @@ export default function TestParameterMaster() {
       <main className="dash-main">
         <h2 className="page-heading">Test Parameter Master</h2>
         <p className="page-sub">
-          Manage reference ranges and critical limits per test parameter.
-          For 100s of tests, use{' '}
           <Link to="/clinical/parameter-import">Parameter Import</Link>
-          {' '}(CSV bulk load + auto sample-report generator).
         </p>
 
         <section className="clinical-panel">

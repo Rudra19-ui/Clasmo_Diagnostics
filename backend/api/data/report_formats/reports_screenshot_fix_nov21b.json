@@ -1,0 +1,214 @@
+[
+  {
+    "test_name": "Helicobacter Pylori - IgM",
+    "match_names": ["HELICOBACTER PYLORI - IgM", "Helicobacter Pylori - IgM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HELICOBACTER PYLORI-IGM",
+        "unit": "U/ml",
+        "method": "CLIA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "A positive Helicobacter pylori IgM indicates serologic reactivity to H. pylori, whereas a negative result argues against such antibody response but does not by itself define current infection status. Serum testing for H. pylori IgM and IgG detects antibodies, not bacterial antigen or organisms. Meets the assay’s threshold for positivity and indicates the presence of IgM-class antibodies to H. pylori. Like IgG serology, this reflects an immune response but does not by itself distinguish active from past infection or confirm eradication. Negative IgM indicates no detectable IgM response by that assay.\n\nDoes not exclude prior exposure, which may still be reflected by IgG. Role in diagnosis and follow up: current practice favors non-serologic tests for diagnosing active Helicobacter pylori infection and confirming eradication. Stool antigen and urea breath test are validated noninvasive options for active infection and post-treatment test of cure.\n\nSerologic testing (IgM/IgG) has poor specificity for assessing success or failure of eradication and is not recommended as a test of cure.",
+    "report_comments": "~~End of report~~",
+    "report_extra_sections": {}
+  },
+  {
+    "test_name": "Hepatitis C virus (HCV) CLIA",
+    "match_names": ["Hepatitis C virus (HCV) CLIA"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HCV",
+        "unit": "Index",
+        "method": "CMIA",
+        "reference_range_male": "0 - 1",
+        "reference_range_display": "0 - 1",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Note: 1. False positive results are seen in Autoimmune diseases, Rheumatoid factor, Hypergammaglobulinemia, Paraproteinemia, passive antibody transfer, Anti-idiotypes & Anti superoxide dismutase. 2. False negative results are seen in early Acute infection, Immunosuppression & Immuno-incompetence. 3. HCV RNA PCR recommended in all Reactive results to differentiate between past and present infection.",
+    "report_note": "",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Fibrinogen Degradation Product (Fdp)",
+    "match_names": ["Fibrinogen Degradation Product (FDP)"],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "FIBRINOGEN DEGRADATION PRODUCTS (FDP)",
+        "unit": "ug/mL",
+        "method": "Latex Agglutination",
+        "reference_range_male": "0 - 5",
+        "reference_range_display": "0 - 5",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "RESULT\tREMARKS\n<5\tNegative\n5-20\tPositive\n>20\tStrongly Positive",
+      "Comments": "Fibrin Degradation Products (FDP) indicate only plasmin-cleaved fibrinogen / soluble or insoluble fibrin, unlike D-dimer, which indicates both thrombin & plasmin formation. In Disseminated Intravascular Coagulation (DIC), both thrombin and plasmin are generated."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Mycobacterium TB PCR - Qualitative (EDTA)",
+    "match_names": ["Mycobacterium TB PCR - Qualitative (EDTA)"],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Mycobacterium Tuberculosis Complex PCR",
+        "unit": "",
+        "method": "Real time PCR",
+        "reference_range_male": "Not detected",
+        "reference_range_display": "Not detected",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Results": "Results | Comments\nMycobacterium tuberculosis complex & Non tuberculosis mycobacteria – Non Detected | Mycobacteria not detected in the sample provided.\nMycobacterium tuberculosis complex Detected | Infection likely with any of the following species – Mycobacterium tuberculosis, Mycobacterium africanum, Mycobacterium bovis, Mycobacterium bovis BCG, Mycobacterium microti, Mycobacterium canettii, Mycobacterium pinnipedii, and Mycobacterium mungi.\nNon tuberculosis mycobacteria Detected | Infection likely with mycobacterium other than tuberculosis complex.\n\nMethodology: MTB/NTM detection is based on amplification of the region of IS6110 and MPB64 gene of Mycobacterium tuberculosis (TB) and ITS gene of Nontuberculosis mycobacteria (NTM) and for a region of partial sequence of the internal transcribed spacer (Internal control).\n\nClinical Significance: Tuberculosis, or TB, is an infectious bacterial disease caused by Mycobacterium tuberculosis, which most commonly affects the lungs. It is transmitted from person to person via droplets from the throat and lungs of people with the active respiratory disease. The classic symptoms of active TB infection are a chronic cough with blood-tinged sputum, fever, night sweats, and weight loss. Infection of other organs causes a wide range of symptoms.\n\nRecommendation: Positive PCR results should always be correlated with the clinical status and history of the patient. A positive PCR finding in a symptomatic patient, irrespective of the findings on smear and/or culture, warrants active treatment for the Mycobacterium tuberculosis infection. This treatment should be instituted for the recommended length of time and should not be interrupted or discontinued before the entire period has been covered, despite symptomatic recovery being achieved early in the course of therapy."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Glucose-6-phosphate dehydrogenase(G6PD), Qualitative",
+    "match_names": ["Glucose-6-phosphate dehydrogenase(G6PD), Qualitative"],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Glucose-6-Phosphate Dehydrogenase(G6PD), Qualitative",
+        "unit": "",
+        "method": "Kinetic Spectrophotometry (KS)",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "The G6PD locus is on the X chromosome, thus, clinically significant G6PD deficiency is an X-linked recessive disorder and most often seen in hemizygous males. (1) Females are most commonly asymptomatic heterozygotes; however, due to the prevalence of the disorder, affected homozygous or compound heterozygous females occur in ethnic groups where prevalence is high. In addition, elderly women heterozygotes can develop deficiency due to differential X-skewing with age. (2) More than 400 molecular variants of G6PD are known, and the clinical and laboratory features of G6PD deficiency vary accordingly. (1,3) With some variants, there is chronic, life-long hemolysis, but much more commonly, the condition is asymptomatic and only results in susceptibility to acute hemolytic episodes, which may be triggered by some medications, ingestion of fava beans, or stressor events including viral or bacterial infections. G6PD deficiency is also associated with neonatal hyperbilirubinemia.\n\nThe common G6PD variants occur in specific ethnic groups. Thus, knowledge of the ethnic background of the patient is important. G6PD deficiency has very high frequency in Southeast Asians and is the most common cause of hemolytic disease of the newborn in Southeast Asian neonates. It is also seen in persons of African and Mediterranean descent.\n\nRasburicase therapy is contraindicated in patients with G6PD deficiency. FDA guidelines state to screen patients at higher risk for G6PD deficiency (eg, patients of African or Mediterranean ancestry) prior to starting therapy. (4)\n\nDeficiency can be assessed by enzymatic and/or genetic assays. Due to limitations of genetic testing, in most cases it is preferential to perform G6PD enzyme testing to assign G6PD status. (5) However, enzyme activity can be affected by recent red blood cell transfusion, marked reticulocytosis and very high white blood cell count. In these settings, genotyping may be useful for correlation with the red blood cell enzyme level. (6)",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Vitamin D Profile (D2,D3,Total D)",
+    "match_names": ["Vitamin D PROFILE (D2,D3,TOTAL D)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "VITAMIN D 3",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "VITAMIN D (TOTAL)",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "reference_range_male": "20 - 50",
+        "reference_range_display": "20 - 50",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "VITAMIN D 2",
+        "unit": "ng/mL",
+        "method": "CLIA",
+        "sample_value": "",
+        "sort_order": 3
+      }
+    ],
+    "report_extra_sections": {
+      "Interpretation": "VALUE | CONDITION | INFERENCE\n<10 | SEVERE DEFICIENCY | Could be associated with osteomalacia or rickets\n10-19 | MILD DEFICIENCY | May be associated with increased risk of osteoporosis or secondary hyperparathyroidism\n20-50 | OPTIMUM LEVELS | Optimum levels in the healthy population, patients with bone disease may benefit from higher levels within this range\n50-80 | INCREASED (Risk of hypercalciuria) | Sustained levels >50 ng/ml 25OH-Vit D along with prolonged calcium supplementation may lead to hypercalciuria and decreased renal function\n>80 | TOXICITY POSSIBLE | 80 ng/ml is the lowest reported level associated with toxicity in patients without primary hyperparathyroidism who have normal renal function. Most patients with toxicity have levels >150 ng/ml. Patients with renal failure can have very high 25OH-Vit D levels without any signs of toxicity."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Beta Human Chorionic Gonodotropin Hormone (Bhcg)",
+    "match_names": ["Beta Human Chorionic Gonodotropin Hormone (BHCG)"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "BETA HCG",
+        "unit": "mIU/ml",
+        "method": "CLIA",
+        "reference_range_male": "0 - 5",
+        "reference_range_display": "0 - 5\nWeeks 2–4    39.1–8388\nWeeks 5–6    861–88769\nWeeks 6–8    18700–244467\nWeeks 8–10   18700–244467\nWeeks 10–12  143–181899\nWeeks 13–27  6303–97171\nWeeks 28–40  4360–74883",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Comments": "Quantitative test results are reported in milli-international units per millilitre (mIU/mL). hCG should not be detectable if you are not pregnant. If you are pregnant, hCG doubles approximately every two to three days during the first one to two months of the pregnancy. The level of hCG keeps rising throughout the first trimester and declines slowly during the second and third trimesters. The results of quantitative test results may also be considered if hCG testing is being done related to an abnormal pregnancy or other health conditions. Talking with a health care professional is the best way to learn more about your test results and the next steps in your care."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "HIV Western Blot",
+    "match_names": ["HIV Western Blot"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "POL ANTIGENS", "sort_order": 1},
+      {"parameter_name": "HIV - II", "method": "Western blot", "sort_order": 2},
+      {"parameter_name": "HIV - I", "sort_order": 3},
+      {"parameter_name": "INFERENCE", "sort_order": 4},
+      {"parameter_name": "Serum Control Band", "sort_order": 5},
+      {"parameter_name": "HIV II BAND", "sort_order": 6},
+      {"parameter_name": "P 31", "sort_order": 7},
+      {"parameter_name": "P 51", "sort_order": 8},
+      {"parameter_name": "P 66", "sort_order": 9},
+      {"parameter_name": "ENV ANTIGENS", "sort_order": 10},
+      {"parameter_name": "P 17", "sort_order": 11},
+      {"parameter_name": "P 24", "sort_order": 12},
+      {"parameter_name": "P 55", "sort_order": 13},
+      {"parameter_name": "GAG ANTIGENS", "sort_order": 14},
+      {"parameter_name": "Gp 41", "sort_order": 15},
+      {"parameter_name": "Gp 120", "sort_order": 16},
+      {"parameter_name": "Gp 160", "sort_order": 17}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "TORCH-10",
+    "match_names": ["TORCH-10"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "Toxoplasma gondii IgG", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 3", "sort_order": 1},
+      {"parameter_name": "Rubella (German Measles) IgG", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 10", "sort_order": 2},
+      {"parameter_name": "Cytomegalo Virus (CMV) IgG", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 30", "sort_order": 3},
+      {"parameter_name": "HERPES SIMPLEX VIRUS (HSV-1) -IgG", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 30", "sort_order": 4},
+      {"parameter_name": "HERPES SIMPLEX VIRUS (HSV-2) -IgG", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 30", "sort_order": 5},
+      {"parameter_name": "TOXOPLASMA Gondii IgM", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 3", "sort_order": 6},
+      {"parameter_name": "RUBELLA (German Measles) IgM", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 10", "sort_order": 7},
+      {"parameter_name": "CYTOMEGALOVIRUS (CMV) IgM", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 30", "sort_order": 8},
+      {"parameter_name": "HERPES SIMPLEX VIRUS (HSV-1) IgM", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 30", "sort_order": 9},
+      {"parameter_name": "HERPES SIMPLEX VIRUS (HSV-2) IgM", "unit": "IU/mL", "method": "CLIA", "reference_range_male": "0 - 30", "sort_order": 10}
+    ],
+    "report_extra_sections": {
+      "interpretation": "Torch infections are a group of diseases that can cause concern during pregnancy. It can affect a developing fetus or newborn baby. Not diagnosed or managed appropriately can lead to serious congenital disabilities, developmental issues, and other health problems. Therefore, doctors often suggest the Torch Test to the mother-to-be or newborn babies to screen for infections that can harm them. The Torch Test or Torch Panel IgG & IgM Test specifically measures IgG & IgM antibodies in the blood against these infections. The IgG antibodies in a pregnant woman's blood usually indicate a past infection, while the detection of IgM antibodies suggests a recent or active infection."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Herpes Simplex Virus (HSV) -IgM 2",
+    "match_names": ["Herpes Simplex Virus (HSV) -IgM 2"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HERPES SIMPLEX VIRUS (HSV) -IGM 2",
+        "unit": "OD Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0.35 - 0.9",
+        "reference_range_display": "0.35 - 0.9",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_comments": "~~End of report~~"
+  }
+]

@@ -16,14 +16,6 @@ const RATE_FIELDS = [
   { key: 'sub_franchise_commission_pct', label: 'Sub commission %' },
 ];
 
-const SCOPE_HINT = {
-  [ROLES.SUPER_ADMIN]: 'You see all franchise wallets, transactions, and data across every zone.',
-  [ROLES.ADMIN]: 'You see franchise wallets and transactions in your zone.',
-  [ROLES.SUPER_FRANCHISEE]: 'You see your wallet plus all Prime and Sub-Franchise accounts in your branch.',
-  [ROLES.FRANCHISEE]: 'You see your wallet plus Sub-Franchise accounts under you.',
-  [ROLES.SUB_FRANCHISE]: 'You see only your own wallet and transactions.',
-};
-
 function emptyTopUp() {
   return { user_id: '', amount: '', note: '' };
 }
@@ -201,14 +193,6 @@ export default function FranchisePricingCredits({ franchiseMode = false }) {
         </nav>
 
         <h2 className="page-heading">{isAdmin ? 'Franchise Credits & Pricing' : 'Franchise Pricing & Credits'}</h2>
-        <p className="portfolio-intro">
-          {SCOPE_HINT[user?.role] || 'Wallet balances and commission activity in your scope.'}
-          {' '}
-          Bookings debit the actor&apos;s wallet (may go negative). Parent wallets are credited
-          with cascade margin (selling price − buying/assigned price):
-          Sub entry → Prime + Supreme; Prime entry → Supreme only.
-          Reports cannot be released while the booking actor&apos;s balance is negative.
-        </p>
 
         {isFranchise && (
           <p className="portfolio-intro">
@@ -352,7 +336,6 @@ export default function FranchisePricingCredits({ franchiseMode = false }) {
         {isAdmin && (
           <section className="content-panel">
             <h3 className="test-addition-subtitle">Adjust or reset balance</h3>
-            <p className="portfolio-intro">Use for offline settlements — credit, debit, or set an exact balance.</p>
             <div className="franchise-report-filters">
               <label>
                 <span>Franchise wallet</span>

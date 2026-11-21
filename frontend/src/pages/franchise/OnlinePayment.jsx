@@ -56,9 +56,6 @@ export default function OnlinePayment() {
         </nav>
 
         <h2 className="page-heading">Online Wallet Top-up</h2>
-        <p className="portfolio-intro">
-          Add credits to your franchise wallet. Negative balances block report release until cleared.
-        </p>
 
         <div style={{ marginBottom: 16 }}>
           <WalletBalanceBadge user={user} />
@@ -104,9 +101,6 @@ export default function OnlinePayment() {
               />
             </label>
 
-            <p className="portfolio-intro">
-              Simulated online payment — credits are applied immediately to your wallet.
-            </p>
 
             {error && <p className="login-error" role="alert">{error}</p>}
             {success && <p className="form-success-msg">{success}</p>}

@@ -40,9 +40,6 @@ export default function ClinicalHistory() {
             </ul>
           </nav>
           <h2 className="page-heading">Clinical History</h2>
-          <p className="portfolio-intro">
-            Comments and uploaded PDFs from New Entry for all bookings in your scope.
-          </p>
         </header>
 
         {error && <p className="login-error" role="alert">{error}</p>}

@@ -132,9 +132,6 @@ export default function Analytics() {
             </ul>
           </nav>
           <h2 className="page-heading">Analytics</h2>
-          <p className="portfolio-intro">
-            Franchise performance for your scoped bookings — registrations, status, TAT, and network size.
-          </p>
         </header>
 
         <section className="franchise-module-panel">
@@ -223,9 +220,6 @@ export default function Analytics() {
                       <em>₹{Number(investments.refund?.amount || 0).toFixed(2)}</em>
                     </article>
                   </div>
-                  <p className="portfolio-intro" style={{ marginTop: 12 }}>
-                    Open <Link to="/franchise/track-ledger">Track Ledger</Link> for full accounting detail.
-                  </p>
                 </section>
               )}
             </>

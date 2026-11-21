@@ -97,8 +97,6 @@ export default function FranchisePrimeCredits() {
 
         <h2 className="page-heading">Prime Credits</h2>
         <p className="portfolio-intro">
-          Credit or debit wallet balances for Prime accounts under your Supreme login.
-          {' '}
           <Link to="/franchise/prime-list">Prime List</Link>
         </p>
 

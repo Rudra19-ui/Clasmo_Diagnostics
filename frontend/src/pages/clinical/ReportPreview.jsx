@@ -211,7 +211,6 @@ export default function ReportPreview() {
             {!report.values?.length ? (
               <p className="empty-msg no-print">
                 No results entered yet.
-                {canVerifyReports(user) ? ' Ask the technician to submit machine readings.' : ' Use Result Entry after scanning the barcode.'}
               </p>
             ) : (
               <div className="print-clasmo-reports-root">

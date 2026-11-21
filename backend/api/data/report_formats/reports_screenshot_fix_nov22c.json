@@ -1,0 +1,410 @@
+[
+  {
+    "test_name": "CORTISOL EVENING",
+    "match_names": ["CORTISOL EVENING"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "Cortisol", "unit": "ug/dL", "method": "CLIA", "sort_order": 1}
+    ],
+    "report_extra_sections": {
+      "REFERENCE": "AT 6 : 00 a.m. -10.00 am : 5.27 – 22.45\nAT 4 : 00 p.m. -8.00 pm : 3.44 – 16.7",
+      "INTERPRETATION": "The hormone cortisol has a significant impact on physical and emotional states, like mood, motivation, and fear. It originates in the zona fasciculata of the adrenal or suprarenal glands. The endocrine glands on top of your kidneys also produce cortisol. The steroid hormone is responsible for regulating the stress response of the human body. Hence it is also called the stress hormone. The hormone also has several significant functions, like:\n\nControlling the metabolism of carbohydrates, proteins, and fats\nBlood pressure regulation\nBlood sugar control\nSleep-wake cycle control\nInflammation suppression\n\nFor your body to function normally, it needs to maintain homeostasis of the hormone levels. Too much or too little of the hormone can adversely affect your health. In case of excess cortisol in the body, various diseases can occur. Two instances would be: Cushing syndrome or hypercortisolism: This disease occurs due to excess cortisol levels in the body.\nAddison's Disease or hypocortisolism: This disease causes failure of adrenal glands, due to low levels of cortisol aldosterone. If left untreated, it can cause Addisonian Crisis which is fatal."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "LH:FSH Ratio",
+    "match_names": ["LH:FSH Ratio"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "LH",
+        "unit": "mIU/ml",
+        "method": "CLIA",
+        "reference_range_display": "Normally menstruating\nfollicular phase 1.9–12.5\nmidcycle peak 8.7–76.3\nluteal phase 0.5–16.9\nPregnant < 0.1–1.5\nPostmenopausal 15.9–54.0\nContraceptives 0.7–5.6",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "FSH",
+        "unit": "mIU/ml",
+        "method": "CLIA",
+        "reference_range_display": "Normally menstruating\nFollicular Phase 2.5–10.2\nMidcycle Peak 3.4–33.4\nLuteal Phase 3.4–33.4\nPregnant < 0.3\nPostmenopausal 23.0–116.3",
+        "sort_order": 2
+      },
+      {"parameter_name": "LH/FSH RATIO", "unit": "-", "method": "CALCULATED", "sort_order": 3}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "DENGUE IgG,IgM-Rapid",
+    "match_names": ["DENGUE IgG,IgM-Rapid"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {"parameter_name": "Dengue Antibody, IgG", "sample_value": "NEGATIVE", "sort_order": 1},
+      {"parameter_name": "Dengue Antibody, IgM", "sample_value": "NEGATIVE", "sort_order": 2}
+    ],
+    "report_extra_sections": {
+      "Comments": "Dengue viruses belong to the family Flaviviridae and have 4 subtypes (1-4). Dengue virus is transmitted by the mosquito Aedes aegypti and Aedes albopictus, widely distributed in Tropical and Subtropical areas of the world. Dengue is considered to be the most important arthropod borne viral disease due to the human morbidity and mortality it causes. The disease may be subclinical, self limiting, febrile or may progress to a severe form of Dengue hemorrhagic fever or Dengue shock syndrome.",
+      "INTERPRETATION": "ANTIBODY | RESULT (INDEX) | REMARKS\nDengue IgM | Negative | No detectable IgM antibody. Result does not rule out Dengue infection. Additional sample to be tested after 7-14 days if infection is suspected.\nDengue IgM | Positive | Detectable IgM antibody present. Indicates acute or recent Dengue infection. Suggests primary Dengue infection or recent exposure.\nDengue IgG | Negative | No detectable IgG antibody indicating a presumptive evidence that the patient does not have secondary Dengue infection.\nDengue IgG | Positive | Detectable IgG antibody present. Indicative of past infection or secondary Dengue infection."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "FECAL ELASTASE, STOOL",
+    "match_names": ["FECAL ELASTASE, STOOL"],
+    "sample_type": "STOOL",
+    "parameters": [
+      {
+        "parameter_name": "FECAL ELASTASE",
+        "unit": "µg/g stool",
+        "method": "EIA",
+        "reference_range_male": "200 - 500",
+        "reference_range_display": "200 - 500",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "INTERPRETATION": "FECAL ELASTASE IN µg/g stool | REMARKS\n200 - >500 | Normal\n100-200 | Moderate to mild exocrine pancreatic insufficiency\n<100 | Severe exocrine pancreatic insufficiency",
+      "Comments": "Pancreatic elastase-1 is a Pancreas specific protease in pancreatic juice. It remains undegraded during intestinal transit and concentration in feces is five to six fold as compared to pancreatic juice. Its measurement in feces has high sensitivity for detection of moderate and severe chronic pancreatitis in adults. It has high sensitivity and high negative predictive value for discriminating between diarrhea of pancreatic and nonpancreatic origin. It is considered the most suitable test to confirm pancreatic insufficiency in screened Cystic Fibrosis infants older than 2 weeks. The test results remain unaffected by pancreatic enzyme supplements.",
+      "USES": "1) To diagnose or exclude pancreatic involvement in association with gastrointestinal symptoms e .g abdominal pain, failure to thrive, maldigestion, etc.\n2) To diagnose or exclude exocrine pancreatic insufficiency caused by Chronic Pancreatitis, Diabetes Mellitus, Cholelithiasis, Cystic Fibrosis, Pancreatic Cancer, Celiac disease etc"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Activated protein S resistance (APSR)",
+    "match_names": ["Activated protein S resistance (APSR)"],
+    "sample_type": "PLASMA",
+    "parameters": [
+      {
+        "parameter_name": "Activated protein S resistance (APSR)",
+        "unit": "%",
+        "method": "-",
+        "reference_range_male": "80 - 120",
+        "reference_range_display": "80 - 120",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Normally, blood loss through injured vessels is prevented by a normal physiological process called \"Hemostasis\". Normal human hemostasis is a balanced system which, on one hand, prevents excessive bleeding from any injured site, while on the other hand maintains blood circulation inside intact blood vessels by inhibiting intravascular coagulation. An efficient hemostatic process possesses intrinsic well-balanced regulatory systems, involving a number of dynamic mechanisms and chemical and physical reactions. It usually includes platelets, blood vessels and the coagulation system. In blood coagulation, a prominent response to an injury is recruited in the form of series of stepwise (cascade) chemical interactions leading to fibrin formation. This complex system involves certain proteins called the plasma clotting factors (enzymes). These enzymes circulate in the blood in an inactive form, and get activated in case of vessel injury. In summary, when a blood vessel is injured, the coagulation cascade is initiated by the release of tissue factor (thromboplastin) and the exposure of intravascular collagen, which activates clotting factors VII and XII, respectively. These clotting factors activate other clotting factors in a stepwise procedure ending up with the formation of a fibrin clot. A fibrin clot, in association with platelets, form a plug that blocks the injured blood vessel, preventing bleeding and allowing for wound healing. After healing, the fibrin clot is dissolved by the enzyme plasmin in a process called fibrinolysis. The whole process is under careful.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "ALBUMIN/CREATININE RATIO (URINE)",
+    "match_names": ["ALBUMIN/CREATININE RATIO (URINE)"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "URINARY MICROALBUMIN", "unit": "mg/dL", "method": "Turbidometry", "reference_range_male": "0 - 30", "reference_range_display": "0 - 30", "sort_order": 1},
+      {"parameter_name": "CREATININE - URINE", "unit": "mg/dL", "method": "Creatinine Jaffe Method, Rate-Blanked and Compensated", "reference_range_male": "28 - 217", "reference_range_display": "28 - 217", "sort_order": 2},
+      {"parameter_name": "Microalbumin/ Creatinine Ratio ( ACR)", "method": "CALCULATED", "reference_range_male": "0 - 30", "reference_range_display": "0 - 30", "sort_order": 3}
+    ],
+    "report_extra_sections": {
+      "Clinical Information": "Urine albumin to creatinine ratio (ACR), also known as urine microalbumin, helps identify kidney disease that can occur as a complication of diabetes.\n\nIf kidney disease is diagnosed early in people with diabetes, appropriate treatment can be given and its effects can be closely monitored.\n\nThis means a person's ACR level should be checked as soon as diabetes is diagnosed.\n\nIt should also be measured each year, or more frequently, if your ACR level is significantly raised.\n\nIf you have a slightly raised ACR level, you may have early-stage kidney disease. A very high ACR level indicates more severe kidney disease. A very low ACR value probably means your kidneys are functioning normally.\n\nIf diabetes is well managed, it's easier to control or prevent complications developing, such as high blood pressure, which can sometimes lead to kidney disease."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "ALBUMIN/CREATININE RATIO (URINE), 24 Hours",
+    "match_names": ["ALBUMIN/CREATININE RATIO (URINE), 24 Hours"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "Total volume", "unit": "ML/day", "reference_range_male": "250 - 2400", "reference_range_display": "250 - 2400", "sort_order": 1},
+      {"parameter_name": "MICROALBUMIN", "unit": "mg/dl", "method": "PHOTOMETRIC", "reference_range_male": "0 - 30", "reference_range_display": "0 - 30", "sort_order": 2},
+      {"parameter_name": "Urine Creatinine", "unit": "mg/dl", "method": "Enzymatic", "reference_range_male": "28 - 217", "reference_range_display": "28 - 217", "sort_order": 3},
+      {"parameter_name": "Creatinine 24 Hours (Urine)", "unit": "mg/dl", "method": "Spectrophotometry", "reference_range_male": "600 - 2400", "reference_range_display": "600 - 2400", "sort_order": 4},
+      {"parameter_name": "Microalbumin 24 Hours (Urine)", "unit": "mg/dL 24 Hrs", "method": "Spectrophotometry", "sort_order": 5},
+      {"parameter_name": "Microalbumin / Creatinine Ratio", "unit": "mg/dl", "method": "CALCULATED", "reference_range_male": "0 - 30", "reference_range_display": "0 - 30", "sort_order": 6}
+    ],
+    "report_extra_sections": {
+      "Interpretation": "Thirty to 300 mg of protein is known as microalbuminuria, and it may indicate early kidney disease. More than 300 mg of protein is known as macroalbuminuria, and it indicates more advanced kidney disease. Several temporary factors can cause higher-than-normal urinary microalbumin results, such as: blood in your urine, or hematuria a fever recent vigorous exercise dehydration a urinary tract infection"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Anti ds DNA Antibody",
+    "match_names": ["Anti ds DNA Antibody"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Anti- Ds Dna Antibody",
+        "unit": "Ratio",
+        "method": "ELISA",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_display": "0 - 0.9\nNormal : < 0.9 Borderline : 0.91 - 1.2\nHigh : > 1.2",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "dsDNA antibodies are detectable in approximately 85% of patients with untreated SLE, and are rarely detectable in other connective tissue diseases.\nWeakly positive results caused by low-avidity antibodies to dsDNA are not specific for SLE and can occur in a variety of diseases.\nTesting for IgG antibodies to dsDNA is indicated in patients who have a positive test for antinuclear antibodies (ANA) along with signs and symptoms that are compatible with the diagnosis of SLE. If the ANA test is negative, there is no reason to test for antibodies to dsDNA.\nThe levels of IgG antibodies to dsDNA in serum are known to fluctuate with disease activity in lupus erythematosus, often increasing prior to an increase in inflammation and decreasing in response to therapy.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Centromere Antibodies, IgG",
+    "match_names": ["Centromere Antibodies, IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Centromere Antibodies, IgG",
+        "unit": "U",
+        "method": "EIA",
+        "reference_range_male": "0 - 1",
+        "reference_range_display": "0 - 1",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Result guide": "<1.00    Negative\n>1.00    Positive"
+    },
+    "clinical_significance": "Centromere antibodies occur primarily in patients with the calcinosis, Raynaud phenomenon, esophageal dysfunction, sclerodactyly, and telangiectasis (CREST) syndrome variant of systemic sclerosis (scleroderma). CREST syndrome is characterized by the following clinical features: calcinosis, Raynaud phenomenon, esophageal hypomotility, sclerodactyly, and telangiectasia.(1) Centromere antibodies were originally detected by their distinctive pattern of fine-speckled nuclear staining on cell substrates used in the fluorescent antinuclear antibody test.(2) In subsequent studies, centromere antibodies were found to react with several centromere proteins of 18 kDa, 80 kDa, and 140 kDa named as CENP-A, CENP-B, and CENP-C, respectively.(3) Several putative epitopes associated with these autoantigens have been described. The CENP-B antigen is believed to be the primary autoantigen and is recognized by all sera that contain centromere antibodies.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Digoxin",
+    "match_names": ["Digoxin"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "DIGOXIN SERUM",
+        "unit": "ng/mL",
+        "method": "-",
+        "reference_range_male": "0.8 - 2",
+        "reference_range_display": "0.8 - 2",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Interval": "Result in ng/mL    Remarks\n0.80    Minimum effective concentration\n0.80-2.00    Therapeutic range\n> 2.00    Toxic range in Adults\n>4.00    Toxic range in Children",
+      "INTERPRETATION": "Adjust maintenance dose by estimating renal clearance and measuring serum levels\nIn heart failure, higher dosages have no additional benefit and may increase toxicity; decreased renal clearance may lead to increased toxicity\nIn geriatric patients, use lean body weight to calculate dose"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "DIPHTHERIA ANTIBODY IgG",
+    "match_names": ["DIPHTHERIA ANTIBODY IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "DIPHTHERIA ANTIBODY, IGG, SERUM",
+        "unit": "IU/mL",
+        "method": "EIA",
+        "reference_range_male": "0 - 0.1",
+        "reference_range_display": "0 - 0.1",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Interpretation": "1. This assay is used for quantitative detection of IgG antibodies to Corynebacterium diphtheriae in serum samples.\n2. Positive results indicates presence of Diphtheria-Antitoxin-IgG-antibody in patient's sample. It helps in determining the necessity of vaccination and for checking the success of vaccination.\n3. The recommendations correspond to the specifications provided by the WHO for long-term immunization (antibody concentration > 1.0 IU/ml).\n4. Negative results indicates absence of Diphtheria-Antitoxin-IgG-antibody in patient's sample. It may be as a result of lack of or no response to vaccination.\n5. An absence of antibody formation post-vaccination may relate to immune deficiency disorders, either congenital or acquired, or iatrogenic due to immunosuppressive drugs.\n6. The test is not suitable for laboratory diagnosis of infection with Corynebacterium diphtheria but only indicates the immunization status.\n7. The result should be interpreted in conjunction with clinical findings, epidemiological data and other diagnostic tests.\n8. The magnitude of the measured result is not indicative of the amount of antibody present",
+      "Comments": "Diphtheria is caused by Corynebacterium diphtheriae, an aerobic, non-sporulating rod bacterium. The virulence of Corynebacterium diphtheria is derived from the diphtheria toxin. Humans are the only reservoir for the bacterium. Active immunization is the method of choice for the prevention of diphtheria. The immunity produced by the antitoxin largely prevents the illness but not the infection so that there can also be carriers among those who have been vaccinated.",
+      "Guide to Vaccination": "RESULT (IU/mL)    RECOMMENDED VACCINATION\n<0.1    Basic immunization recommended\n0.1 - 1.0    Booster vaccination recommended\n1.0 - 1.5    Booster vaccination in 5 years\n1.5 - 2.0    Booster vaccination in 7 years\n>2.0    Booster vaccination in 10 years"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Urine Metanephrine spot",
+    "match_names": ["Urine Metanephrine spot"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "METANEPHRINE", "unit": "mcg/g", "sort_order": 1}
+    ],
+    "report_extra_sections": {
+      "Age reference": "0-2 years: 82-418 mcg/g creatinine\n3-8 years: 65-332 mcg/g creatinine\n9-12 years: 41-209 mcg/g creatinine\n13-17 years: 30-154 mcg/g creatinine\n> or =18 years: 29-158 mcg/g creatinine"
+    },
+    "clinical_significance": "Increased metanephrine and normetanephrine levels are found in patients with pheochromocytoma and tumors derived from neural crest cells.\n\nIncreased urine metanephrines can be detected in non-pheochromocytoma hypertensive patients; quantification may help distinguish these patients from those with tumor-induced symptoms",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Urine Metanephrine 24 hrs",
+    "match_names": ["Urine Metanephrine 24 hrs"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "URINE METANEPHRINE", "unit": "ug/L", "method": "ELISA", "sort_order": 1},
+      {"parameter_name": "TOTAL URINE VOLUME", "unit": "M/L", "sort_order": 2},
+      {"parameter_name": "CREATININE URINE", "unit": "gm/L", "sort_order": 3},
+      {"parameter_name": "URINE METANEPHRINE PER DAY", "reference_range_male": "0.0 - 350", "reference_range_display": "0.0 - 350", "sort_order": 4},
+      {"parameter_name": "Metanephrine CREATININE ratio", "method": "CALCULATED", "reference_range_male": "33 - 109", "reference_range_display": "33 - 109", "sort_order": 5}
+    ],
+    "report_extra_sections": {
+      "Comments": "Analysis rechecked, Correlate clinically.\nIncreased metanephrine levels are found in patients with pheochromocytoma and tumors derived from neural crest cells. Increased urine metanephrines can be detected in nonpheochromocytoma hypertensive patients."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Epstein Bar Virus IgM",
+    "match_names": ["Epstein Bar Virus IgM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "EPSTEIN BARR VIRUS ANTIBODY TO VIRAL CAPSID ANTIGEN (VCA) IgM",
+        "unit": "U/mL",
+        "method": "EIA",
+        "reference_range_male": "0 - 8",
+        "reference_range_display": "0 - 8",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Result remarks": "RESULT IN U/mL    REMARKS\n<8.00    Negative\n8.00-12.00    Equivocal\n>12.00    Positive",
+      "Interpretation": "Epstein-Barr virus (EBV) is a virus that typically causes a mild to moderate illness. Blood tests for Epstein-Barr virus detect antibodies to EBV in the blood and help establish a diagnosis of EBV infection.\nEpstein-Barr virus causes an infection that is very common. According to the Centers for Disease Control and Prevention (CDC), most people in the United States are infected by EBV at some point in their lives. The virus is very contagious and easily passed from person to person. It is present in the saliva of infected individuals and can be spread through close contact such as kissing and through sharing utensils or cups.\nAfter initial exposure to EBV, there is a period of several weeks before associated symptoms may appear, called the incubation period. During the acute primary infection, the virus multiplies in number. This is followed by a decrease in viral numbers and resolution of symptoms, but the virus never completely goes away. Latent EBV remains in the person's body for the rest of that person's life and may reactivate but usually causes few problems unless the person's immune system is significantly weakened"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "EPSTEIN BARR VIRUS ANTIBODY TO VIRAL CAPSID ANTIGEN (VCA) IgM",
+    "match_names": ["EPSTEIN BARR VIRUS ANTIBODY TO VIRAL CAPSID ANTIGEN (VCA) IgM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "EPSTEIN BARR VIRUS ANTIBODY TO VIRAL CAPSID ANTIGEN (VCA) IgM",
+        "unit": "U/mL",
+        "method": "EIA",
+        "reference_range_male": "0 - 8",
+        "reference_range_display": "0 - 8",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Result remarks": "RESULT IN U/mL    REMARKS\n<8.00    Negative\n8.00-12.00    Equivocal\n>12.00    Positive",
+      "Interpretation": "Epstein-Barr virus (EBV) is a virus that typically causes a mild to moderate illness. Blood tests for Epstein-Barr virus detect antibodies to EBV in the blood and help establish a diagnosis of EBV infection.\nEpstein-Barr virus causes an infection that is very common. According to the Centers for Disease Control and Prevention (CDC), most people in the United States are infected by EBV at some point in their lives. The virus is very contagious and easily passed from person to person. It is present in the saliva of infected individuals and can be spread through close contact such as kissing and through sharing utensils or cups.\nAfter initial exposure to EBV, there is a period of several weeks before associated symptoms may appear, called the incubation period. During the acute primary infection, the virus multiplies in number. This is followed by a decrease in viral numbers and resolution of symptoms, but the virus never completely goes away. Latent EBV remains in the person's body for the rest of that person's life and may reactivate but usually causes few problems unless the person's immune system is significantly weakened"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Epstein Bar Virus IgG",
+    "match_names": ["Epstein Bar Virus IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "EPSTEIN BARR VIRUS ANTIBODY TO VIRAL CAPSID ANTIGEN (VCA) IgG",
+        "unit": "U/mL",
+        "method": "EIA",
+        "reference_range_male": "0 - 8",
+        "reference_range_display": "0 - 8",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Result remarks": "RESULT IN U/mL    REMARKS\n<8.00    Negative\n8.00-12.00    Equivocal\n>12.00    Positive",
+      "Interpretation": "Epstein-Barr virus (EBV) is a virus that typically causes a mild to moderate illness. Blood tests for Epstein-Barr virus detect antibodies to EBV in the blood and help establish a diagnosis of EBV infection.\nEpstein-Barr virus causes an infection that is very common. According to the Centers for Disease Control and Prevention (CDC), most people in the United States are infected by EBV at some point in their lives. The virus is very contagious and easily passed from person to person. It is present in the saliva of infected individuals and can be spread through close contact such as kissing and through sharing utensils or cups.\nAfter initial exposure to EBV, there is a period of several weeks before associated symptoms may appear, called the incubation period. During the acute primary infection, the virus multiplies in number. This is followed by a decrease in viral numbers and resolution of symptoms, but the virus never completely goes away. Latent EBV remains in the person's body for the rest of that person's life and may reactivate but usually causes few problems unless the person's immune system is significantly weakened"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "EPSTEIN BARR VIRUS ANTIBODY TO VIRAL CAPSID ANTIGEN (VCA) IgG",
+    "match_names": ["EPSTEIN BARR VIRUS ANTIBODY TO VIRAL CAPSID ANTIGEN (VCA) IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "EPSTEIN BARR VIRUS ANTIBODY TO VIRAL CAPSID ANTIGEN (VCA) IgG",
+        "unit": "U/mL",
+        "method": "EIA",
+        "reference_range_male": "0 - 8",
+        "reference_range_display": "0 - 8",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Result remarks": "RESULT IN U/mL    REMARKS\n<8.00    Negative\n8.00-12.00    Equivocal\n>12.00    Positive",
+      "Interpretation": "Epstein-Barr virus (EBV) is a virus that typically causes a mild to moderate illness. Blood tests for Epstein-Barr virus detect antibodies to EBV in the blood and help establish a diagnosis of EBV infection.\nEpstein-Barr virus causes an infection that is very common. According to the Centers for Disease Control and Prevention (CDC), most people in the United States are infected by EBV at some point in their lives. The virus is very contagious and easily passed from person to person. It is present in the saliva of infected individuals and can be spread through close contact such as kissing and through sharing utensils or cups.\nAfter initial exposure to EBV, there is a period of several weeks before associated symptoms may appear, called the incubation period. During the acute primary infection, the virus multiplies in number. This is followed by a decrease in viral numbers and resolution of symptoms, but the virus never completely goes away. Latent EBV remains in the person's body for the rest of that person's life and may reactivate but usually causes few problems unless the person's immune system is significantly weakened"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Gene Xpert (CB NAAT) SPUTUM",
+    "match_names": ["Gene Xpert (CB NAAT) SPUTUM"],
+    "sample_type": "SPUTUM",
+    "parameters": [
+      {"parameter_name": "Mycobacterium Tuberculosis", "method": "Nested Real Time PCR", "sort_order": 1},
+      {"parameter_name": "Rifampicin", "sort_order": 2}
+    ],
+    "report_extra_sections": {
+      "_report_layout": "table",
+      "Result Interpretation": "If result is TB negative: This indicates no tuberculosis (TB). However, if the clinical picture is strongly suggestive of TB, a repeat test can be suggested by your referring doctor.\nIf result is TB positive, and Rifampicin resistance negative: This indicates tuberculosis that can be treated with commonly used drugs. Please seek assistance from the referring doctor for treatment of tuberculosis, which is a highly curable disease.\nIf result is Rifampicin resistance positive and you have previously taken TB treatment: This indicates drug-resistant TB that is difficult to treat with commonly used drugs. Please seek assistance from the referring doctor for treatment of multidrug-resistant tuberculosis (MDR TB), which requires specialized management, including additional drug-susceptibility testing.\nIf result is Rifampicin resistance positive and you have NOT previously taken TB treatment: This may indicate drug resistance, but requires confirmation. Please seek a second test from an accredited laboratory to confirm the presence of multidrug-resistant tuberculosis (MDR TB), which requires specialized management.\nYou are entitled to FREE TB drugs from specific government TB centers and hospitals. Details are available on www.ipaqt.org.",
+      "Clinical Background": "GeneXpert MTB/RIF is a rapid automated molecular test for diagnosing Mycobacterium tuberculosis (MTB) and resistance to rifampicin (RIF) in clinical specimens.\n\nIt targets the rpoB gene (hot spot region), which is critical for identifying Rifampicin resistance mutations.\nMDR TB is defined as TB due to M. tuberculosis complex, resistant to both Isoniazid & Rifampicin. Rifampicin acts as a surrogate marker for MDR TB, as 90% of Rifampicin-resistant strains are also Isoniazid-resistant."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Lactate Dehyderogenase (LDH) FLUID",
+    "match_names": ["Lactate Dehyderogenase (LDH) FLUID"],
+    "sample_type": "FLUID",
+    "parameters": [
+      {
+        "parameter_name": "LDH FLUID",
+        "unit": "U/L",
+        "method": "IFCC",
+        "reference_range_male": "140 - 280",
+        "reference_range_display": "140 - 280",
+        "sort_order": 1
+      }
+    ],
+    "report_note": "Reference range in LDH is not established for body fluids. Physician to correlate clinically.",
+    "clinical_significance": "Lactate dehydrogenase (LDH) activity is present in all cells of the body with the highest concentrations in the heart, liver, muscle, kidney, lung, and erythrocytes.\nfluid is normally present within the pleural cavity surrounding the lungs, serving as a lubricant between the lungs and inner chest wall. effusion develops when the fluid cavity experiences an overproduction of fluid due to increased capillary hydrostatic and osmotic pressure that exceeds the ability of the lymphatic or venous system to return the fluid to circulation. Laboratory-based criteria are often used to classify fluid effusions as either exudative or transudative. Exudative effusions form due to infection or inflammation of the capillary membranes allowing excess fluid. Patients with these conditions benefit from further investigation and treatment of the local cause of inflammation. Transudative effusions form due to systemic conditions such as volume overload, end stage renal disease, and heart failure that can lead to excess fluid accumulation in the cavity. Patients with transudative effusions benefit from treatment of the underlying condition.(1) Measurement of LDH in body fluids is primarily indicated to aid in the differentiation of transudative and exudative effusions as LDH activity is considered an indicator of the extent of inflammation.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Uric Acid 24 hrs Urine",
+    "match_names": ["Uric Acid 24 hrs Urine"],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "Uric Acid 24 hrs",
+        "unit": "mg/24 Hrs",
+        "method": "URICASE-PAP",
+        "reference_range_male": "250 - 750",
+        "reference_range_display": "250 - 750",
+        "sort_order": 1
+      },
+      {"parameter_name": "Total Urine Volume", "unit": "mL/day", "sort_order": 2}
+    ],
+    "report_extra_sections": {
+      "USES": "This assay is useful for the assessment and management of patients with kidney stones, particularly uric acid stones. Urinary uric acid excretion is elevated in a significant proportion of patients with uric acid stones, due to uric acid overproduction as in Leukemia and Polycythemia and after intake of food rich in nucleoproteins."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "URIC ACID/CREATININE, 24 HOURS URINE",
+    "match_names": ["URIC ACID/CREATININE, 24 HOURS URINE"],
+    "sample_type": "URINE",
+    "parameters": [
+      {"parameter_name": "URINARY URIC ACID", "unit": "mg/dl", "method": "Uricase", "sort_order": 1},
+      {"parameter_name": "URINARY CREATININE", "unit": "mg/dl", "method": "Spectrophotometry", "sort_order": 2},
+      {"parameter_name": "URIC ACID / CREATININE RATIO", "unit": "RATIO", "method": "Calculated", "reference_range_male": "0.21 - 0.59", "reference_range_display": "0.21 - 0.59", "sort_order": 3},
+      {"parameter_name": "TOTAL VOLUME", "unit": "ml", "sort_order": 4}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Varicella-Zoster Virus (VZV) Chicken Pox-IgG",
+    "match_names": ["Varicella-Zoster Virus (VZV) Chicken Pox-IgG"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "VARICELLA ZOSTER IgG",
+        "unit": "U/ml",
+        "method": "ELISA",
+        "reference_range_male": "0.00 - 8.00",
+        "reference_range_display": "0.00 - 8.00",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Varicella-zoster virus (VZV), a herpes virus, causes 2 exanthematous (rash-associated) diseases, chickenpox and herpes zoster (shingles). Chickenpox is a highly contagious disease usually contracted during childhood and is characterized by a dermal vesiculopustular rash that develops in successive crops approximately 10 to 21 days following exposure.(1). Although primary infection results in immunity to subsequent exposure to chickenpox, the virus remains latent in the body, localized to the dorsal root or cranial nerve ganglia. Reactivation of latent infection manifests as herpes zoster. On reactivation, the virus migrates along neural pathways to the skin, producing a unilateral rash usually limited to a single dermatome. Reactivation occurs in older adults and in patients with impaired cellular immunity.(2)\nSeveral populations are at risk of suffering unusually severe reactions to VZV infections. The infection in pregnant women may spread through the placenta to the fetus causing congenital disease in the infant. Immunocompromised patients in hospitals may contract severe nosocomial infections from others who have active VZV infections are at risk for developing severe VZV-related complications, which include cutaneous disseminated disease and visceral organ involvement. (2,3).\nTherefore, serologic screening of direct health care providers (physicians, allied health care personnel) and individuals in high-risk groups is necessary to avoid uncontrolled spread of infection.\nWhile the clinical presentation of VZV infection is generally characteristic, serologic evaluation of patients with atypical and systemic infections is often required. For example, it is extremely important to serologically evaluate patients for the early detection of VZV infections in hospital settings. Nosocomial spread of VZV infection can be life-threatening to immunocompromised patients susceptible to infection",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Varicella-Zoster Virus (VZV) Chicken Pox-IgM",
+    "match_names": ["Varicella-Zoster Virus (VZV) Chicken Pox-IgM"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "VARICELLA ZOSTER IgM",
+        "unit": "U/ml",
+        "method": "EIA",
+        "reference_range_male": "0.00 - 8.00",
+        "reference_range_display": "0.00 - 8.00",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Result remarks": "RESULT IN U/mL    REMARKS\n<8    NEGATIVE\n8-12    Equivocal\n>12    POSITIVE"
+    },
+    "clinical_significance": "Several populations are at risk of suffering unusually severe reactions to VZV infection. The infection in pregnant women may spread through the placenta to the fetus causing congenital disease in the infant. Immunocompromised patients in hospitals mat contract severe nosocomial infections from others who have active VZV infections are at risk for developing severe VZV-related complications, which include cutaneous disseminated disease and visceral organ involvement.(2,3). Therefore, serologic screening of direct health care providers (physicians, allied health care personnel) and individuals in high-risk groups is necessary to avoid uncontrolled spread of infection.",
+    "report_comments": "~~End of report~~"
+  }
+]

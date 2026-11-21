@@ -766,9 +766,13 @@ class TestParameter(models.Model):
     reference_range_male = models.CharField(max_length=100, blank=True)
     reference_range_female = models.CharField(max_length=100, blank=True)
     reference_range_child = models.CharField(max_length=100, blank=True)
+    reference_range_display = models.TextField(
+        blank=True,
+        help_text='Full multi-line reference block for sample reports (BIOLOGICAL REFERENCE RANGE column).',
+    )
     critical_low = models.DecimalField(max_digits=12, decimal_places=4, null=True, blank=True)
     critical_high = models.DecimalField(max_digits=12, decimal_places=4, null=True, blank=True)
-    sample_value = models.CharField(max_length=50, blank=True, help_text='Example result shown on Sample Report')
+    sample_value = models.TextField(blank=True, help_text='Example / narrative result shown on Sample Report')
     method = models.CharField(max_length=100, blank=True)
     analyzer_code = models.CharField(
         max_length=40,

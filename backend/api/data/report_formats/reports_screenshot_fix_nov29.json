@@ -1,0 +1,330 @@
+[
+  {
+    "test_name": "FOLATE (FOLIC ACID), RBC",
+    "match_names": ["FOLATE (FOLIC ACID), RBC"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Folate, Serum",
+        "unit": "ng/mL",
+        "method": "",
+        "reference_range_display": ".-.\n>5.38",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Folate, RBC",
+        "unit": "ng/mL",
+        "method": "",
+        "reference_range_male": "280 - 791",
+        "reference_range_display": "280 - 791",
+        "sort_order": 2
+      }
+    ],
+    "report_note": "1. Drugs like Methotrexate & Leucovorin interfere with folate measurement\n2. RBC folate concentration is indicative of tissue stores. It reflects the folate status over a period of 120 days.\n3. Comments: .",
+    "report_extra_sections": {
+      "INTERPRETATION": ">5.38 280 - 791 Folate plays an important role in the synthesis of purine & pyrimidines in the body and is important for the maturation of erythrocytes. It is widely available from plants and to a lesser extent organ meats, but more than half the folate content of food is lost during cooking. Folate deficiency is commonly prevalent in alcoholic liver disease, pregnancy and the elderly. It may result from poor intestinal absorption, nutrition deficiency, excessive demand as in pregnancy or in malignancy and in response to certain drugs like Methotrexate & anticonvulsants.",
+      "Decreased Levels": "Megaloblastic anemia, Infantile hyperthyroidism, Alcoholism, Malnutrition, Scurvy, Liver disease, B12 deficiency, dietary amino acid excess, adult Celiac disease, Tropical Sprue, Crohn's disease, Hemolytic anemias, Carcinomas, Myelofibrosis, vitamin B6 deficiency, pregnancy, Whipple's disease, extensive intestinal resection and severe exfoliative dermatitis ~"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "VMA-Vanillylmandelic Acid 24 Hours Urine",
+    "match_names": ["VMA-Vanillylmandelic Acid 24 Hours Urine"],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "VMA, Urine",
+        "unit": "mg/g",
+        "method": "Liquid Chromatography-Tandem Mass Spectrometry",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "REFERENCE": "<1 year: <25.0 mg/g creatinine\n1 year: <22.5 mg/g creatinine\n2-4 years: <16.0 mg/g creatinine\n5-9 years: <12.0 mg/g creatinine\n10-14 years: <8.0 mg/g creatinine\n≥15 years (adults): <8.0 mg/24 hours",
+      "Clinical significance": "Vanillylmandelic acid (VMA) and other catecholamine metabolites (homovanillic acid [HVA] and dopamine) are typically elevated in patients with catecholamine-secreting tumors (eg, neuroblastoma, pheochromocytoma, and other neural crest tumors). VMA and HVA levels may also be useful in monitoring patients who have been treated as a result of 1 of the above-mentioned tumors"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Pus Cytology",
+    "match_names": ["Pus Cytology"],
+    "sample_type": "PUS",
+    "report_extra_sections": {"_report_layout": "narrative"},
+    "parameters": [
+      {
+        "parameter_name": "MICROSCOPIC PICTURE",
+        "sample_value": "SMEARS STUDIED SHOWS\nPUS: CONTAINING DEAD CELLS, MICROBES, AND INFLAMMATORY CELLS.\nNEUTROPHILS: PREDOMINANT INFLAMMATORY CELL ,\nLYMPHOCYTES AND MACROPHAGES: A FEW PRESENT,\nNECROTIC DEBRIS: DEAD TISSUE AND CELLULAR DEBRIS, A CONSEQUENCE OF TISSUE BREAKDOWN.",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "IMPRESSION",
+        "sample_value": "SUGGESTIVE OF PURULENT MATERIAL",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "COMMENT",
+        "sample_value": "?STAPHYLOCOCCUS AUREUS INFESTATION.\nORGANISM CONFIRMATORY CAN BE DONE ON FLUID CULTURE.",
+        "sort_order": 3
+      }
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Glycated Haemoglobin (HbA1c)",
+    "match_names": ["Glycated Haemoglobin (HbA1c)"],
+    "sample_type": "EDTA Blood",
+    "parameters": [
+      {
+        "parameter_name": "HBA1C",
+        "unit": "%",
+        "method": "Fully Automated H.P.L.C.",
+        "reference_range_male": "0 - 6.5",
+        "reference_range_display": "0 - 6.5",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Estimated Average Glucose",
+        "method": "CALCULATED",
+        "sort_order": 2
+      }
+    ],
+    "clinical_significance": "HbA1c is what's known as glycated haemoglobin. This is something that's made when the glucose (sugar) in your body sticks to your red blood cells. Your body can't use the sugar properly, so more of it sticks to your blood cells and builds up in your blood. Red blood cells are active for around 2-3 months, which is why the reading is taken quarterly.\nA high HbA1c means you have too much sugar in your blood. This means you're more likely to develop serious problems with your eyes and feet. Knowing your HbA1c level will help you reduce your risk of devastating complications. This means getting your HbA1c checked regularly. It's a vital check, and you're entitled to get this test at least once a year. But if your HbA1c is high or needs more attention, it'll be done every three to six months.",
+    "report_extra_sections": {
+      "Reference Range: As per ADA Guidelines": "Below 5.7% : Normal\n5.7% - 6.4% : Prediabetic\n>=6.5% : Diabetic",
+      "Guidance For Known Diabetics": "Below 6.5% : Good Control\n6.5% - 7% : Fair Control\n7.0% - 8% : Unsatisfactory Control\n>8% : Poor Control",
+      "Average glucose (mg/dl)": "90 - 120 mg/dl : Good Control\n121 - 150 mg/dl : Fair Control\n151 - 180 mg/dl : Unsatisfactory Control\n> 180 mg/dl : Poor Control"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "HBA1C WITH GRAPH",
+    "match_names": ["HBA1C WITH GRAPH"],
+    "sample_type": "EDTA Blood",
+    "parameters": [
+      {
+        "parameter_name": "HBA1C",
+        "unit": "%",
+        "method": "Fully Automated H.P.L.C.",
+        "reference_range_male": "0 - 6.5",
+        "reference_range_display": "0 - 6.5",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Estimated Average Glucose",
+        "method": "CALCULATED",
+        "sort_order": 2
+      }
+    ],
+    "clinical_significance": "HbA1c is what's known as glycated haemoglobin. This is something that's made when the glucose (sugar) in your body sticks to your red blood cells. Your body can't use the sugar properly, so more of it sticks to your blood cells and builds up in your blood. Red blood cells are active for around 2-3 months, which is why the reading is taken quarterly.\nA high HbA1c means you have too much sugar in your blood. This means you're more likely to develop serious problems with your eyes and feet. Knowing your HbA1c level will help you reduce your risk of devastating complications. This means getting your HbA1c checked regularly. It's a vital check, and you're entitled to get this test at least once a year. But if your HbA1c is high or needs more attention, it'll be done every three to six months.",
+    "report_extra_sections": {
+      "Reference Range: As per ADA Guidelines": "Below 5.7% : Normal\n5.7% - 6.4% : Prediabetic\n>=6.5% : Diabetic",
+      "Guidance For Known Diabetics": "Below 6.5% : Good Control\n6.5% - 7% : Fair Control\n7.0% - 8% : Unsatisfactory Control\n>8% : Poor Control",
+      "Average glucose (mg/dl)": "90 - 120 mg/dl : Good Control\n121 - 150 mg/dl : Fair Control\n151 - 180 mg/dl : Unsatisfactory Control\n> 180 mg/dl : Poor Control"
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "FNAC (Fine Needle Aspiration Cytology)",
+    "match_names": ["FNAC (Fine Needle Aspiration Cytology)"],
+    "sample_type": "SLIDE",
+    "report_extra_sections": {"_report_layout": "narrative"},
+    "parameters": [
+      {"parameter_name": "Specimen Type / Site", "sample_value": "Fnac site not provided.", "sort_order": 1},
+      {"parameter_name": "Clinical History", "sample_value": "No relevant clinical history is provided.", "sort_order": 2},
+      {"parameter_name": "Gross", "sample_value": "Received three air-dried unstained smears for reporting.", "sort_order": 3},
+      {"parameter_name": "Staining Method", "sample_value": "1 Papanicolaou & 1 Giemsa stain.", "sort_order": 4},
+      {"parameter_name": "Specimen Adequacy", "sample_value": "Adequate.", "sort_order": 5},
+      {"parameter_name": "MICROSCOPY", "sample_value": "Smear shows sheets and clusters of polymorphs, histiocytes, and degenerated cells in a necrotic background.", "sort_order": 6},
+      {"parameter_name": "IMPRESSION", "sample_value": "F/S/O Acute suppurative abscess.", "sort_order": 7},
+      {"parameter_name": "ADVICE", "sample_value": "Clinical correlation is advised.", "sort_order": 8}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "AMMONIA",
+    "match_names": ["AMMONIA"],
+    "sample_type": "Heparin",
+    "parameters": [
+      {
+        "parameter_name": "AMMONIA",
+        "unit": "umol/L",
+        "method": "Spectrophotometry",
+        "reference_range_display": "170-340 umol/L in new-borns\n70-135 umol/L in children\n15-60 umol/L in adults",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Ammonia testing measures the amount of ammonia in the blood. This is expressed in micrograms per deciliter micromoles per liter of blood (umol/L). Ammonia is a waste product that is generated by normal bodily processes. It is mainly produced by bacteria in the intestines during the digestion of protein. However, ammonia also comes from other places in the body such as the kidneys, brain, and muscles.\n\nTypically, most ammonia produced by the body is processed by the liver and converted into another waste product called urea. The kidneys then remove urea from the body in the urine.\n\nThe process through which ammonia is metabolized and converted into urea is part of the urea cycle. The urea cycle prevents ammonia from building up in the blood. If too much ammonia is in the blood, it can circulate throughout the body and eventually reach the brain. Ammonia is highly toxic to the brain. Hyperammonemia can be life-threatening and cause long-lasting effects on brain function if left untreated.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Calcium",
+    "match_names": ["Calcium"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Calcium",
+        "unit": "mg/dL",
+        "method": "ARSENAZO",
+        "reference_range_male": "8.6 - 10.2",
+        "reference_range_display": "8.6 - 10.2",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "NOTE": "Calcium supplements aren't for everyone. For instance, if you have a health condition that causes excess calcium in your bloodstream (hypercalcemia), you should avoid calcium supplements.\nIt's not definitive, but there may be a link between high-dose calcium supplements and heart disease. The evidence is mixed and more research is needed before doctors know the effect calcium supplements may have on heart attack risk.\nA similar controversy surrounds calcium and prostate cancer. Some studies have shown that high calcium intake from dairy products and supplements may increase risk, whereas another more recent study showed no increased risk of prostate cancer associated with total calcium, dietary calcium or supplemental calcium intakes."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Uric Acid",
+    "match_names": ["Uric Acid"],
+    "sample_type": "Body Fluid",
+    "parameters": [
+      {
+        "parameter_name": "Uric Acid",
+        "unit": "mg/dl",
+        "method": "URICASE-PAP",
+        "reference_range_male": "3.5 - 7.2",
+        "reference_range_display": "3.5 - 7.2",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Hyperuricemia is an excess of uric acid in the blood. Uric acid passes through the liver and enters the bloodstream. Most of it is excreted in urine or passes through the intestines to regulate normal levels.\nNormal uric acid levels are 2.6–6.0 mg/dL (female) and 3.5–7.2 mg/dL (male). Normal values may vary between laboratories.\nPurines, nitrogen-containing compounds made inside the body (endogenous) or obtained from foods (exogenous), play a significant role in uric acid levels. Purines break down into uric acid. Excess purines may lead to high uric acid levels, tissue accumulation, and crystal formation.\nWhen blood uric acid levels rise above 7 mg/dL, issues such as kidney stones and gout (uric acid crystal buildup in joints, especially toes and fingers) may occur.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "ANTI MuSK (MUSCLE SPECIFIC KINASE) ANTIBODY",
+    "match_names": ["ANTI MuSK (MUSCLE SPECIFIC KINASE) ANTIBODY"],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "MuSK (MUSCLE SPECIFIC KINASE) ANTIBODY",
+        "unit": "U/mL",
+        "method": "Radioimmunoassay (RIA)",
+        "reference_range_male": "0 - 1",
+        "reference_range_display": "0 - 1",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Fatigable weakness due to impaired synaptic transmission at the neuromuscular junction is characteristic of myasthenia gravis (MG). The diagnosis is made by clinical and electromyographic criteria. Positive autoimmune serology must be interpreted in the clinical and electrophysiological context and response to anticholinesterase medication. Most cases are autoimmune and are caused by IgG autoantibodies binding to critical postsynaptic membrane molecules (nicotinic acetylcholine receptor or its interacting proteins).(1)\n\nAutoantibody detection frequency is lowest in patients with weakness confined to extraocular muscles (71% muscle acetylcholine receptor: AChR binding).(2) Mayo Clinic Laboratories' first-line serological evaluation detects muscle AChR antibody in 92% of nonimmunosuppressed patients with generalized weakness due to MG. Muscle-specific kinase (MuSK) antibody is detectable in more than one-third of those seronegative for muscle AChR antibody (less than 4% of all patients).(3)\n\nPhysiologically, MuSK is involved in integrating and stabilizing AChR clusters in the motor endplate. MuSK is activated when the nerve-derived proteoglycan agrin binds to its receptor, lipoprotein-related protein 4 (LRP4). Antibodies to LRP4 itself have been described in rare patients.(1)\n\nSix percent of nonimmunosuppressed patients with generalized MG lack demonstrable AChR or MuSK antibodies (double seronegative). Other rare autoantibodies no doubt remain to be discovered in such cases. However, as in autoimmune AChR MG and MuSK MG, testing for common organ-specific and nonorgan-specific autoantibodies is a valuable ancillary investigation in evaluating seronegative acquired generalized MG. General serological testing, coupled with family or personal history, will disclose autoimmune phenomena in 77% of those cases.(3)\n\nThese disorders may include thyroid disease, type 1 diabetes, vitiligo, premature greying, rheumatoid arthritis, or lupus. Testing may also reveal antinuclear antibodies, glutamic acid decarboxylase (GAD65) antibodies, thyroperoxidase/thyroglobulin antibodies, or gastric parietal cell antibodies.(3)\n\nObjective improvement in strength following a therapeutic trial of plasmapheresis or intravenous immune globulin would justify consideration of long-term immunosuppression.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Chikungunya IgG & IgM",
+    "match_names": ["Chikungunya IgG & IgM"],
+    "sample_type": "Serum",
+    "parameters": [
+      {"parameter_name": "Chikungunya - IgG", "sort_order": 1},
+      {"parameter_name": "Chikungunya - IgM", "sort_order": 2}
+    ],
+    "clinical_significance": "IgM and IgG Negative:\n-No serologic evidence of exposure to Chikungunya virus. Repeat testing on a new specimen collected in 5 to 10 days is recommended if clinical suspicion persists.\nIgM and IgG Positive:\n-IgM and IgG antibodies to Chikungunya virus detected, suggesting recent or past infection. IgM antibodies to Chikungunya virus may remain detectable for 3 to 4 months post-infection.\nIgM Positive, IgG Negative:\n-IgM antibodies to Chikungunya virus detected, suggesting recent infection. Repeat testing in 5 to 10 days is recommended to demonstrate anti-Chikungunya virus IgG seroconversion to confirm current infection.\nIgM Negative, IgG Positive:\n-IgG antibodies to Chikungunya virus detected, suggesting past infection.\nIgM and/or IgG Borderline:\n-Repeat testing in 10 to 14 days is recommended.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Serum phosphate",
+    "match_names": ["Serum phosphate"],
+    "sample_type": "Serum",
+    "parameters": [
+      {
+        "parameter_name": "Serum phosphate",
+        "unit": "mg/dl",
+        "method": "Molybdate UV",
+        "reference_range_male": "2.5 - 5",
+        "reference_range_display": "2.5 - 5",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Phosphate, or phosphorous, is similar to calcium, as it is found in your teeth and bones. Like calcium, you need vitamin D in order to absorb phosphate properly.\nThe kidneys excrete phosphate. Therefore, the most common cause of increased phosphate levels (or hyperphosphatemia) is the kidney's inability to get rid of phosphate. Hyperphosphatemia is also seen in people who have:\nExcessive dietary intake of phosphate (also from laxatives or enemas)\nYour body may have a deficiency in calcium or magnesium, or it may have too much Vitamin D, resulting in hyperphosphatemia.\nSevere infections can cause increased phosphate levels, resulting in hyperphosphatemia.\nCell destruction - from chemotherapy, when the tumor cells die at a fast rate. This can cause tumor lysis syndrome.\nProblems with your breathing (respiratory acidosis)\nYou may have high phosphate levels from prolonged exercise, which causes muscle damage. Certain athletes and distance runners may get this, called rhabdomyolysis.\nYou may have problems with your thyroid, parathyroid gland, or other hormones, causing increased levels of phosphate in your blood and resulting in hyperphosphatemia\nKidney failure can cause hyperphosphatemia",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "URINE CYTOLOGY",
+    "match_names": ["URINE CYTOLOGY"],
+    "sample_type": "Urine",
+    "report_extra_sections": {"_report_layout": "narrative"},
+    "parameters": [
+      {"parameter_name": "SPECIMEN", "sample_value": "URINE CYTOLOGY", "sort_order": 1},
+      {"parameter_name": "GROSS", "sample_value": "Receved approx. 15 ml fluid", "sort_order": 2},
+      {"parameter_name": "MICROSCOPY", "sample_value": "Smear shows unremarkable squamous cells.background shows bacterial colonies and few scattered neutrophils.\nNo malignancy seen.", "sort_order": 3},
+      {"parameter_name": "ADVICE", "sample_value": "Kindly correlate clinically", "sort_order": 4}
+    ],
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "BLEEDING TIME AND CLOTTING TIME (BT, CT)",
+    "match_names": ["BLEEDING TIME AND CLOTTING TIME (BT, CT)"],
+    "sample_type": "EDTA Blood",
+    "parameters": [
+      {
+        "parameter_name": "Bleeding Time",
+        "unit": "MIN&SEC",
+        "reference_range_male": "2.5 - 9.5",
+        "reference_range_display": "2.5 - 9.5",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Clotting Time",
+        "unit": "MIN&SEC",
+        "reference_range_male": "4 - 12",
+        "reference_range_display": "4 - 12",
+        "sort_order": 2
+      }
+    ],
+    "clinical_significance": "Most people will never need a bleeding time test. You may need this test if you've been experiencing prolonged bleeding, especially from small incisions, punctures, or cuts.\n\nYour doctor can choose from a number of tests to evaluate your platelet function. A bleeding time test is a common screening tool for patients with prolonged bleeding times.\n\nAbnormal results from a bleeding time test may indicate the need for more in-depth testing to determine the cause of prolonged bleeding. It could suggest an acquired platelet function defect, a condition that develops after birth and affects how well your blood platelets function. Possible issues include:\n\nProducing too many or too few platelets\nPlatelets not functioning properly",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "DRUGS OF ABUSE (10 drugs)",
+    "match_names": ["DRUGS OF ABUSE (10 drugs)"],
+    "sample_type": "Urine",
+    "parameters": [
+      {"parameter_name": "Amphetamin", "unit": "ng/mL", "sort_order": 1},
+      {"parameter_name": "Benzodiazepine", "unit": "ng/mL", "sort_order": 2},
+      {"parameter_name": "Barbiturates", "unit": "ng/mL", "sort_order": 3},
+      {"parameter_name": "Morphine", "unit": "ng/mL", "sort_order": 4},
+      {"parameter_name": "Cocaine", "sort_order": 5},
+      {"parameter_name": "Tetrahydrocannabinol (THC)", "unit": "ng/mL", "sort_order": 6},
+      {"parameter_name": "TCA", "sort_order": 7},
+      {"parameter_name": "Opiate", "sort_order": 8},
+      {"parameter_name": "Methadone", "sort_order": 9},
+      {"parameter_name": "PCP", "sort_order": 10}
+    ],
+    "clinical_significance": "The drugs that may be addictive target your brain's reward system. They flood your brain with a chemical called dopamine. This triggers a feeling of intense pleasure. So you keep taking the drug to chase that high. Over time, your brain gets used to the extra dopamine. So you might need to take more of the drug to get the same good feeling. And other things you enjoyed, like food and hanging out with family, may give you less pleasure. When you use drugs for a long time, it can cause changes in other brain chemical systems and circuits as well. They can hurt your decision-making, memory, behavior control, and stress response.",
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "VMA-Vanillylmandelic Acid Spot Urine",
+    "match_names": ["VMA-Vanillylmandelic Acid Spot Urine"],
+    "sample_type": "URINE",
+    "parameters": [
+      {
+        "parameter_name": "VMA, Urine",
+        "unit": "mg/g",
+        "method": "Liquid Chromatography-Tandem Mass Spectrometry",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "REFERENCE": "<1 year: <25.0 mg/g creatinine\n1 year: <22.5 mg/g creatinine\n2-4 years: <16.0 mg/g creatinine\n5-9 years: <12.0 mg/g creatinine\n10-14 years: <8.0 mg/g creatinine\n≥15 years (adults): <7.0 mg/g creatinine",
+      "Clinical significance": "Vanillylmandelic acid (VMA) and other catecholamine metabolites (homovanillic acid [HVA] and dopamine) are typically elevated in patients with catecholamine-secreting tumors (eg, neuroblastoma, pheochromocytoma, and other neural crest tumors). VMA and HVA levels may also be useful in monitoring patients who have been treated as a result of one of the above-mentioned tumors.",
+      "Interpretation": "Vanillylmandelic acid (VMA) and/or homovanillic acid concentrations are elevated in more than 90% of patients with neuroblastoma; both tests should be performed. A positive test could be due to a genetic or nongenetic condition. Additional confirmatory testing is required.\nA normal result does not exclude the presence of a catecholamine-secreting tumor.\nElevated VMA values are suggestive of a pheochromocytoma, but they are not diagnostic."
+    },
+    "report_comments": "~~End of report~~"
+  },
+  {
+    "test_name": "Urea 24 hrs Urine",
+    "match_names": ["Urea 24 hrs Urine"],
+    "sample_type": "Urine",
+    "parameters": [
+      {
+        "parameter_name": "UREA 24 HRS URINE",
+        "unit": "gm/24 hr",
+        "reference_range_male": "428 - 714",
+        "reference_range_display": "428 - 714",
+        "sort_order": 1
+      }
+    ],
+    "clinical_significance": "Urea is a low molecular weight substance (Mol. Wt.=60) that is freely filtered by glomeruli and the majority is excreted into the urine, although variable amounts are reabsorbed along the nephron. It is the major end product of protein metabolism in humans and other mammals. Approximately 50% of urinary solute excretion and 90% to 95% of total nitrogen excretion is composed of urea under normal conditions. Factors which tend to increase urea excretion include increases in glomerular filtration rate, increased dietary protein intake, protein catabolic conditions, and water diuretic states. Factors which reduce urea excretion include low protein intake and conditions which result in low urine output (eg, dehydration).",
+    "report_comments": "~~End of report~~"
+  }
+]

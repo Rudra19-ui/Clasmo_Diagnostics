@@ -480,6 +480,121 @@ class SampleReportAutoGenerateView(APIView):
         return Response(result, status=status.HTTP_200_OK)
 
 
+def _save_report_format(test, data):
+    name = (data.get('test_name') or data.get('name') or '').strip()
+    if not name:
+        return None, Response({'detail': 'Enter a test name.'}, status=status.HTTP_400_BAD_REQUEST)
+    sample_type = (data.get('sample_type') or '').strip() or (test.sample_type or 'SERUM')
+    rows = data.get('parameters') or []
+    cleaned = []
+    for row in rows:
+        pname = (row.get('parameter_name') or row.get('description') or '').strip()
+        if not pname:
+            continue
+        cleaned.append((row, pname))
+    if not cleaned:
+        return None, Response(
+            {'detail': 'Add at least one test description.'},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    test.name = name[:200]
+    test.sample_type = sample_type[:150]
+    test.clinical_significance = data.get('clinical_significance') or ''
+    test.report_note = data.get('report_note') or ''
+    extras = dict(test.report_extra_sections or {})
+    interpretation = (data.get('interpretation') or '').strip()
+    if interpretation:
+        extras['INTERPRETATION'] = interpretation
+    else:
+        extras.pop('INTERPRETATION', None)
+    test.report_extra_sections = extras
+    comments = (data.get('report_comments') or '').strip()
+    test.report_comments = comments or '~~End of report~~'
+    if test.price is None:
+        test.price = 0
+    test.save()
+
+    kept_ids = []
+    for index, (row, pname) in enumerate(cleaned, start=1):
+        ref = (row.get('reference_range') or row.get('reference_range_display') or '').strip()
+        payload = {
+            'parameter_name': pname[:200],
+            'unit': (row.get('unit') or '')[:50],
+            'method': (row.get('method') or '')[:100],
+            'reference_range_male': ref[:100],
+            'reference_range_display': ref,
+            'sample_value': row.get('sample_value') or '',
+            'sort_order': index,
+            'is_active': True,
+        }
+        param = None
+        raw_id = row.get('id')
+        if raw_id:
+            param = TestParameter.objects.filter(pk=raw_id, test=test).first()
+        if param is None:
+            param = TestParameter.objects.filter(test=test, parameter_name=pname).first()
+        if param:
+            for key, value in payload.items():
+                setattr(param, key, value)
+            param.save()
+        else:
+            param = TestParameter.objects.create(test=test, **payload)
+        kept_ids.append(param.id)
+
+    stale = TestParameter.objects.filter(test=test).exclude(id__in=kept_ids)
+    for param in stale:
+        if ReportValue.objects.filter(parameter=param).exists():
+            if param.is_active:
+                param.is_active = False
+                param.save(update_fields=['is_active', 'updated_at'])
+        else:
+            param.delete()
+
+    return {
+        'id': test.id,
+        'name': test.name,
+        'sample_type': test.sample_type,
+        'clinical_significance': test.clinical_significance,
+        'report_note': test.report_note,
+        'report_comments': test.report_comments,
+        'report_extra_sections': test.report_extra_sections or {},
+        'price': str(test.price or 0),
+        'mrp': str(test.mrp or 0),
+    }, None
+
+
+class SampleReportFormatView(APIView):
+    """Create or replace a catalog report format (letterhead uses these fields)."""
+
+    permission_classes = [IsAdmin]
+
+    def post(self, request):
+        name = (request.data.get('test_name') or request.data.get('name') or '').strip()
+        if not name:
+            return Response({'detail': 'Enter a test name.'}, status=status.HTTP_400_BAD_REQUEST)
+        with transaction.atomic():
+            test = Test.objects.create(
+                name=name[:200],
+                price=0,
+                mrp=0,
+                sample_type=(request.data.get('sample_type') or 'SERUM')[:150],
+            )
+            payload, error = _save_report_format(test, request.data)
+            if error:
+                transaction.set_rollback(True)
+                return error
+        return Response(payload, status=status.HTTP_201_CREATED)
+
+    def put(self, request, pk):
+        test = get_object_or_404(Test, pk=pk)
+        with transaction.atomic():
+            payload, error = _save_report_format(test, request.data)
+            if error:
+                return error
+        return Response(payload)
+
+
 class SampleReportGeneratorView(APIView):
     """Auto sample-report JSON built from TestParameter rows (no per-test PDF needed)."""
 

@@ -497,6 +497,11 @@ export const api = {
     return requestForm('/test-parameters/import/', form);
   },
   getSampleReportCoverage: () => request('/sample-reports/coverage/'),
+  saveReportFormat: (payload, testId) =>
+    request(testId ? `/sample-reports/format/${testId}/` : '/sample-reports/format/', {
+      method: testId ? 'PUT' : 'POST',
+      body: JSON.stringify(payload),
+    }),
   autoGenerateSampleParameters: (payload = {}) =>
     request('/sample-reports/auto-generate/', {
       method: 'POST',

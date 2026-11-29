@@ -1,0 +1,222 @@
+import { useEffect, useState } from 'react';
+import { api } from '../../services/api';
+
+function emptyRow() {
+  return {
+    key: `new-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    id: null,
+    parameter_name: '',
+    unit: '',
+    method: '',
+    reference_range: '',
+    sample_value: '',
+  };
+}
+
+function rowsFromParameters(parameters) {
+  const list = (parameters || []).map((param) => ({
+    key: `p-${param.id}`,
+    id: param.id,
+    parameter_name: param.parameter_name || '',
+    unit: param.unit || '',
+    method: param.method || '',
+    reference_range: param.reference_range_display || param.reference_range_male || '',
+    sample_value: param.sample_value || '',
+  }));
+  return list.length ? list : [emptyRow()];
+}
+
+function interpretationOf(test) {
+  const extras = test?.report_extra_sections || {};
+  return extras.INTERPRETATION || extras.Interpretation || extras.interpretation || '';
+}
+
+export default function ReportFormatEditor({
+  mode,
+  tests,
+  selectedTest,
+  onCancel,
+  onSaved,
+}) {
+  const [testId, setTestId] = useState(selectedTest?.id ? String(selectedTest.id) : '');
+  const [testName, setTestName] = useState(mode === 'edit' ? (selectedTest?.name || '') : '');
+  const [sampleType, setSampleType] = useState(mode === 'edit' ? (selectedTest?.sample_type || '') : 'SERUM');
+  const [rows, setRows] = useState(() => (mode === 'edit' ? [emptyRow()] : [emptyRow()]));
+  const [clinical, setClinical] = useState(mode === 'edit' ? (selectedTest?.clinical_significance || '') : '');
+  const [interpretation, setInterpretation] = useState(mode === 'edit' ? interpretationOf(selectedTest) : '');
+  const [note, setNote] = useState(mode === 'edit' ? (selectedTest?.report_note || '') : '');
+  const [comments, setComments] = useState(mode === 'edit' ? (selectedTest?.report_comments || '~~End of report~~') : '~~End of report~~');
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (mode !== 'edit' || !testId) return undefined;
+    const test = tests.find((item) => String(item.id) === String(testId));
+    if (test) {
+      setTestName(test.name || '');
+      setSampleType(test.sample_type || '');
+      setClinical(test.clinical_significance || '');
+      setInterpretation(interpretationOf(test));
+      setNote(test.report_note || '');
+      setComments(test.report_comments || '~~End of report~~');
+    }
+    let cancelled = false;
+    setLoading(true);
+    setError('');
+    api.getTestParameters({ test_id: testId, active_only: 'true' })
+      .then((list) => {
+        if (cancelled) return;
+        const sorted = (Array.isArray(list) ? list : []).slice().sort(
+          (a, b) => (a.sort_order || 0) - (b.sort_order || 0),
+        );
+        setRows(rowsFromParameters(sorted));
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message || 'Could not load this format.');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [mode, testId, tests]);
+
+  function updateRow(key, field, value) {
+    setRows((prev) => prev.map((row) => (row.key === key ? { ...row, [field]: value } : row)));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setSaving(true);
+    setError('');
+    const payload = {
+      test_name: testName.trim(),
+      sample_type: sampleType.trim(),
+      clinical_significance: clinical,
+      interpretation,
+      report_note: note,
+      report_comments: comments,
+      parameters: rows
+        .filter((row) => row.parameter_name.trim())
+        .map((row) => ({
+          id: row.id,
+          parameter_name: row.parameter_name.trim(),
+          unit: row.unit,
+          method: row.method,
+          reference_range: row.reference_range,
+          sample_value: row.sample_value,
+        })),
+    };
+    try {
+      const saved = await api.saveReportFormat(payload, mode === 'edit' ? testId : null);
+      onSaved(saved);
+    } catch (err) {
+      setError(err.message || 'Could not save this report format.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <form className="report-format-editor no-print" onSubmit={handleSubmit}>
+      <div className="report-format-editor-head">
+        <h3>{mode === 'create' ? 'Create report format' : 'Edit report format'}</h3>
+        <button type="button" className="btn-outline" onClick={onCancel}>Close</button>
+      </div>
+      {error && <p className="login-error">{error}</p>}
+      {mode === 'edit' && (
+        <label className="report-format-field">
+          <span>Existing test</span>
+          <select value={testId} onChange={(e) => setTestId(e.target.value)} required>
+            <option value="">Select a test</option>
+            {tests.map((test) => (
+              <option key={test.id} value={test.id}>{test.name}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      <div className="report-format-grid">
+        <label className="report-format-field">
+          <span>Test name</span>
+          <input value={testName} onChange={(e) => setTestName(e.target.value)} required />
+        </label>
+        <label className="report-format-field">
+          <span>Sample type</span>
+          <input value={sampleType} onChange={(e) => setSampleType(e.target.value)} placeholder="SERUM" />
+        </label>
+      </div>
+      <div className="report-format-rows">
+        <div className="report-format-rows-head">
+          <span>Description</span>
+          <span>Unit</span>
+          <span>Method</span>
+          <span>Reference range</span>
+          <span>Sample result</span>
+          <span />
+        </div>
+        {rows.map((row) => (
+          <div className="report-format-rows-line" key={row.key}>
+            <input
+              value={row.parameter_name}
+              onChange={(e) => updateRow(row.key, 'parameter_name', e.target.value)}
+              placeholder="Test description"
+              required={rows.length === 1}
+            />
+            <input
+              value={row.unit}
+              onChange={(e) => updateRow(row.key, 'unit', e.target.value)}
+              placeholder="Unit"
+            />
+            <input
+              value={row.method}
+              onChange={(e) => updateRow(row.key, 'method', e.target.value)}
+              placeholder="Method"
+            />
+            <input
+              value={row.reference_range}
+              onChange={(e) => updateRow(row.key, 'reference_range', e.target.value)}
+              placeholder="Reference range"
+            />
+            <input
+              value={row.sample_value}
+              onChange={(e) => updateRow(row.key, 'sample_value', e.target.value)}
+              placeholder="Optional"
+            />
+            <button
+              type="button"
+              className="btn-outline"
+              onClick={() => setRows((prev) => (prev.length === 1 ? [emptyRow()] : prev.filter((item) => item.key !== row.key)))}
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+        <button type="button" className="btn-outline" onClick={() => setRows((prev) => [...prev, emptyRow()])}>
+          Add row
+        </button>
+      </div>
+      <label className="report-format-field">
+        <span>Clinical significance</span>
+        <textarea rows={4} value={clinical} onChange={(e) => setClinical(e.target.value)} />
+      </label>
+      <label className="report-format-field">
+        <span>Interpretation</span>
+        <textarea rows={4} value={interpretation} onChange={(e) => setInterpretation(e.target.value)} />
+      </label>
+      <label className="report-format-field">
+        <span>Note</span>
+        <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
+      </label>
+      <label className="report-format-field">
+        <span>Comments</span>
+        <textarea rows={2} value={comments} onChange={(e) => setComments(e.target.value)} />
+      </label>
+      <div className="report-format-editor-actions">
+        <button type="submit" className="btn-blue" disabled={saving || loading}>
+          {saving ? 'Saving…' : 'Save and show letterhead'}
+        </button>
+      </div>
+      {loading && <p>Loading current format…</p>}
+    </form>
+  );
+}

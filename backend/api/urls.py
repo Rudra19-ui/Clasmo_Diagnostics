@@ -123,6 +123,16 @@ urlpatterns = [
         clinical_views.SampleReportGeneratorView.as_view(),
         name='sample-reports-generate',
     ),
+    path(
+        'sample-reports/format/',
+        clinical_views.SampleReportFormatView.as_view(),
+        name='sample-reports-format-create',
+    ),
+    path(
+        'sample-reports/format/<int:pk>/',
+        clinical_views.SampleReportFormatView.as_view(),
+        name='sample-reports-format-update',
+    ),
     path('reports/<int:registration_id>/', clinical_views.ReportDetailView.as_view(), name='report-detail'),
     path('reports/<int:registration_id>/verify/', clinical_views.ReportVerifyView.as_view(), name='report-verify'),
     path('reports/<int:registration_id>/print/', clinical_views.ReportPrintView.as_view(), name='report-print'),

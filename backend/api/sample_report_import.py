@@ -726,6 +726,78 @@ def _ldh_kind(name_norm: str) -> str:
     return 'serum'
 
 
+def _musk_kind(name_norm: str) -> str:
+    text = name_norm or ''
+    if 'musk' in text:
+        return 'musk'
+    return 'other'
+
+
+def _folate_kind(name_norm: str) -> str:
+    text = name_norm or ''
+    if 'folate' not in text and 'folic' not in text:
+        return 'other'
+    if 'rbc' in text:
+        return 'folate_rbc'
+    if 'profile' in text or 'vitamin' in text:
+        return 'folate_profile'
+    if text == 'folic acid' or text.endswith(' folic acid'):
+        return 'folic_acid_single'
+    return 'folate_other'
+
+
+def _urea_urine_kind(name_norm: str) -> str:
+    text = name_norm or ''
+    if 'urea' not in text:
+        return 'other'
+    if 'spot' in text:
+        return 'urea_spot'
+    if '24' in text or 'hrs' in text or 'hours' in text:
+        return 'urea_24'
+    return 'urea_other'
+
+
+def _calcium_kind(name_norm: str) -> str:
+    text = name_norm or ''
+    if 'calcium' not in text:
+        return 'other'
+    if 'ionized' in text:
+        return 'ionized'
+    if 'spot' in text:
+        return 'spot'
+    if '24' in text or 'hrs' in text:
+        return 'urine_24'
+    if 'creatinine' in text or 'ratio' in text:
+        return 'ratio'
+    if 'profile' in text or 'vitamin' in text:
+        return 'profile'
+    return 'serum'
+
+
+def _vma_kind(name_norm: str) -> str:
+    text = name_norm or ''
+    if 'vma' not in text and 'vanillylmandelic' not in text:
+        return 'other'
+    if 'spot' in text:
+        return 'vma_spot'
+    if '24' in text or 'hrs' in text or 'hours' in text:
+        return 'vma_24'
+    return 'vma_other'
+
+
+def _hba1c_kind(name_norm: str) -> str:
+    text = name_norm or ''
+    if 'hba1c' not in text and 'haemoglobin' not in text and 'hemoglobin' not in text:
+        return 'other'
+    if 'graph' in text:
+        return 'hba1c_graph'
+    if 'glycated' in text:
+        return 'hba1c_glycated'
+    if text.strip() == 'hba1c':
+        return 'hba1c_plain'
+    return 'hba1c_other'
+
+
 def _centromere_kind(name_norm: str) -> str:
     text = name_norm or ''
     if 'centromere' in text:
@@ -893,6 +965,12 @@ def import_row_applies_to_test(row: dict, test: Test) -> bool:
         _vzv_kind,
         _ldh_kind,
         _centromere_kind,
+        _vma_kind,
+        _hba1c_kind,
+        _calcium_kind,
+        _musk_kind,
+        _folate_kind,
+        _urea_urine_kind,
     ):
         row_kind = kind_fn(row_norm)
         test_kind = kind_fn(test_norm)

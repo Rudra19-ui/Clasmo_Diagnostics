@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
 import ClasmoReportSheet, { isOhProgesteroneTest, printClasmoReport } from '../../components/reports/ClasmoReportSheet';
+import ReportFormatEditor from './ReportFormatEditor';
 import { api } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { isFranchiseRole } from '../../utils/franchiseNav';
@@ -62,6 +63,8 @@ export default function SampleReport() {
   const [packageReports, setPackageReports] = useState([]);
   const [packageLoading, setPackageLoading] = useState(false);
   const [packageError, setPackageError] = useState('');
+  const [editorMode, setEditorMode] = useState('');
+  const [formatRevision, setFormatRevision] = useState(0);
 
   const packageId = (searchParams.get('package') || '').trim();
   const packageMode = Boolean(packageId);
@@ -185,7 +188,7 @@ export default function SampleReport() {
         if (!cancelled) setParamsLoading(false);
       });
     return () => { cancelled = true; };
-  }, [selectedId, patientReport]);
+  }, [selectedId, patientReport, formatRevision]);
 
   useEffect(() => {
     const fromUrl = (searchParams.get('barcode') || '').trim();
@@ -287,11 +290,50 @@ export default function SampleReport() {
           </ul>
         </nav>
 
-        <h2 className="page-heading">
-          {packageMode && packageInfo
-            ? `Reports Format — ${packageInfo.name}`
-            : 'Reports Format'}
-        </h2>
+        <div className="report-format-heading-row">
+          <h2 className="page-heading">
+            {packageMode && packageInfo
+              ? `Reports Format — ${packageInfo.name}`
+              : 'Reports Format'}
+          </h2>
+          {isAdmin && !packageMode && (
+            <div className="report-format-heading-actions no-print">
+              <button type="button" className="btn-blue" onClick={() => setEditorMode('create')}>
+                Create report format
+              </button>
+              <button type="button" className="btn-outline" onClick={() => setEditorMode('edit')}>
+                Edit report format
+              </button>
+            </div>
+          )}
+        </div>
+        {isAdmin && editorMode && !packageMode && (
+          <ReportFormatEditor
+            key={editorMode}
+            mode={editorMode}
+            tests={tests}
+            selectedTest={selectedTest}
+            onCancel={() => setEditorMode('')}
+            onSaved={(saved) => {
+              setTests((prev) => {
+                const next = prev.filter((test) => test.id !== saved.id);
+                next.push({
+                  ...saved,
+                  short_name: '',
+                  test_code: '',
+                  category_name: null,
+                });
+                next.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+                return next;
+              });
+              setSelectedId(String(saved.id));
+              setPatientReport(null);
+              setFormatRevision((value) => value + 1);
+              setEditorMode('');
+              refreshCoverage();
+            }}
+          />
+        )}
         {isAdmin && coverage && (
           <div className="sample-report-coverage-banner no-print">
             <p>

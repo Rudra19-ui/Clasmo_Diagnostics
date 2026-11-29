@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
@@ -95,6 +95,8 @@ export default function ReportPreview() {
   const franchiseBlocked = isFranchise && report && !isVerified;
   const registrationId = report?.registration || Number(searchParams.get('id')) || null;
   const showLetterhead = searchParams.get('letterhead') !== '0';
+  const autoDownload = searchParams.get('download') === '1';
+  const autoPrintedRef = useRef(false);
 
   const demographics = useMemo(() => {
     if (!report) return {};
@@ -135,7 +137,7 @@ export default function ReportPreview() {
     }
   };
 
-  const handlePrint = async ({ markPrinted = false } = {}) => {
+  const handlePrint = useCallback(async ({ markPrinted = false } = {}) => {
     setPrinting(true);
     setError('');
     try {
@@ -150,7 +152,19 @@ export default function ReportPreview() {
     } finally {
       setPrinting(false);
     }
-  };
+  }, [registrationId, isVerified]);
+
+  useEffect(() => {
+    if (!autoDownload || autoPrintedRef.current || loading || !report) return;
+    if (franchiseBlocked || !report.values?.length) return;
+    autoPrintedRef.current = true;
+    const timer = window.setTimeout(() => {
+      handlePrint({ markPrinted: false }).catch(() => {
+        autoPrintedRef.current = false;
+      });
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [autoDownload, loading, report, franchiseBlocked, handlePrint]);
 
   return (
     <Layout activePage="clinical">
@@ -243,15 +257,7 @@ export default function ReportPreview() {
                         reportComments={narrative.reportComments}
                         clinicalSignificance={narrative.clinicalSignificance}
                         reportExtraSections={narrative.reportExtraSections}
-                        footerNote={
-                          showLetterhead
-                            ? (isVerified
-                              ? 'Official Clasmo letterhead final report.'
-                              : 'Draft on official Clasmo letterhead — approve after pathologist review.')
-                            : (isVerified
-                              ? 'Final report without letterhead.'
-                              : 'Draft without letterhead — approve after pathologist review.')
-                        }
+                        footerNote=""
                         actions={null}
                       />
                       <div className="no-print" style={{ marginTop: 8, fontSize: 12, color: '#667' }}>

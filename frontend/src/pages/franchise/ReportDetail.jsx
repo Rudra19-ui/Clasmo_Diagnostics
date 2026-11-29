@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { reportPreviewUrl } from '../../utils/reportDownload';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
 import { api } from '../../services/api';
@@ -211,13 +212,17 @@ export default function ReportDetail() {
                   Edit Barcode
                 </Link>
                 <Link
-                  to={`/clinical/report-preview?id=${registration.id}`}
+                  to={reportPreviewUrl(registration.id, { letterhead: true, download: true })}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-primary report-detail-action report-detail-action--letter"
                 >
                   With Letterpad
                 </Link>
                 <Link
-                  to={`/clinical/report-preview?id=${registration.id}&letterhead=0`}
+                  to={reportPreviewUrl(registration.id, { letterhead: false, download: true })}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-primary report-detail-action report-detail-action--plain"
                 >
                   Without Letterpad
@@ -273,13 +278,17 @@ export default function ReportDetail() {
                             {canDownload ? (
                               <>
                                 <Link
-                                  to={`/clinical/report-preview?id=${registration.id}`}
+                                  to={reportPreviewUrl(registration.id, { letterhead: true, download: true })}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
                                   className="report-detail-download-btn"
                                 >
-                                  Download Report
+                                  With Letterhead
                                 </Link>
                                 <Link
-                                  to={`/clinical/report-preview?id=${registration.id}&letterhead=0`}
+                                  to={reportPreviewUrl(registration.id, { letterhead: false, download: true })}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
                                   className="report-detail-download-btn report-detail-download-btn--plain"
                                 >
                                   Without Letterhead

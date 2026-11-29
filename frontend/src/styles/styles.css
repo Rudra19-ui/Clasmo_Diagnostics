@@ -8406,6 +8406,10 @@ input, select, textarea, button {
   line-height: 0;
 }
 
+.clasmo-report-sheet--no-letterhead .clasmo-report-body {
+  padding-top: 8mm;
+}
+
 .clasmo-report-letterhead-banner {
   width: 100%;
   height: auto;

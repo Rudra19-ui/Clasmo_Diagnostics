@@ -8,6 +8,7 @@ import {
   getWorkflowStageMeta,
   summarizeWorkflowStages,
 } from '../../utils/patientWorkflowStatus';
+import { canDownloadReportRow, reportPreviewUrl } from '../../utils/reportDownload';
 import { getReportSectionPaths } from '../../utils/reportSection';
 import { FRANCHISE_ROLES } from '../../utils/roles';
 
@@ -130,7 +131,7 @@ export default function ReportSectionTable({
               || row.patient_name
               || '—';
             const registrationId = row.id;
-            const canDownload = Boolean(registrationId);
+            const canDownload = canDownloadReportRow(row, { franchiseUser: isFranchise });
             return (
               <tr
                 key={row.id || row.lab_code}
@@ -183,16 +184,20 @@ export default function ReportSectionTable({
                   {canDownload ? (
                     <div className="report-section-download-actions">
                       <Link
-                        to={`/clinical/report-preview?id=${registrationId}`}
+                        to={reportPreviewUrl(registrationId, { letterhead: true, download: true })}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="report-detail-download-btn"
-                        title="Download report with letterhead"
+                        title="Save PDF with Clasmo letterhead"
                       >
                         With Letterhead
                       </Link>
                       <Link
-                        to={`/clinical/report-preview?id=${registrationId}&letterhead=0`}
+                        to={reportPreviewUrl(registrationId, { letterhead: false, download: true })}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="report-detail-download-btn report-detail-download-btn--plain"
-                        title="Download report without letterhead"
+                        title="Save PDF on blank page (no letterhead)"
                       >
                         Without Letterhead
                       </Link>

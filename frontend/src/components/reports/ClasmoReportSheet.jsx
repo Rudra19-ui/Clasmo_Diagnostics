@@ -538,7 +538,9 @@ export default function ClasmoReportSheet({
   return (
     <>
     <article className={`clasmo-report-sheet clasmo-report-sheet--a4 clasmo-report-sheet--ohpg print-clasmo-report${showLetterhead ? '' : ' clasmo-report-sheet--no-letterhead'}`}>
-      <div className="clasmo-report-sidetext" aria-hidden="true">CLASMO DIAGNOSTICS</div>
+      {showLetterhead ? (
+        <div className="clasmo-report-sidetext" aria-hidden="true">CLASMO DIAGNOSTICS</div>
+      ) : null}
 
       {showLetterhead ? (
         <header className="clasmo-report-letterhead">
@@ -1000,6 +1002,14 @@ export async function printClasmoReport() {
     .clasmo-report-clinical p {
       margin: 0 0 2mm !important;
       text-align: justify !important;
+    }
+    .clasmo-report-sheet--no-letterhead .clasmo-report-body {
+      padding-top: 10mm !important;
+    }
+    .clasmo-report-sheet--no-letterhead .clasmo-report-sidetext,
+    .clasmo-report-sheet--no-letterhead .clasmo-report-letterhead,
+    .clasmo-report-sheet--no-letterhead .clasmo-report-footer {
+      display: none !important;
     }
     .clasmo-report-status-row,
     .clasmo-report-screen-footer,

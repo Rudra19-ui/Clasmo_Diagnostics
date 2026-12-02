@@ -19,7 +19,7 @@ from .clinical_serializers import (
 )
 from .clinical_utils import calculate_flag
 from .franchise_scope import scope_registrations_for_user
-from .models import Registration, Report, ReportValue, Test, TestParameter, User
+from .models import Registration, RegistrationTest, Report, ReportValue, Test, TestParameter, User
 from .parameter_import import (
     build_sample_report_payload,
     build_template_csv,
@@ -209,6 +209,11 @@ class ReportDetailView(APIView):
             self._parameters_for_registration(registration).values_list('id', flat=True)
         )
 
+        can_override_lock = request.user.role in {
+            User.ROLE_SUPER_ADMIN,
+            User.ROLE_ADMIN,
+            User.ROLE_PATHOLOGIST,
+        }
         for item in values_data:
             param_id = item['parameter_id']
             if param_id not in valid_parameter_ids:
@@ -217,12 +222,32 @@ class ReportDetailView(APIView):
                     status=status.HTTP_400_BAD_REQUEST,
                 )
             parameter = TestParameter.objects.get(pk=param_id)
+            existing = ReportValue.objects.filter(report=report, parameter=parameter).first()
+            if item.get('unlock'):
+                if not existing:
+                    return Response(
+                        {'detail': f'No saved result for {parameter.parameter_name}.'},
+                        status=status.HTTP_400_BAD_REQUEST,
+                    )
+                if existing.locked:
+                    existing.locked = False
+                    existing.save(update_fields=['locked'])
+                continue
+            if existing and existing.locked and existing.value != item['value'] and not can_override_lock:
+                return Response(
+                    {'detail': f'{parameter.parameter_name} is locked and cannot be changed.'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
             flag = calculate_flag(item['value'], parameter, patient)
-            ReportValue.objects.update_or_create(
+            row, _created = ReportValue.objects.update_or_create(
                 report=report,
                 parameter=parameter,
                 defaults={'value': item['value'], 'flag': flag},
             )
+            if item.get('lock'):
+                if not row.locked:
+                    row.locked = True
+                    row.save(update_fields=['locked'])
 
         report.entered_by = request.user
         report.status = Report.STATUS_ENTERED
@@ -593,6 +618,28 @@ class SampleReportFormatView(APIView):
             if error:
                 return error
         return Response(payload)
+
+    def delete(self, request, pk):
+        test = get_object_or_404(Test, pk=pk)
+        in_use = (
+            RegistrationTest.objects.filter(test=test).exists()
+            or ReportValue.objects.filter(parameter__test=test).exists()
+        )
+        with transaction.atomic():
+            if in_use:
+                test.is_active = False
+                test.save(update_fields=['is_active'])
+                TestParameter.objects.filter(test=test).update(is_active=False)
+                return Response(
+                    {
+                        'detail': 'Test removed from catalog. Existing bookings and reports are unchanged.',
+                        'archived': True,
+                        'id': test.id,
+                    },
+                    status=status.HTTP_200_OK,
+                )
+            test.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class SampleReportGeneratorView(APIView):

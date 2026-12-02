@@ -502,6 +502,8 @@ export const api = {
       method: testId ? 'PUT' : 'POST',
       body: JSON.stringify(payload),
     }),
+  deleteReportFormat: (testId) =>
+    request(`/sample-reports/format/${testId}/`, { method: 'DELETE' }),
   autoGenerateSampleParameters: (payload = {}) =>
     request('/sample-reports/auto-generate/', {
       method: 'POST',

@@ -11,7 +11,6 @@ import DiscountReason from './pages/admin/DiscountReason';
 import DiscountAuthority from './pages/admin/DiscountAuthority';
 import WhatsAppLogger from './pages/admin/WhatsAppLogger';
 import ExpenseType from './pages/admin/ExpenseType';
-import Notes from './pages/admin/Notes';
 import TestCategory from './pages/admin/TestCategory';
 import TestDetails from './pages/admin/TestDetails';
 import CollectionCenterManagement from './pages/admin/CollectionCenterManagement';
@@ -335,8 +334,8 @@ export default function App() {
           <Route path="/admin/whatsapp-logger" element={<ProtectedRoute allowedRoles={ALL_ROLES}><WhatsAppLogger /></ProtectedRoute>} />
           <Route path="/expense-type" element={<ProtectedRoute requirePermission="expense_type"><ExpenseType /></ProtectedRoute>} />
           <Route path="/admin/expense-type" element={<Navigate to="/expense-type" replace />} />
-          <Route path="/notes" element={<ProtectedRoute requirePermission="notes"><Notes /></ProtectedRoute>} />
-          <Route path="/admin/notes" element={<Navigate to="/notes" replace />} />
+          <Route path="/notes" element={<Navigate to="/portfolio/sample-report" replace />} />
+          <Route path="/admin/notes" element={<Navigate to="/portfolio/sample-report" replace />} />
           <Route path="/admin/test-details" element={<ProtectedRoute allowedRoles={ALL_ROLES}><TestDetails /></ProtectedRoute>} />
           <Route path="/admin/test-category" element={<ProtectedRoute allowedRoles={ALL_ROLES}><TestCategory /></ProtectedRoute>} />
           <Route path="/admin/collection-center-management" element={<ProtectedRoute allowedRoles={ALL_ROLES}><CollectionCenterManagement /></ProtectedRoute>} />
@@ -352,7 +351,7 @@ export default function App() {
           <Route path="/admin/franchise-bulk-pricing" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><FranchiseBulkPricing /></ProtectedRoute>} />
           <Route path="/admin/franchise-transfer-pricing" element={<ProtectedRoute allowedRoles={ADMIN_ROLES}><FranchiseTransferPricing /></ProtectedRoute>} />
           {getAllAdminModules()
-            .filter((module) => !['change-password', 'role-management', 'membership', 'collection-center-boy', 'discount-reason', 'discount-authority', 'whatsapp-logger', 'expense-type', 'notes', 'test-details', 'test-category', 'test-profile', 'collection-center-management', 'doctor-management', 'patient-management', 'lab-configuration', 'services-in-area', 'create-activity', 'activities', 'franchise-pricing-credits'].includes(module.slug))
+            .filter((module) => !['change-password', 'role-management', 'membership', 'collection-center-boy', 'discount-reason', 'discount-authority', 'whatsapp-logger', 'expense-type', 'notes', 'add-test-with-parameters', 'remove-test-with-parameters', 'test-details', 'test-category', 'test-profile', 'collection-center-management', 'doctor-management', 'patient-management', 'lab-configuration', 'services-in-area', 'create-activity', 'activities', 'franchise-pricing-credits'].includes(module.slug))
             .map((module) => (
             <Route
               key={module.slug}

@@ -68,6 +68,22 @@ export default function SampleReport() {
 
   const packageId = (searchParams.get('package') || '').trim();
   const packageMode = Boolean(packageId);
+  const openCreateFromNav = searchParams.get('create') === '1';
+  const openEditFromNav = searchParams.get('edit') === '1';
+
+  function clearCreateQueryParam() {
+    const next = new URLSearchParams(searchParams);
+    let changed = false;
+    if (next.has('create')) {
+      next.delete('create');
+      changed = true;
+    }
+    if (next.has('edit')) {
+      next.delete('edit');
+      changed = true;
+    }
+    if (changed) setSearchParams(next, { replace: true });
+  }
 
   const refreshCoverage = useCallback(() => {
     if (!isAdmin) return;
@@ -94,6 +110,12 @@ export default function SampleReport() {
     refreshCoverage();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!isAdmin || packageMode) return;
+    if (openCreateFromNav) setEditorMode('create');
+    else if (openEditFromNav) setEditorMode('edit');
+  }, [isAdmin, openCreateFromNav, openEditFromNav, packageMode]);
 
   useEffect(() => {
     if (!packageId) {
@@ -247,6 +269,43 @@ export default function SampleReport() {
     }
   }
 
+  async function removeCatalogTest(testId, testLabel) {
+    const label = (testLabel || 'this test').trim();
+    if (!window.confirm(`Remove "${label}" from the catalog? This cannot be undone.`)) return false;
+    try {
+      await api.deleteReportFormat(testId);
+      setTests((prev) => prev.filter((test) => test.id !== testId));
+      setError('');
+      if (String(selectedId) === String(testId)) {
+        setSelectedId('');
+        setParameters([]);
+      }
+      clearCreateQueryParam();
+      setEditorMode('');
+      refreshCoverage();
+      return true;
+    } catch (err) {
+      setError(err.message || 'Could not remove this test.');
+      return false;
+    }
+  }
+
+  async function handleRemoveSelectedTest() {
+    if (!selectedTest?.id) return;
+    await removeCatalogTest(selectedTest.id, selectedTest.name);
+  }
+
+  function handleTestRemoved(removedId) {
+    setTests((prev) => prev.filter((test) => test.id !== removedId));
+    if (String(selectedId) === String(removedId)) {
+      setSelectedId('');
+      setParameters([]);
+    }
+    clearCreateQueryParam();
+    setEditorMode('');
+    refreshCoverage();
+  }
+
   function clearPatientReport() {
     setPatientReport(null);
     setReportError('');
@@ -304,16 +363,30 @@ export default function SampleReport() {
               <button type="button" className="btn-outline" onClick={() => setEditorMode('edit')}>
                 Edit report format
               </button>
+              <button
+                type="button"
+                className="btn-outline report-format-remove-test"
+                disabled={!selectedTest}
+                onClick={handleRemoveSelectedTest}
+              >
+                Remove test
+              </button>
             </div>
           )}
         </div>
+        {error && isAdmin && !packageMode && (
+          <p className="login-error no-print" role="alert">{error}</p>
+        )}
         {isAdmin && editorMode && !packageMode && (
           <ReportFormatEditor
             key={editorMode}
             mode={editorMode}
             tests={tests}
             selectedTest={selectedTest}
-            onCancel={() => setEditorMode('')}
+            onCancel={() => {
+              clearCreateQueryParam();
+              setEditorMode('');
+            }}
             onSaved={(saved) => {
               setTests((prev) => {
                 const next = prev.filter((test) => test.id !== saved.id);
@@ -329,9 +402,11 @@ export default function SampleReport() {
               setSelectedId(String(saved.id));
               setPatientReport(null);
               setFormatRevision((value) => value + 1);
+              clearCreateQueryParam();
               setEditorMode('');
               refreshCoverage();
             }}
+            onRemoved={handleTestRemoved}
           />
         )}
         {isAdmin && coverage && (

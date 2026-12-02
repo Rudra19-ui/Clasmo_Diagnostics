@@ -37,6 +37,7 @@ export default function ReportFormatEditor({
   selectedTest,
   onCancel,
   onSaved,
+  onRemoved,
 }) {
   const [testId, setTestId] = useState(selectedTest?.id ? String(selectedTest.id) : '');
   const [testName, setTestName] = useState(mode === 'edit' ? (selectedTest?.name || '') : '');
@@ -48,6 +49,7 @@ export default function ReportFormatEditor({
   const [comments, setComments] = useState(mode === 'edit' ? (selectedTest?.report_comments || '~~End of report~~') : '~~End of report~~');
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [removing, setRemoving] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -83,6 +85,34 @@ export default function ReportFormatEditor({
 
   function updateRow(key, field, value) {
     setRows((prev) => prev.map((row) => (row.key === key ? { ...row, [field]: value } : row)));
+  }
+
+  function moveRow(key, direction) {
+    setRows((prev) => {
+      const index = prev.findIndex((row) => row.key === key);
+      if (index < 0) return prev;
+      const target = direction === 'up' ? index - 1 : index + 1;
+      if (target < 0 || target >= prev.length) return prev;
+      const next = [...prev];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  }
+
+  async function handleRemoveTest() {
+    if (mode !== 'edit' || !testId) return;
+    const label = testName.trim() || 'this test';
+    if (!window.confirm(`Remove "${label}" from the catalog? This cannot be undone.`)) return;
+    setRemoving(true);
+    setError('');
+    try {
+      await api.deleteReportFormat(testId);
+      onRemoved?.(Number(testId));
+    } catch (err) {
+      setError(err.message || 'Could not remove this test.');
+    } finally {
+      setRemoving(false);
+    }
   }
 
   async function handleSubmit(event) {
@@ -147,6 +177,7 @@ export default function ReportFormatEditor({
       </div>
       <div className="report-format-rows">
         <div className="report-format-rows-head">
+          <span className="report-format-order-col">Order</span>
           <span>Description</span>
           <span>Unit</span>
           <span>Method</span>
@@ -154,8 +185,28 @@ export default function ReportFormatEditor({
           <span>Sample result</span>
           <span />
         </div>
-        {rows.map((row) => (
+        {rows.map((row, rowIndex) => (
           <div className="report-format-rows-line" key={row.key}>
+            <div className="report-format-row-order">
+              <button
+                type="button"
+                className="report-format-order-btn"
+                aria-label={`Move ${row.parameter_name || 'row'} up`}
+                disabled={rowIndex === 0}
+                onClick={() => moveRow(row.key, 'up')}
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                className="report-format-order-btn"
+                aria-label={`Move ${row.parameter_name || 'row'} down`}
+                disabled={rowIndex === rows.length - 1}
+                onClick={() => moveRow(row.key, 'down')}
+              >
+                ↓
+              </button>
+            </div>
             <input
               value={row.parameter_name}
               onChange={(e) => updateRow(row.key, 'parameter_name', e.target.value)}
@@ -212,7 +263,17 @@ export default function ReportFormatEditor({
         <textarea rows={2} value={comments} onChange={(e) => setComments(e.target.value)} />
       </label>
       <div className="report-format-editor-actions">
-        <button type="submit" className="btn-blue" disabled={saving || loading}>
+        {mode === 'edit' && testId && (
+          <button
+            type="button"
+            className="btn-outline report-format-remove-test"
+            disabled={saving || loading || removing}
+            onClick={handleRemoveTest}
+          >
+            {removing ? 'Removing…' : 'Remove test'}
+          </button>
+        )}
+        <button type="submit" className="btn-blue" disabled={saving || loading || removing}>
           {saving ? 'Saving…' : 'Save and show letterhead'}
         </button>
       </div>

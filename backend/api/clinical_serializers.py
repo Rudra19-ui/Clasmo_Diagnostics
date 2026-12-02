@@ -45,7 +45,7 @@ class ReportValueSerializer(serializers.ModelSerializer):
         model = ReportValue
         fields = [
             'id', 'parameter', 'parameter_name', 'unit', 'method', 'sample_type',
-            'test_id', 'test_name', 'value', 'flag', 'source', 'reference_range',
+            'test_id', 'test_name', 'value', 'locked', 'flag', 'source', 'reference_range',
             'reference_range_male', 'reference_range_female', 'reference_range_child',
             'report_note', 'report_comments', 'clinical_significance', 'report_extra_sections',
         ]
@@ -106,6 +106,8 @@ class ReportSerializer(serializers.ModelSerializer):
 class ReportValueInputSerializer(serializers.Serializer):
     parameter_id = serializers.IntegerField()
     value = serializers.CharField(allow_blank=True, max_length=100)
+    lock = serializers.BooleanField(required=False, default=False)
+    unlock = serializers.BooleanField(required=False, default=False)
 
 
 class ReportSubmitSerializer(serializers.Serializer):

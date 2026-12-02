@@ -3,7 +3,7 @@ import re
 
 from django.utils import timezone
 
-from .models import Patient, PatientSampleBarcode, Registration
+from .models import Patient, PatientSampleBarcode, Registration, Test
 
 
 class BarcodeLinkError(Exception):
@@ -33,6 +33,55 @@ def validate_barcode_pair(barcode, confirm_barcode, *, sample_type=''):
     if barcode != confirm:
         raise BarcodeLinkError(f'{label}: barcode and confirmation do not match.', field='confirm_barcode')
     return barcode
+
+
+def split_sample_types(sample_type):
+    raw = (sample_type or '').strip()
+    if not raw:
+        return ['General']
+    parts = [part.strip() for part in re.split(r'[,/|]', raw) if part.strip()]
+    return parts if parts else ['General']
+
+
+def sample_types_for_test_ids(test_ids):
+    required = set()
+    if not test_ids:
+        return required
+    for row in Test.objects.filter(id__in=test_ids).only('sample_type'):
+        for sample_type in split_sample_types(row.sample_type):
+            required.add(sample_type)
+    return required
+
+
+def assert_required_sample_barcodes(*, test_ids, barcodes_data):
+    """Every sample type on selected tests must have a barcode before entry is saved."""
+    required_types = sample_types_for_test_ids(test_ids)
+    if not required_types:
+        return
+
+    provided = {}
+    for item in barcodes_data or []:
+        sample_type = (item.get('sample_type') or '').strip()
+        if sample_type.casefold() == 'primary':
+            continue
+        barcode = normalize_barcode(item.get('barcode'))
+        confirm = normalize_barcode(item.get('confirm_barcode'))
+        if not sample_type or not barcode:
+            continue
+        if barcode != confirm:
+            raise BarcodeLinkError(
+                f'{sample_type}: barcode and confirmation do not match.',
+                field='sample_barcodes',
+            )
+        provided[sample_type] = barcode
+
+    for sample_type in sorted(required_types, key=str.casefold):
+        barcode = provided.get(sample_type)
+        if not barcode:
+            raise BarcodeLinkError(
+                f'{sample_type}: enter the barcode number.',
+                field='sample_barcodes',
+            )
 
 
 def _assert_unique_barcodes_per_sample_type(barcodes_data):

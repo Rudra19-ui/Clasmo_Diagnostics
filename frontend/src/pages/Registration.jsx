@@ -234,8 +234,7 @@ export default function Registration({
       return false;
     }
 
-    // Barcodes are optional on new entry; only validate when the user started entering them.
-    const barcodeError = validateSampleBarcodes(sampleGroups, sampleBarcodes, { required: false });
+    const barcodeError = validateSampleBarcodes(sampleGroups, sampleBarcodes, { required: true });
     if (barcodeError) {
       setFormError(barcodeError);
       alert(barcodeError);
@@ -531,7 +530,7 @@ export default function Registration({
 
             <div className="reg-sketch-sample-panel">
               <p className="reg-sketch-barcode-help">
-                Sample barcode is optional on Submit. Enter/scan now, or link later from Link Barcode.
+                Enter or scan a barcode for each sample type before Submit. Saving without barcodes is not allowed.
               </p>
               <BarcodeLinkForm
                 sampleGroups={sampleGroups}
@@ -539,6 +538,7 @@ export default function Registration({
                 onBarcodeChange={updateBarcode}
                 registrationLayout
                 singleScanMode
+                barcodeRequired
               />
             </div>
           </div>

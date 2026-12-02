@@ -14,8 +14,18 @@ function canSeeColumn(column, role) {
   return true;
 }
 
-function isLinkActive(path, pathname) {
+function isLinkActive(path, pathname, search = '') {
   if (!path) return false;
+  const [base, queryString] = path.split('?', 2);
+  if (queryString) {
+    if (pathname !== base) return false;
+    const expected = new URLSearchParams(queryString);
+    const current = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+    for (const [key, value] of expected.entries()) {
+      if (current.get(key) !== value) return false;
+    }
+    return true;
+  }
   if (pathname === path) return true;
   return path !== '/' && pathname.startsWith(`${path}/`);
 }
@@ -33,7 +43,7 @@ export default function AdminSidebar() {
   const [openSections, setOpenSections] = useState(() => {
     const initial = Object.fromEntries(ADMIN_COLUMNS.map((column) => [column.id, false]));
     const activeColumn = ADMIN_COLUMNS.find((column) =>
-      column.links.some((link) => isLinkActive(linkPath(link), location.pathname)),
+      column.links.some((link) => isLinkActive(linkPath(link), location.pathname, location.search)),
     );
     if (activeColumn) initial[activeColumn.id] = true;
     return initial;
@@ -54,7 +64,7 @@ export default function AdminSidebar() {
         {columns.map((column) => {
           const isOpen = openSections[column.id];
           const sectionHasActive = column.links.some(
-            (link) => isLinkActive(linkPath(link), location.pathname),
+            (link) => isLinkActive(linkPath(link), location.pathname, location.search),
           );
           return (
             <section
@@ -75,7 +85,7 @@ export default function AdminSidebar() {
                 <ul className="admin-sidebar-links">
                   {column.links.map((link) => {
                     const path = linkPath(link);
-                    const isActive = isLinkActive(path, location.pathname);
+                    const isActive = isLinkActive(path, location.pathname, location.search);
                     return (
                       <li key={path}>
                         <Link

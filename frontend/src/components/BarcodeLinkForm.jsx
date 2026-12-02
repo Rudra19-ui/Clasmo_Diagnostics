@@ -25,6 +25,7 @@ function BarcodeScanRow({
   showCameraScan = true,
   compact = false,
   hideFieldLabels = false,
+  barcodeRequired = false,
 }) {
   const enterRef = useRef(null);
   const confirmRef = useRef(null);
@@ -78,7 +79,12 @@ function BarcodeScanRow({
             value={enterValue}
             onChange={(e) => handleEnterChange(e.target.value)}
             onKeyDown={singleScanMode ? undefined : handleEnterKeyDown}
-            placeholder={singleScanMode ? 'Optional — links on Submit' : 'Enter Barcode'}
+            placeholder={
+              singleScanMode
+                ? (barcodeRequired ? 'Required — enter barcode' : 'Optional — links on Submit')
+                : 'Enter Barcode'
+            }
+            required={barcodeRequired}
             aria-label={`Barcode for ${sampleType}`}
           />
           {showCameraScan && !compact && (
@@ -109,7 +115,11 @@ function BarcodeScanRow({
       )}
       {!compact && (
         <p className="reg-sketch-barcode-status" aria-live="polite">
-          {status === 'empty' && (singleScanMode ? 'Optional sample barcode' : 'Ready to scan')}
+          {status === 'empty' && (
+            singleScanMode
+              ? (barcodeRequired ? 'Barcode required for this sample' : 'Optional sample barcode')
+              : 'Ready to scan'
+          )}
           {status === 'pending' && 'Scan the same barcode into Confirm'}
           {status === 'matched' && (singleScanMode ? 'Sample barcode ready — links on Submit' : 'Barcode matched — will save on Submit')}
           {status === 'mismatch' && 'Barcodes do not match — scan again'}
@@ -130,6 +140,7 @@ export default function BarcodeLinkForm({
   singleBarcode = false,
   singleScanMode = false,
   registrationLayout = false,
+  barcodeRequired = false,
 }) {
   const [singleEnter, setSingleEnter] = useState('');
   const [singleConfirm, setSingleConfirm] = useState('');
@@ -236,6 +247,7 @@ export default function BarcodeLinkForm({
                         onBarcodeChange={onBarcodeChange}
                         autoFocus={index === 0 && !singleScanMode}
                         singleScanMode={singleScanMode}
+                        barcodeRequired={barcodeRequired}
                         compact={registrationLayout}
                         hideFieldLabels={registrationLayout}
                         showCameraScan={!registrationLayout}

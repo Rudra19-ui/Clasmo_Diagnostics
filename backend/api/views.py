@@ -348,7 +348,7 @@ class TestListView(generics.ListAPIView):
     pagination_class = None
 
     def get_queryset(self):
-        qs = Test.objects.select_related('category').all()
+        qs = Test.objects.select_related('category').filter(is_active=True)
         # Profiles live under TestPackage — do not list them as individual tests.
         profile_names = TestPackage.objects.filter(is_active=True).values_list('name', flat=True)
         qs = qs.exclude(name__in=profile_names)
@@ -1804,6 +1804,28 @@ class RegistrationEditView(APIView):
             registration.tests.all().delete()
             RegistrationSerializer()._sync_tests(registration, tests_data)
 
+            test_ids = [item['test_id'] for item in tests_data]
+            linked = [
+                {
+                    'sample_type': row.sample_type,
+                    'barcode': row.barcode,
+                    'confirm_barcode': row.barcode,
+                }
+                for row in registration.linked_barcodes.filter(is_active=True)
+            ]
+            incoming = list(data.get('sample_barcodes') or [])
+            try:
+                from .barcode_service import assert_required_sample_barcodes
+                assert_required_sample_barcodes(
+                    test_ids=test_ids,
+                    barcodes_data=linked + incoming,
+                )
+            except BarcodeLinkError as exc:
+                return Response(
+                    {exc.field or 'sample_barcodes': exc.message},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
         sample_barcodes = data.get('sample_barcodes') or []
         if sample_barcodes:
             try:
@@ -1894,14 +1916,36 @@ class RegistrationAddTestsView(APIView):
             )
             addition_charge += Decimal(str(line_price or 0))
 
+        sample_barcodes = request.data.get('sample_barcodes') or []
+        all_test_ids = list(
+            set(registration.tests.values_list('test_id', flat=True)) | set(new_ids)
+        )
+        linked = [
+            {
+                'sample_type': row.sample_type,
+                'barcode': row.barcode,
+                'confirm_barcode': row.barcode,
+            }
+            for row in registration.linked_barcodes.filter(is_active=True)
+        ]
+        try:
+            from .barcode_service import assert_required_sample_barcodes
+            assert_required_sample_barcodes(
+                test_ids=all_test_ids,
+                barcodes_data=linked + list(sample_barcodes),
+            )
+        except BarcodeLinkError as exc:
+            return Response(
+                {exc.field or 'sample_barcodes': exc.message},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         RegistrationTest.objects.bulk_create(created_rows)
         added_line_ids = list(
             registration.tests.filter(test_id__in=new_ids)
             .order_by('id')
             .values_list('id', flat=True)
         )
-
-        sample_barcodes = request.data.get('sample_barcodes') or []
         if sample_barcodes:
             try:
                 link_sample_barcodes(
@@ -2911,6 +2955,29 @@ class RegistrationCreateView(APIView):
         sample_barcodes = data.pop('sample_barcodes', [])
         registration_barcode = normalize_barcode(data.pop('registration_barcode', ''))
         patient_data = data.pop('patient')
+
+        if not tests_data:
+            raise DRFValidationError({'tests': 'Add at least one test.'})
+
+        test_ids = []
+        for item in tests_data:
+            try:
+                test_ids.append(int(item['test_id']))
+            except (KeyError, TypeError, ValueError) as exc:
+                raise DRFValidationError({'tests': 'Each test must include test_id.'}) from exc
+
+        barcodes_to_validate = list(sample_barcodes)
+        if registration_barcode:
+            barcodes_to_validate.insert(0, {
+                'sample_type': 'Primary',
+                'barcode': registration_barcode,
+                'confirm_barcode': registration_barcode,
+            })
+        try:
+            from .barcode_service import assert_required_sample_barcodes
+            assert_required_sample_barcodes(test_ids=test_ids, barcodes_data=barcodes_to_validate)
+        except BarcodeLinkError as exc:
+            raise DRFValidationError({exc.field or 'sample_barcodes': exc.message}) from exc
 
         lab_config = _lock_lab_config()
         patient_data['patient_id'] = allocate_patient_id(lab_config)

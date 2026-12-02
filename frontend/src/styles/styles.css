@@ -5787,14 +5787,54 @@ input, select, textarea, button {
   margin: 0 0 6px;
 }
 
-.manual-entry-header p,
-.manual-entry-success {
+.manual-entry-header p {
   margin: 0;
   color: #24507a;
 }
 
+.manual-entry-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
 .manual-entry-success {
-  margin-top: 10px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #e8f5e9;
+  border: 1px solid #66bb6a;
+  color: #1b5e20;
+  font-weight: 700;
+}
+
+.result-save-toast {
+  position: fixed;
+  top: 76px;
+  right: 18px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 240px;
+  max-width: 320px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #1b5e20;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(27, 94, 32, 0.28);
+  overflow: visible;
+}
+
+.result-save-toast strong {
+  font-size: 15px;
+}
+
+.result-save-toast span {
+  font-size: 13px;
+  color: #e8f5e9;
 }
 
 .manual-entry-tests {
@@ -5850,6 +5890,56 @@ input, select, textarea, button {
   padding: 8px 10px;
   border: 1px solid #c5d8ea;
   border-radius: 8px;
+}
+
+.manual-entry-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.manual-entry-result input:disabled {
+  background: #f4f7f5;
+  color: #1a1a1a;
+}
+
+.manual-entry-table input.manual-entry-result-input--abnormal,
+.manual-entry-table input.manual-entry-result-input--abnormal:disabled {
+  color: #c62828;
+  font-weight: 700;
+  border-color: #e57373;
+  background: #fff5f5;
+}
+
+.manual-entry-lock-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.manual-entry-locked {
+  color: #1b5e20;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.manual-entry-unlock {
+  border: none;
+  padding: 0;
+  background: none;
+  color: #1565c0;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.manual-entry-unlock:disabled {
+  color: #90a4ae;
+  cursor: not-allowed;
+  text-decoration: none;
 }
 
 .form-success-msg {

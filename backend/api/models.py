@@ -185,6 +185,11 @@ class Test(models.Model):
     category = models.ForeignKey(
         TestCategory, on_delete=models.SET_NULL, null=True, blank=True, related_name='tests'
     )
+    is_active = models.BooleanField(
+        default=True,
+        db_index=True,
+        help_text='False when removed from catalog but kept for past bookings/results.',
+    )
 
     def __str__(self):
         return self.name
@@ -846,6 +851,10 @@ class ReportValue(models.Model):
     report = models.ForeignKey(Report, on_delete=models.CASCADE, related_name='values')
     parameter = models.ForeignKey(TestParameter, on_delete=models.PROTECT, related_name='report_values')
     value = models.CharField(max_length=100)
+    locked = models.BooleanField(
+        default=False,
+        help_text='Set five seconds after the result is entered so it cannot be changed.',
+    )
     flag = models.CharField(max_length=20, choices=FLAG_CHOICES, default=FLAG_NORMAL)
     source = models.CharField(
         max_length=20,

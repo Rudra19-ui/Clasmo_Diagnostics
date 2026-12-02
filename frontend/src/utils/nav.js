@@ -66,12 +66,6 @@ export const NAV = [
     permission: 'expense_type',
   },
   {
-    id: 'notes',
-    label: 'Notes',
-    href: '/notes',
-    permission: 'notes',
-  },
-  {
     id: 'test-profile',
     label: 'Test Profile',
     href: '/portfolio/test-profile',
@@ -262,6 +256,7 @@ export const STANDARD_NAV = [
         children: [
           { label: 'Test List', href: '/portfolio/test-list' },
           { label: 'Test Profile', href: '/portfolio/test-profile' },
+          { label: 'Add Test With Parameters', href: '/portfolio/sample-report?create=1' },
           { label: 'Sample Report', href: '/portfolio/sample-report' },
         ],
       },
@@ -283,13 +278,6 @@ export const STANDARD_NAV = [
         href: '/expense-type',
         icon: 'expense-type',
         permission: 'expense_type',
-      },
-      {
-        id: 'notes',
-        label: 'Notes',
-        href: '/notes',
-        icon: 'notes',
-        permission: 'notes',
       },
       {
         id: 'test-profile',

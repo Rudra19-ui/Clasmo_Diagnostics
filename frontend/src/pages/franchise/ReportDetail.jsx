@@ -146,55 +146,6 @@ export default function ReportDetail() {
         {!loading && registration && (
           <>
             <section className="report-detail-panel">
-              <div className="report-detail-panel-head">
-                <h2>Clinical Information</h2>
-                <Link to={backHref} className="btn-secondary report-detail-back-link">
-                  ← Go To Clinical List
-                </Link>
-              </div>
-              <div className="table-wrap">
-                <table className="report-detail-table report-detail-table--clinical">
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Date</th>
-                      <th>Added By</th>
-                      <th>Test Name</th>
-                      <th>Barcode</th>
-                      <th>Remarks</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {tests.length === 0 && (
-                      <tr><td colSpan={8} className="empty-msg">No tests on this booking.</td></tr>
-                    )}
-                    {tests.map((test, index) => {
-                      const status = clinicalStatusForTest(test.testId, registration, report);
-                      return (
-                        <tr key={test.id || test.testId}>
-                          <td>{index + 1}</td>
-                          <td>{bookingDate}</td>
-                          <td>{addedBy}</td>
-                          <td>{test.name}</td>
-                          <td>{barcodeForTest(test, linkedBarcodes)}</td>
-                          <td>{registration.comment || '—'}</td>
-                          <td>
-                            <span className={`report-detail-status report-detail-status--${status.toLowerCase()}`}>
-                              {status}
-                            </span>
-                          </td>
-                          <td>—</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <section className="report-detail-panel">
               <div className="report-detail-toolbar">
                 <button type="button" className="btn-secondary" onClick={() => navigate(backHref)}>
                   ← Go Back

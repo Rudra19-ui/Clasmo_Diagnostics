@@ -256,7 +256,6 @@ export const STANDARD_NAV = [
         children: [
           { label: 'Test List', href: '/portfolio/test-list' },
           { label: 'Test Profile', href: '/portfolio/test-profile' },
-          { label: 'Add Test With Parameters', href: '/portfolio/sample-report?create=1' },
           { label: 'Sample Report', href: '/portfolio/sample-report' },
         ],
       },

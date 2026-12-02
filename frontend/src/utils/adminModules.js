@@ -123,11 +123,6 @@ export const ADMIN_COLUMNS = [
     title: 'Test Mgmt',
     links: [
       {
-        slug: 'add-test-with-parameters',
-        label: 'Add Test With Parameters',
-        href: '/portfolio/sample-report?create=1',
-      },
-      {
         slug: 'remove-test-with-parameters',
         label: 'Remove Test',
         href: '/portfolio/sample-report?edit=1',

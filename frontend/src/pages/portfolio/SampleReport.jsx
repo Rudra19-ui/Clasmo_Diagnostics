@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
-import ClasmoReportSheet, { isOhProgesteroneTest, printClasmoReport } from '../../components/reports/ClasmoReportSheet';
+import ClasmoReportSheet, { printClasmoReport } from '../../components/reports/ClasmoReportSheet';
 import ReportFormatEditor from './ReportFormatEditor';
 import { api } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -18,15 +18,13 @@ function splitSampleTypes(sampleType) {
   return parts.length ? parts : ['General'];
 }
 
-function pickDefaultTestId(list, preferredName = '') {
-  if (preferredName) {
-    const preferred = list.find((test) => (test.name || '').toLowerCase() === preferredName.toLowerCase());
-    if (preferred) return String(preferred.id);
-  }
-  const oh = list.find((test) => isOhProgesteroneTest(test.name));
-  if (oh) return String(oh.id);
-  const cbc = list.find((test) => /complete blood count|\bcbc\b/i.test(test.name || ''));
-  return String((cbc || list[0])?.id || '');
+function testIdFromQuery(list, preferredName = '') {
+  const queryName = String(preferredName || '').trim();
+  if (!queryName) return '';
+  const match = list.find(
+    (test) => (test.name || '').toLowerCase() === queryName.toLowerCase(),
+  );
+  return match ? String(match.id) : '';
 }
 
 const PLACEHOLDER_DEMOGRAPHICS = {
@@ -101,8 +99,8 @@ export default function SampleReport() {
         const list = Array.isArray(rows) ? rows : [];
         setTests(list);
         setFormats(Array.isArray(formatRows) ? formatRows : []);
-        if (list.length && !searchParams.get('package')) {
-          setSelectedId(pickDefaultTestId(list, searchParams.get('test') || ''));
+        if (!searchParams.get('package')) {
+          setSelectedId(testIdFromQuery(list, searchParams.get('test') || ''));
         }
       })
       .catch((err) => setError(err.message || 'Could not load tests.'))
@@ -322,7 +320,7 @@ export default function SampleReport() {
   const demographics = isLive
     ? (patientReport?.demographics || PLACEHOLDER_DEMOGRAPHICS)
     : PLACEHOLDER_DEMOGRAPHICS;
-  const title = patientReport?.test_name || selectedTest?.name || '17 OH Progesterone';
+  const title = patientReport?.test_name || selectedTest?.name || '';
   const liveRows = (patientReport?.rows || []).map((row) => ({
     ...row,
     id: row.parameter_id,

@@ -9793,26 +9793,25 @@ input, select, textarea, button {
   text-decoration: none;
   font-size: 13px;
   padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--teal);
+  background: var(--teal);
+  color: var(--white);
+  font-weight: 600;
 }
 
-.report-detail-action--edit {
-  background: #26a69a;
-  border-color: #26a69a;
+.report-detail-action:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: var(--white);
 }
 
-.report-detail-action--barcode {
-  background: #fb8c00;
-  border-color: #fb8c00;
-}
-
-.report-detail-action--letter {
-  background: #ec407a;
-  border-color: #ec407a;
-}
-
+.report-detail-action--edit,
+.report-detail-action--barcode,
+.report-detail-action--letter,
 .report-detail-action--plain {
-  background: #e53935;
-  border-color: #e53935;
+  background: var(--teal);
+  border-color: var(--teal);
 }
 
 .report-detail-user {

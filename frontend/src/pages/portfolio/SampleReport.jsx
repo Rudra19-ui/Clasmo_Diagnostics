@@ -520,6 +520,7 @@ export default function SampleReport() {
                   }))}
                   isLive={false}
                   isSample
+                  showLetterhead
                   showReferenceColumn
                   reportNote={report.report_note || ''}
                   reportComments={report.report_comments || ''}
@@ -580,6 +581,7 @@ export default function SampleReport() {
                     isLive={isLive}
                     isSample={!isLive}
                     loading={!isLive && paramsLoading}
+                    showLetterhead
                     showReferenceColumn
                     reportNote={selectedTest?.report_note || ''}
                     reportComments={selectedTest?.report_comments || ''}

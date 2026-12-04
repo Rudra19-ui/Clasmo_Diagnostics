@@ -30,13 +30,38 @@ function rowIsQualitative(row) {
   return fields.every((value) => !(value || '').trim());
 }
 
+/** Qualitative panels (e.g. SPUTUM AFB) — official letterhead + TEST DESCRIPTION / RESULT table. */
+export function useQualitativeLetterheadTable(title, rows, reportExtraSections) {
+  const layout = reportExtraSections?._report_layout || reportExtraSections?.report_layout;
+  if (layout === 'narrative' || layout === 'table') return false;
+  if (/\bfnac\b|fine needle aspiration/i.test(title || '')) return false;
+  if (!rows?.length) return false;
+  return rows.every((row) => rowIsQualitative(row));
+}
+
 export function useNarrativeLayout(title, rows, reportExtraSections) {
   const layout = reportExtraSections?._report_layout || reportExtraSections?.report_layout;
   if (layout === 'narrative') return true;
   if (layout === 'table') return false;
+  if (useQualitativeLetterheadTable(title, rows, reportExtraSections)) return false;
   if (/\bfnac\b|fine needle aspiration/i.test(title || '')) return true;
-  if (!rows?.length) return false;
-  return rows.every((row) => rowIsQualitative(row));
+  return false;
+}
+
+function isInterpretationSectionKey(key = '') {
+  return /^interpretation$/i.test(String(key).trim());
+}
+
+/** Lines like "No AFB / 100 fields — Negative" become a two-column grading table. */
+export function parseInterpretationGradingRows(text = '') {
+  const body = String(text || '').trim();
+  if (!body) return null;
+  const rows = body.split(/\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+    const match = line.match(/^(.+?)\s*(?:—|–|-)\s*(.+)$/);
+    if (!match) return null;
+    return { description: match[1].trim(), grade: match[2].trim() };
+  }).filter(Boolean);
+  return rows.length >= 2 ? rows : null;
 }
 
 function parseAgeYears(value) {
@@ -474,10 +499,19 @@ export default function ClasmoReportSheet({
     ? rawSample
     : (isOh ? 'Serum' : (rawSample || 'General'));
 
+  const interpretationSource = reportExtraSections && typeof reportExtraSections === 'object'
+    ? (reportExtraSections.INTERPRETATION
+      || reportExtraSections.Interpretation
+      || reportExtraSections.interpretation
+      || '')
+    : '';
+  const interpretationGradingRows = parseInterpretationGradingRows(interpretationSource);
+
   const extraSections = reportExtraSections && typeof reportExtraSections === 'object'
     ? Object.entries(reportExtraSections).filter(
       ([heading, text]) => !String(heading).startsWith('_')
         && !isReferenceRangeSectionKey(heading)
+        && !(interpretationGradingRows && isInterpretationSectionKey(heading))
         && String(text || '').trim(),
     )
     : [];
@@ -514,7 +548,13 @@ export default function ClasmoReportSheet({
 
   const referenceDetailText = detailedReferenceBlockText(sheetRows, reportExtraSections);
 
-  const isNarrative = !isOh && useNarrativeLayout(displayTitle, sheetRows, reportExtraSections);
+  const isQualitativeTable = !isOh && useQualitativeLetterheadTable(
+    displayTitle,
+    sheetRows,
+    reportExtraSections,
+  );
+  const isNarrative = !isOh && !isQualitativeTable
+    && useNarrativeLayout(displayTitle, sheetRows, reportExtraSections);
 
   const endOfReport = (reportComments || '').trim();
   const isEndMarker = /^~~.+~~$/.test(endOfReport);
@@ -582,11 +622,15 @@ export default function ClasmoReportSheet({
           </div>
         </div>
 
-        {!isNarrative ? (
+        {!isNarrative && !isQualitativeTable ? (
           <>
             <h3 className="clasmo-report-test-title">{displayTitle}</h3>
             <div className="clasmo-report-result-bar">TEST RESULT</div>
           </>
+        ) : null}
+
+        {isQualitativeTable ? (
+          <h3 className="clasmo-report-test-title">{displayTitle}</h3>
         ) : null}
 
         {loading && <p className="clasmo-report-loading">Loading parameters…</p>}
@@ -621,7 +665,57 @@ export default function ClasmoReportSheet({
           </div>
         ) : null}
 
-        {!loading && sheetRows.length > 0 && !isNarrative ? (
+        {!loading && sheetRows.length > 0 && !isNarrative && isQualitativeTable ? (
+          <table className="clasmo-report-table clasmo-report-table--qualitative">
+            <thead>
+              <tr>
+                <th>TEST DESCRIPTION</th>
+                <th>RESULT</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sheetRows.map((row) => {
+                const key = row.id || row.parameter_id || row.parameter_name;
+                return (
+                  <tr key={key}>
+                    <td>
+                      <span className="clasmo-report-param-name">{row.parameter_name}</span>
+                    </td>
+                    <td className="clasmo-report-result-cell">
+                      {resultDisplay(row, editable, values, onValueChange, {
+                        showSampleValues: isSample && !isLive,
+                      })}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ) : null}
+
+        {interpretationGradingRows ? (
+          <div className="clasmo-report-interpretation">
+            <h4>Interpretation :</h4>
+            <table className="clasmo-report-table clasmo-report-table--qualitative">
+              <thead>
+                <tr>
+                  <th>TEST DESCRIPTION</th>
+                  <th>RESULT</th>
+                </tr>
+              </thead>
+              <tbody>
+                {interpretationGradingRows.map((row) => (
+                  <tr key={row.description}>
+                    <td>{row.description}</td>
+                    <td className="clasmo-report-result-cell"><strong>{row.grade}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+
+        {!loading && sheetRows.length > 0 && !isNarrative && !isQualitativeTable ? (
           <table className={`clasmo-report-table${showReferenceColumn ? ' clasmo-report-table--with-ref' : ''}`}>
             <thead>
               <tr>
@@ -660,7 +754,7 @@ export default function ClasmoReportSheet({
         ) : null}
 
         {isOh ? <OhReferenceTables /> : (
-          !showReferenceColumn && (
+          !isQualitativeTable && !showReferenceColumn && (
             <ReferenceRangeTables
               rows={sheetRows}
               rangeHeading={rangeHeading}
@@ -675,7 +769,7 @@ export default function ClasmoReportSheet({
 
         {reportNote ? (
           <div className="clasmo-report-clinical">
-            <h4>NOTE</h4>
+            <h4>Note :</h4>
             <p style={{ whiteSpace: 'pre-wrap' }}>{reportNote}</p>
           </div>
         ) : null}

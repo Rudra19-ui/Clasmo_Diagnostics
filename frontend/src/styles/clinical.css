@@ -335,7 +335,7 @@
 .report-format-rows-head,
 .report-format-rows-line {
   display: grid;
-  grid-template-columns: 52px 1.4fr 0.7fr 0.8fr 1.2fr 1fr auto;
+  grid-template-columns: 52px 1.3fr 0.6fr 0.7fr 1.3fr 1fr 0.8fr auto;
   gap: 8px;
   align-items: center;
 }

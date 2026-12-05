@@ -347,7 +347,7 @@ export default function TechnicianManualEntry() {
                               className={abnormal ? 'manual-entry-result-input--abnormal' : ''}
                               value={value}
                               disabled={verified || saving || Boolean(locked[parameter.id])}
-                              readOnly={isCalculatedParameter(parameter.parameter_name)}
+                              readOnly={isCalculatedParameter(parameter)}
                               aria-label={`Result for ${parameter.parameter_name}`}
                               onChange={(event) => {
                                 const nextValue = event.target.value;

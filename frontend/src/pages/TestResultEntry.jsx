@@ -314,7 +314,7 @@ export default function TestResultEntry() {
                                 type="text"
                                 className="tre-value-input"
                                 disabled={isVerified}
-                                readOnly={isCalculatedParameter(param.parameter_name)}
+                                readOnly={isCalculatedParameter(param)}
                                 value={value}
                                 onChange={(e) => setValues((prev) => applyCalculatedParameterValues(
                                   report?.parameters || [],

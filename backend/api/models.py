@@ -779,6 +779,10 @@ class TestParameter(models.Model):
     critical_high = models.DecimalField(max_digits=12, decimal_places=4, null=True, blank=True)
     sample_value = models.TextField(blank=True, help_text='Example / narrative result shown on Sample Report')
     method = models.CharField(max_length=100, blank=True)
+    formula = models.TextField(
+        blank=True,
+        help_text='Optional calculation using other parameter names, e.g. (Urea) / 2.14',
+    )
     analyzer_code = models.CharField(
         max_length=40,
         blank=True,

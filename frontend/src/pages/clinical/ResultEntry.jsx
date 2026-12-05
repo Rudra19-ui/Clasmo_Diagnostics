@@ -248,7 +248,7 @@ export default function ResultEntry() {
                     return {
                       ...p,
                       result: values[p.id] || existing?.value || '',
-                      calculated: isCalculatedParameter(p.parameter_name),
+                      calculated: isCalculatedParameter(p),
                       flag: existing?.flag || '',
                       reference_range_male: p.reference_range_male,
                       reference_range_female: p.reference_range_female,

@@ -8,6 +8,7 @@ function emptyRow() {
     parameter_name: '',
     unit: '',
     method: '',
+    formula: '',
     reference_range: '',
     sample_value: '',
   };
@@ -20,6 +21,7 @@ function rowsFromParameters(parameters) {
     parameter_name: param.parameter_name || '',
     unit: param.unit || '',
     method: param.method || '',
+    formula: param.formula || '',
     reference_range: param.reference_range_display || param.reference_range_male || '',
     sample_value: param.sample_value || '',
   }));
@@ -133,6 +135,7 @@ export default function ReportFormatEditor({
           parameter_name: row.parameter_name.trim(),
           unit: row.unit,
           method: row.method,
+          formula: row.formula,
           reference_range: row.reference_range,
           sample_value: row.sample_value,
         })),
@@ -181,6 +184,7 @@ export default function ReportFormatEditor({
           <span>Description</span>
           <span>Unit</span>
           <span>Method</span>
+          <span>Formula</span>
           <span>Reference range</span>
           <span>Sample result</span>
           <span />
@@ -222,6 +226,11 @@ export default function ReportFormatEditor({
               value={row.method}
               onChange={(e) => updateRow(row.key, 'method', e.target.value)}
               placeholder="Method"
+            />
+            <input
+              value={row.formula}
+              onChange={(e) => updateRow(row.key, 'formula', e.target.value)}
+              placeholder="(Urea) / 2.14"
             />
             <input
               value={row.reference_range}

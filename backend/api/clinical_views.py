@@ -571,6 +571,7 @@ def _save_report_format(test, data):
             'reference_range_male': ref[:100],
             'reference_range_display': ref,
             'sample_value': row.get('sample_value') or '',
+            'formula': (row.get('formula') or '').strip(),
             'sort_order': index,
             'is_active': True,
         }

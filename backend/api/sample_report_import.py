@@ -1219,6 +1219,9 @@ def import_report_details(
                     if extra_provided and extra != (test.report_extra_sections or {}):
                         test.report_extra_sections = extra
                         dirty.append('report_extra_sections')
+                    if not test.is_active:
+                        test.is_active = True
+                        dirty.append('is_active')
                     if dirty:
                         test.save(update_fields=[*dirty])
                         if not (created_this and target_index == 0):

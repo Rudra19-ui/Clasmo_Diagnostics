@@ -5,6 +5,7 @@ import Layout from '../../components/Layout';
 import ClasmoReportSheet from '../../components/reports/ClasmoReportSheet';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
+import { applyCalculatedParameterValues, isCalculatedParameter } from '../../utils/calculatedParameters';
 import { canEnterResults, canVerifyReports } from '../../utils/roles';
 import '../../styles/clinical.css';
 
@@ -49,7 +50,7 @@ export default function ResultEntry() {
       (data.parameters || []).forEach((p) => {
         if (initial[p.id] === undefined) initial[p.id] = '';
       });
-      setValues(initial);
+      setValues(applyCalculatedParameterValues(data.parameters || [], initial));
       setSearchParams({ registrationId: String(registrationId) }, { replace: true });
     } catch (err) {
       setError(err.message);
@@ -247,6 +248,7 @@ export default function ResultEntry() {
                     return {
                       ...p,
                       result: values[p.id] || existing?.value || '',
+                      calculated: isCalculatedParameter(p.parameter_name),
                       flag: existing?.flag || '',
                       reference_range_male: p.reference_range_male,
                       reference_range_female: p.reference_range_female,
@@ -283,7 +285,10 @@ export default function ResultEntry() {
                         isSample={false}
                         editable={editable}
                         values={values}
-                        onValueChange={(paramId, value) => setValues((prev) => ({ ...prev, [paramId]: value }))}
+                        onValueChange={(paramId, value) => setValues((prev) => applyCalculatedParameterValues(
+                          report.parameters || [],
+                          { ...prev, [paramId]: value },
+                        ))}
                         reportNote={ordered?.report_note || meta.report_note || ''}
                         reportComments={ordered?.report_comments || meta.report_comments || ''}
                         clinicalSignificance={ordered?.clinical_significance || meta.clinical_significance || ''}

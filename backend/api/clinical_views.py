@@ -17,6 +17,7 @@ from .clinical_serializers import (
     ReportSubmitSerializer,
     TestParameterSerializer,
 )
+from .calculated_parameters import calculated_value_updates
 from .clinical_utils import calculate_flag
 from .franchise_scope import scope_registrations_for_user
 from .models import Registration, RegistrationTest, Report, ReportValue, Test, TestParameter, User
@@ -248,6 +249,26 @@ class ReportDetailView(APIView):
                 if not row.locked:
                     row.locked = True
                     row.save(update_fields=['locked'])
+
+        ordered_parameters = list(self._parameters_for_registration(registration))
+        stored_values = {
+            row.parameter_id: row.value
+            for row in ReportValue.objects.filter(
+                report=report,
+                parameter_id__in=[parameter.id for parameter in ordered_parameters],
+            )
+        }
+        for parameter_id, calculated in calculated_value_updates(ordered_parameters, stored_values).items():
+            parameter = next(item for item in ordered_parameters if item.id == parameter_id)
+            if not calculated:
+                ReportValue.objects.filter(report=report, parameter=parameter).delete()
+                continue
+            flag = calculate_flag(calculated, parameter, patient)
+            ReportValue.objects.update_or_create(
+                report=report,
+                parameter=parameter,
+                defaults={'value': calculated, 'flag': flag},
+            )
 
         report.entered_by = request.user
         report.status = Report.STATUS_ENTERED

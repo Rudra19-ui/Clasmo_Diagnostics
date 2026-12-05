@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { canVerifyReports } from '../utils/roles';
+import { applyCalculatedParameterValues, isCalculatedParameter } from '../utils/calculatedParameters';
 import { calculateResultFlag, groupParameters, isAbnormalFlag, selectReferenceRange } from '../utils/resultFlags';
 import { printBillReceipt } from '../utils/printBillReceipt';
 import '../styles/test-result-entry.css';
@@ -50,7 +51,7 @@ export default function TestResultEntry() {
       (data.parameters || []).forEach((param) => {
         if (initialValues[param.id] === undefined) initialValues[param.id] = '';
       });
-      setValues(initialValues);
+      setValues(applyCalculatedParameterValues(data.parameters || [], initialValues));
 
       const tests = {};
       (data.ordered_tests || []).forEach((test) => {
@@ -313,8 +314,12 @@ export default function TestResultEntry() {
                                 type="text"
                                 className="tre-value-input"
                                 disabled={isVerified}
+                                readOnly={isCalculatedParameter(param.parameter_name)}
                                 value={value}
-                                onChange={(e) => setValues((prev) => ({ ...prev, [param.id]: e.target.value }))}
+                                onChange={(e) => setValues((prev) => applyCalculatedParameterValues(
+                                  report?.parameters || [],
+                                  { ...prev, [param.id]: e.target.value },
+                                ))}
                               />
                             </td>
                             <td>{param.unit || '—'}</td>

@@ -7,6 +7,7 @@ import ReportFormatEditor from './ReportFormatEditor';
 import { api } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { isFranchiseRole } from '../../utils/franchiseNav';
+import { applyCalculatedSampleValues } from '../../utils/calculatedParameters';
 import { filterPorCatalogPdfs } from '../../utils/porCatalog';
 import { ADMIN_ROLES } from '../../utils/roles';
 import '../../styles/clinical.css';
@@ -178,7 +179,7 @@ export default function SampleReport() {
         const rows = await api.getTestParameters({ test_id: selectedId, active_only: 'true' });
         const list = Array.isArray(rows) ? rows : [];
         list.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0) || String(a.parameter_name).localeCompare(String(b.parameter_name)));
-        setParameters(list);
+        setParameters(applyCalculatedSampleValues(list));
       }
     } catch (err) {
       setError(err.message || 'Auto-generate failed.');
@@ -199,7 +200,7 @@ export default function SampleReport() {
         if (cancelled) return;
         const list = Array.isArray(rows) ? rows : [];
         list.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0) || String(a.parameter_name).localeCompare(String(b.parameter_name)));
-        setParameters(list);
+        setParameters(applyCalculatedSampleValues(list));
       })
       .catch(() => {
         if (!cancelled) setParameters([]);

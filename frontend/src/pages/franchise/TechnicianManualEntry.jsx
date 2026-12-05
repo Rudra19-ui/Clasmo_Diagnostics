@@ -4,6 +4,7 @@ import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
 import { api } from '../../services/api';
 import { getReportSectionPaths } from '../../utils/reportSection';
+import { applyCalculatedParameterValues, isCalculatedParameter } from '../../utils/calculatedParameters';
 import { calculateResultFlag, isAbnormalFlag } from '../../utils/resultFlags';
 
 function referenceFor(parameter, patient) {
@@ -98,7 +99,7 @@ export default function TechnicianManualEntry() {
           next[item.parameter] = item.value || '';
           if (item.locked) nextLocked[item.parameter] = true;
         });
-        setValues(next);
+        setValues(applyCalculatedParameterValues(data.parameters || [], next));
         setLocked(nextLocked);
         const ordered = testsFromRegistration(current);
         if (ordered.length === 1) setSelectedTestId(ordered[0].id);
@@ -346,14 +347,15 @@ export default function TechnicianManualEntry() {
                               className={abnormal ? 'manual-entry-result-input--abnormal' : ''}
                               value={value}
                               disabled={verified || saving || Boolean(locked[parameter.id])}
+                              readOnly={isCalculatedParameter(parameter.parameter_name)}
                               aria-label={`Result for ${parameter.parameter_name}`}
                               onChange={(event) => {
                                 const nextValue = event.target.value;
                                 const parameterId = parameter.id;
-                                setValues((current) => ({
-                                  ...current,
-                                  [parameterId]: nextValue,
-                                }));
+                                setValues((current) => applyCalculatedParameterValues(
+                                  report?.parameters || [],
+                                  { ...current, [parameterId]: nextValue },
+                                ));
                                 if (String(nextValue).trim()) scheduleLock(parameterId);
                                 else window.clearTimeout(lockTimers.current[parameterId]);
                               }}

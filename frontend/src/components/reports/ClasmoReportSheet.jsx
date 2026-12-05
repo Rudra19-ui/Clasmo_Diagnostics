@@ -546,6 +546,7 @@ function resultDisplay(row, editable, values, onValueChange, { showSampleValues 
         className="clasmo-report-result-input"
         value={values[row.id] ?? values[row.parameter_id] ?? ''}
         onChange={(e) => onValueChange?.(row.id ?? row.parameter_id, e.target.value)}
+        readOnly={Boolean(row.calculated)}
         aria-label={`Result for ${row.parameter_name}`}
       />
     );

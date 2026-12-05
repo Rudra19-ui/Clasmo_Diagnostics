@@ -785,6 +785,31 @@ def _vma_kind(name_norm: str) -> str:
     return 'vma_other'
 
 
+def _cbc_assay_kind(name_norm: str) -> str:
+    text = name_norm or ''
+    if not re.search(r'\bcomplete blood count\b', text) and not re.search(r'\(cbc\)', text):
+        if re.search(r'\bcbc\b', text) and len(text) <= 48:
+            if '+' in text or 'esr' in text:
+                return 'cbc_combo'
+            return 'cbc_panel'
+        return 'other'
+    if '+' in text or re.search(r'\besr\b', text) or 'ps' in text:
+        return 'cbc_combo'
+    return 'cbc_panel'
+
+
+def _crp_assay_kind(name_norm: str) -> str:
+    text = name_norm or ''
+    compact = re.sub(r'[\s\-_]+', '', text)
+    if 'hscrp' in compact or re.search(r'\bhs\s*crp\b', text):
+        return 'hscrp'
+    if re.search(r'\bprotein\s*c\b', text) and 'reactive' not in text:
+        return 'protein_c'
+    if 'reactive' in text and 'protein' in text:
+        return 'crp'
+    return 'other'
+
+
 def _hba1c_kind(name_norm: str) -> str:
     text = name_norm or ''
     if 'hba1c' not in text and 'haemoglobin' not in text and 'hemoglobin' not in text:
@@ -966,6 +991,8 @@ def import_row_applies_to_test(row: dict, test: Test) -> bool:
         _ldh_kind,
         _centromere_kind,
         _vma_kind,
+        _cbc_assay_kind,
+        _crp_assay_kind,
         _hba1c_kind,
         _calcium_kind,
         _musk_kind,
@@ -1146,8 +1173,10 @@ def import_report_details(
             created_tests += 1
 
         sample_type = (row.get('sample_type') or '').strip()
+        note_provided = 'report_note' in row
         report_note = (row.get('report_note') or '').strip()
         report_comments = (row.get('report_comments') or '').strip()
+        clinical_provided = 'clinical_significance' in row
         clinical_significance = (row.get('clinical_significance') or '').strip()
         extra_provided = 'report_extra_sections' in row
         extra = row.get('report_extra_sections') or {}
@@ -1178,13 +1207,13 @@ def import_report_details(
                     if sample_type and sample_type != (test.sample_type or ''):
                         test.sample_type = sample_type
                         dirty.append('sample_type')
-                    if report_note and report_note != (test.report_note or ''):
+                    if note_provided and report_note != (test.report_note or ''):
                         test.report_note = report_note
                         dirty.append('report_note')
                     if report_comments and report_comments != (test.report_comments or ''):
                         test.report_comments = report_comments
                         dirty.append('report_comments')
-                    if clinical_significance and clinical_significance != (test.clinical_significance or ''):
+                    if clinical_provided and clinical_significance != (test.clinical_significance or ''):
                         test.clinical_significance = clinical_significance
                         dirty.append('clinical_significance')
                     if extra_provided and extra != (test.report_extra_sections or {}):

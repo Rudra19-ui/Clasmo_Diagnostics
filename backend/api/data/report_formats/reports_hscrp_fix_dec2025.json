@@ -1,0 +1,30 @@
+[
+  {
+    "test_name": "hs-CRP (hs-C Reactive Protein )",
+    "match_names": [
+      "hs-CRP (hs-C Reactive Protein )",
+      "hs-C Reactive Protein",
+      "HS-CRP (HS-C REACTIVE PROTEIN )",
+      "HS-C REACTIVE PROTEIN",
+      "hs C Reactive Protein",
+      "HS C REACTIVE PROTEIN"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "HIGH SENSITIVITY C-REACTIVE PROTEIN (HS- CRP)",
+        "unit": "mg/L",
+        "method": "Immunoturbidimetry",
+        "reference_range_male": "0 - 3",
+        "reference_range_female": "0 - 3",
+        "reference_range_display": "0 - 3",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_note": "",
+    "report_extra_sections": {},
+    "clinical_significance": "hsCRP measurements may be used as an independent risk marker for the identification of individuals at risk for future cardiovascular disease. Elevated CRP values may be indicative of prognosis of individuals with acute coronary syndromes, and may be useful in the management of such individuals.",
+    "report_comments": "~~End of report~~"
+  }
+]

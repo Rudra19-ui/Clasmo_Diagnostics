@@ -40,6 +40,7 @@ export function usePanelTableLayout(title, reportExtraSections) {
   if (/thyroid\s+profile\s*-?\s*3/i.test(label)) return true;
   if (/^lipid\s+profile$/i.test(label.trim())) return true;
   if (/testosterone\s*-\s*total/i.test(label)) return true;
+  if (/complete blood count\s*\(\s*cbc\s*\)/i.test(label) && !/\+/.test(label)) return true;
   return false;
 }
 

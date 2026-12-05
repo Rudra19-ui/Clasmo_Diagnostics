@@ -1,0 +1,268 @@
+[
+  {
+    "test_name": "Complete Blood Count (CBC)",
+    "match_names": [
+      "Complete Blood Count (CBC)",
+      "COMPLETE BLOOD COUNT (CBC)"
+    ],
+    "sample_type": "EDTA",
+    "parameters": [
+      {
+        "parameter_name": "Hemoglobin",
+        "unit": "g/dL",
+        "method": "SLS-Hemoglobin",
+        "reference_range_male": "13 - 17",
+        "reference_range_female": "13 - 17",
+        "reference_range_display": "13 - 17",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Total Red Blood Cell Count",
+        "unit": "10^6/uL",
+        "method": "Ele. Impedance",
+        "reference_range_male": "3.5 - 5.5",
+        "reference_range_female": "3.5 - 5.5",
+        "reference_range_display": "3.5 - 5.5",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "Hematocrit (HCT)",
+        "unit": "%",
+        "method": "Calculated",
+        "reference_range_male": "33 - 57",
+        "reference_range_female": "33 - 57",
+        "reference_range_display": "33 - 57",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "Total Leucocytes Count",
+        "unit": "10^3/uL",
+        "method": "Ele. Impedance",
+        "reference_range_male": "4.0 - 11.0",
+        "reference_range_female": "4.0 - 11.0",
+        "reference_range_display": "4.0 - 11.0",
+        "sample_value": "",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "Neutrophils Percentage",
+        "unit": "%",
+        "method": "Flow Cytometry",
+        "reference_range_male": "40 - 80",
+        "reference_range_female": "40 - 80",
+        "reference_range_display": "40 - 80",
+        "sample_value": "",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "Lymphocyte Percentage",
+        "unit": "%",
+        "method": "Flow Cytometry",
+        "reference_range_male": "20 - 40",
+        "reference_range_female": "20 - 40",
+        "reference_range_display": "20 - 40",
+        "sample_value": "",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "Eosinophils Percentage",
+        "unit": "%",
+        "method": "Flow Cytometry",
+        "reference_range_male": "01 - 05",
+        "reference_range_female": "01 - 05",
+        "reference_range_display": "01 - 05",
+        "sample_value": "",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "Monocytes Percentage",
+        "unit": "%",
+        "method": "Flow Cytometry",
+        "reference_range_male": "01 - 06",
+        "reference_range_female": "01 - 06",
+        "reference_range_display": "01 - 06",
+        "sample_value": "",
+        "sort_order": 8
+      },
+      {
+        "parameter_name": "Basophils Percentage",
+        "unit": "%",
+        "method": "Flow Cytometry",
+        "reference_range_male": "00 - 01",
+        "reference_range_female": "00 - 01",
+        "reference_range_display": "00 - 01",
+        "sample_value": "",
+        "sort_order": 9
+      },
+      {
+        "parameter_name": "Neutrophils-Absolute Count",
+        "unit": "10^3/uL",
+        "method": "Calculated",
+        "reference_range_male": "1.8 - 7.8",
+        "reference_range_female": "1.8 - 7.8",
+        "reference_range_display": "1.8 - 7.8",
+        "sample_value": "",
+        "sort_order": 10
+      },
+      {
+        "parameter_name": "Lymphocytes-Absolute Count",
+        "unit": "10^3/uL",
+        "method": "Calculated",
+        "reference_range_male": "0.8 - 4.8",
+        "reference_range_female": "0.8 - 4.8",
+        "reference_range_display": "0.8 - 4.8",
+        "sample_value": "",
+        "sort_order": 11
+      },
+      {
+        "parameter_name": "Eosinophil-Absolute Count",
+        "unit": "10^3/uL",
+        "method": "Calculated",
+        "reference_range_male": "0 - 0.9",
+        "reference_range_female": "0 - 0.9",
+        "reference_range_display": "0 - 0.9",
+        "sample_value": "",
+        "sort_order": 12
+      },
+      {
+        "parameter_name": "Monocyte- Absolute Count",
+        "unit": "10^3/uL",
+        "method": "Calculated",
+        "reference_range_male": "0.5 - 1",
+        "reference_range_female": "0.5 - 1",
+        "reference_range_display": "0.5 - 1",
+        "sample_value": "",
+        "sort_order": 13
+      },
+      {
+        "parameter_name": "Basophils-Absolute Count",
+        "unit": "10^3/uL",
+        "method": "Calculated",
+        "reference_range_male": "0 - 0.2",
+        "reference_range_female": "0 - 0.2",
+        "reference_range_display": "0 - 0.2",
+        "sample_value": "",
+        "sort_order": 14
+      },
+      {
+        "parameter_name": "Mean Corpuscular Volume (MCV)",
+        "unit": "fl",
+        "method": "Calculated",
+        "reference_range_male": "80 - 96",
+        "reference_range_female": "80 - 96",
+        "reference_range_display": "80 - 96",
+        "sample_value": "",
+        "sort_order": 15
+      },
+      {
+        "parameter_name": "Mean Corpuscular Hemoglobin (MCH)",
+        "unit": "pg",
+        "method": "Calculated",
+        "reference_range_male": "27.5 - 33.2",
+        "reference_range_female": "27.5 - 33.2",
+        "reference_range_display": "27.5 - 33.2",
+        "sample_value": "",
+        "sort_order": 16
+      },
+      {
+        "parameter_name": "Mean Corpuscular Hemoglobin Concentration (MCHC)",
+        "unit": "g/dl",
+        "method": "Calculated",
+        "reference_range_male": "29.4 - 34.5",
+        "reference_range_female": "29.4 - 34.5",
+        "reference_range_display": "29.4 - 34.5",
+        "sample_value": "",
+        "sort_order": 17
+      },
+      {
+        "parameter_name": "Red Cell Distribution Width (RDW-SD)",
+        "unit": "fl",
+        "method": "Calculated",
+        "reference_range_male": "35 - 56",
+        "reference_range_female": "35 - 56",
+        "reference_range_display": "35 - 56",
+        "sample_value": "",
+        "sort_order": 18
+      },
+      {
+        "parameter_name": "Red Cell Distribution Width (RDW-CV)",
+        "unit": "%",
+        "method": "Calculated",
+        "reference_range_male": "12 - 15",
+        "reference_range_female": "12 - 15",
+        "reference_range_display": "12 - 15",
+        "sample_value": "",
+        "sort_order": 19
+      },
+      {
+        "parameter_name": "Platelet Count",
+        "unit": "10^3/uL",
+        "method": "Ele.Impedance",
+        "reference_range_male": "150 - 410",
+        "reference_range_female": "150 - 410",
+        "reference_range_display": "150 - 410",
+        "sample_value": "",
+        "sort_order": 20
+      },
+      {
+        "parameter_name": "Mean Platelet Volume (MPV)",
+        "unit": "fl",
+        "method": "Calculated",
+        "reference_range_male": "6 - 11",
+        "reference_range_female": "6 - 11",
+        "reference_range_display": "6 - 11",
+        "sample_value": "",
+        "sort_order": 21
+      },
+      {
+        "parameter_name": "Platelet haematocrit (PCT)",
+        "unit": "%",
+        "method": "Calculated",
+        "reference_range_male": "0.1 - 0.28",
+        "reference_range_female": "0.1 - 0.28",
+        "reference_range_display": "0.1 - 0.28",
+        "sample_value": "",
+        "sort_order": 22
+      },
+      {
+        "parameter_name": "Platelet Distribution Width (PDW-CV)",
+        "unit": "fl",
+        "method": "Calculated",
+        "reference_range_male": "15 - 18",
+        "reference_range_female": "15 - 18",
+        "reference_range_display": "15 - 18",
+        "sample_value": "",
+        "sort_order": 23
+      },
+      {
+        "parameter_name": "Platelet larger cell Count (PLCC)",
+        "unit": "10^3/uL",
+        "method": "Calculated",
+        "reference_range_male": "13 - 126",
+        "reference_range_female": "13 - 126",
+        "reference_range_display": "13 - 126",
+        "sample_value": "",
+        "sort_order": 24
+      },
+      {
+        "parameter_name": "Platelet larger cell ratio (PLCR)",
+        "unit": "%",
+        "method": "Calculated",
+        "reference_range_male": "13 - 43",
+        "reference_range_female": "13 - 43",
+        "reference_range_display": "13 - 43",
+        "sample_value": "",
+        "sort_order": 25
+      }
+    ],
+    "report_extra_sections": {
+      "_report_layout": "panel"
+    },
+    "clinical_significance": "",
+    "report_note": "",
+    "report_comments": "~~End of report~~"
+  }
+]

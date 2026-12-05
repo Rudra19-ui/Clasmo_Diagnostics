@@ -1,0 +1,19 @@
+[
+  {
+    "test_name": "Protein c",
+    "match_names": ["Protein c", "PROTEIN C"],
+    "sample_type": "SODIUM CITRATE",
+    "parameters": [
+      {
+        "parameter_name": "PROTEIN C",
+        "unit": "%",
+        "method": "Enzyme-Linked Immunosorbent Assay (ELISA)",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "Reference Range": "1-4 days: 17-53% 5-29 days: 20-64% 30-89 days: 21-65% 90-179 days: 28-80% 180-364 days: 37-81% 1-5 years: 40-92% 6-10 years: 45-93% 11 years and older: 63-153%"
+    }
+  }
+]

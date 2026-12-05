@@ -1,0 +1,38 @@
+[
+  {
+    "test_name": "GFR (GLOMERULAR FILTRATION RATE)",
+    "match_names": [
+      "GFR (GLOMERULAR FILTRATION RATE)",
+      "GFR (Glomerular Filtration Rate)",
+      "GFR"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "CREATININE",
+        "unit": "mg/dl",
+        "method": "Enzymatic",
+        "reference_range_male": "0.7 - 1.3",
+        "reference_range_female": "0.7 - 1.3",
+        "reference_range_display": "0.7 - 1.3",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "GLOMERULAR FILTRATION RATE (GFR)",
+        "unit": "",
+        "method": "CALCULATED",
+        "reference_range_male": "",
+        "reference_range_female": "",
+        "sample_value": "",
+        "sort_order": 2
+      }
+    ],
+    "report_extra_sections": {
+      "_report_layout": "panel",
+      "Reference Range": ">= 90 : Normal\n60 - 89 : Mild Decrease\n45 - 59 : Mild to Moderate Decrease\n30 - 44 : Moderate to Severe Decrease\n15 - 29 : Severe Decrease"
+    },
+    "clinical_significance": "Although serum creatinine level alone has traditionally been used to assess renal health, creatinine is not a perfect indicator of the kidneys glomerular filtration rate. Serum creatinine level is generally not a direct reflection of the GFR. Serum creatinine level will not be raised above the normal range until the person has lost 60% of the nephrons and hence the gold standard of evaluating GFR is to estimate GFR which are based on serum creatinine levels using the age, race and sex of the patient. In our laboratory we use the CKD-EPI equation for estimation of GFR.",
+    "report_comments": "~~End of report~~"
+  }
+]

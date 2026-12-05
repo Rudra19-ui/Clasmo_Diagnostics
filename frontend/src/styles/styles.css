@@ -8752,6 +8752,42 @@ input, select, textarea, button {
   width: 100%;
 }
 
+.clasmo-report-thyroid-refs {
+  align-items: start;
+}
+
+.clasmo-report-thyroid-ref-panel {
+  border: 1px solid #9ebed0;
+  padding: 8px 10px;
+  background: #fff;
+}
+
+.clasmo-report-thyroid-ref-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #000;
+}
+
+.clasmo-report-thyroid-ref-panel .clasmo-report-dual-ref {
+  width: 100%;
+  margin: 0;
+}
+
+.clasmo-report-thyroid-notes {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.clasmo-report-thyroid-note-list {
+  margin: 0;
+  padding-left: 1.15em;
+  list-style-type: disc;
+}
+
+.clasmo-report-thyroid-note-list li {
+  margin-bottom: 6px;
+}
+
 .clasmo-report-narrative-section {
   margin-bottom: 10px;
   white-space: pre-wrap;

@@ -1,0 +1,29 @@
+[
+  {
+    "test_name": "Testosterone- Total",
+    "match_names": [
+      "Testosterone- Total",
+      "Testosterone-Total",
+      "TESTOSTERONE- TOTAL",
+      "Testosterone Total"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "TESTOSTERONE, TOTAL",
+        "unit": "ng/dl",
+        "method": "CLIA",
+        "reference_range_male": "164 - 753",
+        "reference_range_female": "164 - 753",
+        "reference_range_display": "164 - 753",
+        "sample_value": "",
+        "sort_order": 1
+      }
+    ],
+    "report_extra_sections": {
+      "_report_layout": "panel"
+    },
+    "clinical_significance": "In male patients:\nDecreased testosterone levels indicate partial or complete hypogonadism. Serum testosterone levels are usually below the reference range. The cause is either primary or secondary/tertiary (pituitary/hypothalamic) testicular failure. Primary testicular failure is associated with increased luteinizing hormone (LH) and follicle stimulating hormone (FSH) levels, and decreased total, bioavailable, and free testosterone levels. Causes include:\n-Genetic causes (eg, Klinefelter syndrome, XXY males)\n-Developmental causes (eg, testicular maldescent)\n-Testicular trauma or ischemia (eg, testicular torsion, surgical mishap during hernia operations)\n-Inherited or developmental disorders of hypothalamus and pituitary (eg, Kallmann syndrome, congenital hypopituitarism)\n-Pituitary or hypothalamic tumors\n-Hyperprolactinemia of any cause\n-Malnutrition or excessive exercise\n-Cranial irradiation\n-Head trauma\n-Medical or recreational drugs (eg, estrogens, gonadotropin releasing hormone [GnRH] analogs, cannabis)\n\nIn female patients:\nDecreased testosterone levels may be observed in primary or secondary ovarian failure, analogous to the situation in men, alongside the more prominent changes in female hormone levels. Most women with oophorectomy have a significant decrease in testosterone levels.\n\nIncreased testosterone levels may be seen in:\n-Congenital adrenal hyperplasia: non-classical (mild) variants may not present in childhood but during or after puberty. In addition to testosterone, multiple other androgens or androgen precursors are elevated, such as 17 hydroxyprogesterone (OHPG / 17-Hydroxyprogesterone, Serum), often to a greater degree than testosterone.\n-Prepubertal girls: analogous to males, but at lower levels, increased levels of testosterone are seen in precocious puberty.\n\nThe efficacy of testosterone replacement in females is under study. If it is used, total testosterone levels should be kept within the normal female range at all times. Bioavailable or free testosterone levels also should be monitored to avoid overtreatment.\n\nMonitoring of antiandrogen therapy:\nAntiandrogen therapy is most commonly employed in the management of mild-to-moderate \"idiopathic\" female hyperandrogenism, as seen in polycystic ovarian syndrome. Total testosterone levels are a relatively crude guideline for therapy and can be misleading. Therefore, bioavailable or free testosterone also should be monitored to ensure treatment adequacy. However, there are no universally agreed biochemical endpoints and the primary treatment end point is the clinical response.\n\nBioavailable and Free Testosterone:",
+    "report_comments": "~~End of report~~"
+  }
+]

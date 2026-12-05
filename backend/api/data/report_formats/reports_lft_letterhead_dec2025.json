@@ -1,0 +1,128 @@
+[
+  {
+    "test_name": "LIVER FUNCTION TESTS",
+    "match_names": [
+      "LIVER FUNCTION TESTS",
+      "Liver Function Tests",
+      "LIVER FUNCTION TEST"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "BILIRUBIN - TOTAL",
+        "unit": "mg/dl",
+        "method": "DIAZO",
+        "reference_range_male": "0 - 1.2",
+        "reference_range_female": "0 - 1.2",
+        "reference_range_display": "0 - 1.2",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "BILIRUBIN -DIRECT",
+        "unit": "mg/dl",
+        "method": "DIAZO",
+        "reference_range_male": "0 - 0.4",
+        "reference_range_female": "0 - 0.4",
+        "reference_range_display": "0 - 0.4",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "BILIRUBIN (INDIRECT)",
+        "unit": "mg/dl",
+        "method": "CALCULATED",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_female": "0 - 0.8",
+        "reference_range_display": "0 - 0.8",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "ASPARTATE AMINOTRANSFERASE (SGOT)",
+        "unit": "U/L",
+        "method": "IFCC without P5P",
+        "reference_range_male": "0 - 35.0",
+        "reference_range_female": "0 - 35.0",
+        "reference_range_display": "0 - 35.0",
+        "sample_value": "",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "ALANINE TRANSAMINASE (SGPT)",
+        "unit": "U/L",
+        "method": "IFCC without P5P",
+        "reference_range_male": "0 - 45.0",
+        "reference_range_female": "0 - 45.0",
+        "reference_range_display": "0 - 45.0",
+        "sample_value": "",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "ALKALINE PHOSPHATASE",
+        "unit": "U/L",
+        "method": "PMP-AMP",
+        "reference_range_male": "53 - 128",
+        "reference_range_female": "53 - 128",
+        "reference_range_display": "53 - 128",
+        "sample_value": "",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "TOTAL-PROTEIN",
+        "unit": "g/dl",
+        "method": "Biruet",
+        "reference_range_male": "6.4 - 8.3",
+        "reference_range_female": "6.4 - 8.3",
+        "reference_range_display": "6.4 - 8.3",
+        "sample_value": "",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "ALBUMIN - SERUM",
+        "unit": "gm/dl",
+        "method": "BCG",
+        "reference_range_male": "3.2 - 5.2",
+        "reference_range_female": "3.2 - 5.2",
+        "reference_range_display": "3.2 - 5.2",
+        "sample_value": "",
+        "sort_order": 8
+      },
+      {
+        "parameter_name": "GLOBULIN",
+        "unit": "gm/dL",
+        "method": "CALCULATED",
+        "reference_range_male": "2.5 - 3.4",
+        "reference_range_female": "2.5 - 3.4",
+        "reference_range_display": "2.5 - 3.4",
+        "sample_value": "",
+        "sort_order": 9
+      },
+      {
+        "parameter_name": "ALB/GLOBULIN RATIO",
+        "unit": "Ratio",
+        "method": "CALCULATED",
+        "reference_range_male": "0.9 - 2",
+        "reference_range_female": "0.9 - 2",
+        "reference_range_display": "0.9 - 2",
+        "sample_value": "",
+        "sort_order": 10
+      },
+      {
+        "parameter_name": "Gamma GT",
+        "unit": "U/L",
+        "method": "Glupa-c",
+        "reference_range_male": "0 - 55",
+        "reference_range_female": "0 - 55",
+        "reference_range_display": "0 - 55",
+        "sample_value": "",
+        "sort_order": 11
+      }
+    ],
+    "report_extra_sections": {
+      "_report_layout": "panel"
+    },
+    "clinical_significance": "Liver function tests (LFTs), or liver panels, measure enzymes, proteins, and other substances in the blood to assess liver health. These tests help evaluate the overall functionality of the liver.",
+    "report_comments": "~~End of report~~"
+  }
+]

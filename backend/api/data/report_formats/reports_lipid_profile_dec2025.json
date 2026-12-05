@@ -1,0 +1,98 @@
+[
+  {
+    "test_name": "Lipid Profile",
+    "match_names": [
+      "Lipid Profile",
+      "LIPID PROFILE",
+      "Lipid profile"
+    ],
+    "sample_type": "SERUM",
+    "parameters": [
+      {
+        "parameter_name": "Total Cholesterol",
+        "unit": "mg/dl",
+        "method": "CHOD-PAP",
+        "reference_range_male": "0 - 200",
+        "reference_range_female": "0 - 200",
+        "reference_range_display": "0 - 200\nBorderline high - 200-239\nHigh: > 239",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Triglycerides",
+        "unit": "mg/dL",
+        "method": "GPO",
+        "reference_range_male": "0 - 160",
+        "reference_range_female": "0 - 160",
+        "reference_range_display": "0 - 160\nBorderline high - 161-199\nHigh: 200-499\nVery high - > 499",
+        "sample_value": "",
+        "sort_order": 2
+      },
+      {
+        "parameter_name": "HDL-Cholesterol",
+        "unit": "mg/dl",
+        "method": "Selective Inhibition",
+        "reference_range_male": "35.3 - 79.5",
+        "reference_range_female": "35.3 - 79.5",
+        "reference_range_display": "35.3 - 79.5",
+        "sample_value": "",
+        "sort_order": 3
+      },
+      {
+        "parameter_name": "LDL- Cholesterol",
+        "unit": "mg/dl",
+        "method": "CALCULATED",
+        "reference_range_male": "60 - 130",
+        "reference_range_female": "60 - 130",
+        "reference_range_display": "60 - 130\nBorderline High: 130-159\nHigh: > 160",
+        "sample_value": "",
+        "sort_order": 4
+      },
+      {
+        "parameter_name": "Cholesterol/HDL",
+        "unit": "Ratio",
+        "method": "CALCULATED",
+        "reference_range_male": "3 - 5",
+        "reference_range_female": "3 - 5",
+        "reference_range_display": "3 - 5",
+        "sample_value": "",
+        "sort_order": 5
+      },
+      {
+        "parameter_name": "VLDL Cholesterol",
+        "unit": "mg/dl",
+        "method": "CALCULATED",
+        "reference_range_male": "6 - 40",
+        "reference_range_female": "6 - 40",
+        "reference_range_display": "6 - 40",
+        "sample_value": "",
+        "sort_order": 6
+      },
+      {
+        "parameter_name": "Non HDL Cholesterol",
+        "unit": "mg/dl",
+        "method": "CALCULATED",
+        "reference_range_male": "Normal: < 160",
+        "reference_range_female": "Normal: < 160",
+        "reference_range_display": "Normal: < 160",
+        "sample_value": "",
+        "sort_order": 7
+      },
+      {
+        "parameter_name": "LDL / HDL",
+        "unit": "Ratio",
+        "method": "CALCULATED",
+        "reference_range_male": "1.5 - 3.5",
+        "reference_range_female": "1.5 - 3.5",
+        "reference_range_display": "1.5 - 3.5",
+        "sample_value": "",
+        "sort_order": 8
+      }
+    ],
+    "report_extra_sections": {
+      "_report_layout": "panel"
+    },
+    "clinical_significance": "Lipid profiles should be measured as part of global risk assessment, with frequency determined by age, sex, and cardiovascular risk factors. Lipid profile components—triglycerides, total cholesterol, HDL, and LDL—are modifiable factors influenced by obesity. Studies suggest obesity-related dyslipidemia (low HDL, high LDL, total cholesterol, and triglycerides) may increase prostate cancer risk and correlate with higher tumor grades, with abnormal HDL levels strongly predicting high-risk disease.",
+    "report_comments": "~~End of report~~"
+  }
+]

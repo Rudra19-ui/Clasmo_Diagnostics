@@ -5292,46 +5292,50 @@
     "test_name": "THYROID PROFILE -3 (T3 T4 TSH)",
     "match_names": [
       "THYROID PROFILE -3 (T3 T4 TSH)",
-      "Thyroid Profile -3 (T3 T4 Tsh)"
+      "Thyroid Profile -3 (T3 T4 Tsh)",
+      "THYROID PROFILE-3 (T3 T4 TSH)"
     ],
-    "sample_type": "Serum",
+    "sample_type": "SERUM",
     "parameters": [
       {
         "parameter_name": "TOTAL TRIIODOTHYRONINE (T3)",
-        "unit": "ng/mL",
+        "unit": "ng/ml",
         "method": "CLIA",
-        "reference_range_male": "0.60 - 1.81",
-        "reference_range_female": "",
+        "reference_range_male": "0.6 - 1.81",
+        "reference_range_female": "0.6 - 1.81",
         "reference_range_child": "",
-        "sample_value": "1.05",
+        "reference_range_display": "0.6 - 1.81",
+        "sample_value": "",
         "sort_order": 1
       },
       {
         "parameter_name": "TOTAL THYROXINE (T4)",
-        "unit": "µg/dl",
+        "unit": "μg/dl",
         "method": "CLIA",
         "reference_range_male": "4.5 - 10.9",
-        "reference_range_female": "",
+        "reference_range_female": "4.5 - 10.9",
         "reference_range_child": "",
-        "sample_value": "5.3",
+        "reference_range_display": "4.5 - 10.9",
+        "sample_value": "",
         "sort_order": 2
       },
       {
         "parameter_name": "THYROID STIMULATING HORMONE (TSH)",
         "unit": "mIU/ml",
         "method": "CLIA",
-        "reference_range_male": "0.35 - 5.50",
-        "reference_range_female": "",
+        "reference_range_male": "0.35 - 5.5",
+        "reference_range_female": "0.35 - 5.5",
         "reference_range_child": "",
-        "sample_value": "4.49",
+        "reference_range_display": "0.35 - 5.5",
+        "sample_value": "",
         "sort_order": 3
       }
     ],
     "report_extra_sections": {
-      "Reference Range": "Thyroid hormone status during pregnancy: Pregnancy T3 T4 TSH 1st Trimester 0.70-1.80 6-16.5 0.37 - 3.6 2nd & 3rd Trimester 0.80-2.00 6-18.5 0.38 - 4.04",
-      "REFERENCE": "0-5 days: 0.7-15.2 6 days-2 months: 0.7-11.0 3-11 months: 0.7-8.4 1-5 years: 0.7-6.0 6-10 years: 0.6-4.8",
-      "INTERPRETATION": "1. Patients having low T3 and T4 levels but high TSH levels suffer from primary hypothyroidism, cretinism, juvenile myxedema or autoimmune disorders. 2. Patients having high T3 and T4 levels but low TSH levels suffer from Grave's disease, toxic adenoma or sub-acute thyroiditis. 3. Patients having either low or normal T3 and T4 levels but low TSH values suffer from iodine deficiency or secondary hypothyroidism. 4. Patients having high T3 and T4 levels but normal TSH levels may suffer from toxic multinodular goiter. This condition is mostly a symptomatic and may cause transient hyperthyroidism but no persistent symptoms. 5. Patients with high or normal T3 and T4 levels and low or normal TSH levels suffer either from T3 toxicosis or T4 toxicosis respectively. 6. In patients with non thyroidal illness abnormal test results are not necessarily indicative of thyroidism but may be due to adaptation to thecatabolic state and may revert to normal when the patient recovers. 7. There are many drugs for eg. Glucocorticoids, Dopamine, Lithium, Iodides, Oral radiographic dyes, etc. which may affect the thyroid function tests. 8. Generally when total T3 and total T4 results are indecisive then Free T3 and Free T4 tests are recommended for further confirmation along with TSH levels. Please correlate with clinical conditions"
-    }
+      "_report_layout": "panel"
+    },
+    "clinical_significance": "1. Patients with low T3 and T4 but high TSH suffer from primary hypothyroidism, cretinism, juvenile myxedema, or autoimmune disorders.\n2. Patients with high T3 and T4 but low TSH suffer from Grave's disease, toxic adenoma, or sub-acute thyroiditis.\n3. Patients with low/normal T3 and T4 but low TSH may have iodine deficiency or secondary hypothyroidism.\n4. Patients with high T3 and T4 but normal TSH may have toxic multinodular goiter, often asymptomatic with transient hyperthyroidism.\n5. Patients with high/normal T3 and T4 and low/normal TSH may suffer from T3 or T4 toxicosis.\n6. Abnormal test results in non-thyroidal illness may indicate adaptation to a catabolic state and normalize upon recovery.\n7. Drugs like glucocorticoids, dopamine, lithium, iodides, or oral radiographic dyes may affect thyroid function tests.\n8. Free T3 and Free T4 tests are recommended when total T3 and T4 results are inconclusive, along with TSH levels.",
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Troponin - I, Qualitative",
@@ -6420,40 +6424,44 @@
         "parameter_name": "BILIRUBIN - TOTAL",
         "unit": "mg/dl",
         "method": "DIAZO",
-        "reference_range_male": "0 - 1.20",
-        "reference_range_female": "",
+        "reference_range_male": "0 - 1.2",
+        "reference_range_female": "0 - 1.2",
         "reference_range_child": "",
-        "sample_value": "1.56",
+        "reference_range_display": "0 - 1.2",
+        "sample_value": "",
         "sort_order": 1
       },
       {
         "parameter_name": "BILIRUBIN -DIRECT",
         "unit": "mg/dl",
         "method": "DIAZO",
-        "reference_range_male": "0 - 0.40",
-        "reference_range_female": "",
+        "reference_range_male": "0 - 0.4",
+        "reference_range_female": "0 - 0.4",
         "reference_range_child": "",
-        "sample_value": "0.12",
+        "reference_range_display": "0 - 0.4",
+        "sample_value": "",
         "sort_order": 2
       },
       {
         "parameter_name": "BILIRUBIN (INDIRECT)",
         "unit": "mg/dl",
         "method": "CALCULATED",
-        "reference_range_male": "0 - 0.80",
-        "reference_range_female": "",
+        "reference_range_male": "0 - 0.8",
+        "reference_range_female": "0 - 0.8",
         "reference_range_child": "",
-        "sample_value": "1.44",
+        "reference_range_display": "0 - 0.8",
+        "sample_value": "",
         "sort_order": 3
       },
       {
-        "parameter_name": "ASPARTATE AMINOTRANSFERASE (SGOT )",
+        "parameter_name": "ASPARTATE AMINOTRANSFERASE (SGOT)",
         "unit": "U/L",
         "method": "IFCC without P5P",
         "reference_range_male": "0 - 35.0",
-        "reference_range_female": "",
+        "reference_range_female": "0 - 35.0",
         "reference_range_child": "",
-        "sample_value": "27.46",
+        "reference_range_display": "0 - 35.0",
+        "sample_value": "",
         "sort_order": 4
       },
       {
@@ -6461,39 +6469,43 @@
         "unit": "U/L",
         "method": "IFCC without P5P",
         "reference_range_male": "0 - 45.0",
-        "reference_range_female": "",
+        "reference_range_female": "0 - 45.0",
         "reference_range_child": "",
-        "sample_value": "30.41",
+        "reference_range_display": "0 - 45.0",
+        "sample_value": "",
         "sort_order": 5
       },
       {
         "parameter_name": "ALKALINE PHOSPHATASE",
         "unit": "U/L",
         "method": "PMP-AMP",
-        "reference_range_male": "53.0 - 128.0",
-        "reference_range_female": "",
+        "reference_range_male": "53 - 128",
+        "reference_range_female": "53 - 128",
         "reference_range_child": "",
-        "sample_value": "54.20",
+        "reference_range_display": "53 - 128",
+        "sample_value": "",
         "sort_order": 6
       },
       {
         "parameter_name": "TOTAL-PROTEIN",
-        "unit": "g/dL",
+        "unit": "g/dl",
         "method": "Biruet",
-        "reference_range_male": "6.0 - 8.30",
-        "reference_range_female": "",
+        "reference_range_male": "6.4 - 8.3",
+        "reference_range_female": "6.4 - 8.3",
         "reference_range_child": "",
-        "sample_value": "6.90",
+        "reference_range_display": "6.4 - 8.3",
+        "sample_value": "",
         "sort_order": 7
       },
       {
         "parameter_name": "ALBUMIN - SERUM",
         "unit": "gm/dl",
         "method": "BCG",
-        "reference_range_male": "3.5 - 5.2",
-        "reference_range_female": "",
+        "reference_range_male": "3.2 - 5.2",
+        "reference_range_female": "3.2 - 5.2",
         "reference_range_child": "",
-        "sample_value": "4.5",
+        "reference_range_display": "3.2 - 5.2",
+        "sample_value": "",
         "sort_order": 8
       },
       {
@@ -6501,35 +6513,40 @@
         "unit": "gm/dL",
         "method": "CALCULATED",
         "reference_range_male": "2.5 - 3.4",
-        "reference_range_female": "",
+        "reference_range_female": "2.5 - 3.4",
         "reference_range_child": "",
-        "sample_value": "2.4",
+        "reference_range_display": "2.5 - 3.4",
+        "sample_value": "",
         "sort_order": 9
       },
       {
         "parameter_name": "ALB/GLOBULIN RATIO",
         "unit": "Ratio",
         "method": "CALCULATED",
-        "reference_range_male": "0.9 - 2.0",
-        "reference_range_female": "",
+        "reference_range_male": "0.9 - 2",
+        "reference_range_female": "0.9 - 2",
         "reference_range_child": "",
-        "sample_value": "1.88",
+        "reference_range_display": "0.9 - 2",
+        "sample_value": "",
         "sort_order": 10
       },
       {
         "parameter_name": "Gamma GT",
         "unit": "U/L",
         "method": "Glupa-c",
-        "reference_range_male": "0 - 55.0",
-        "reference_range_female": "",
+        "reference_range_male": "0 - 55",
+        "reference_range_female": "0 - 55",
         "reference_range_child": "",
-        "sample_value": "42.37",
+        "reference_range_display": "0 - 55",
+        "sample_value": "",
         "sort_order": 11
       }
     ],
     "report_extra_sections": {
-      "INTERPRETATION": "Liver function tests (also known as a liver panel) are blood tests that measure different enzymes, proteins, and other substances made by the liver. These tests check the overall health of your liver. Liver function tests are most often used to: Help diagnose liver diseases, such as hepatitis Monitor treatment of liver disease. These tests can show how well the treatment is working. Check how badly a liver has been damaged or scarred by disease, such as cirrhosis Monitor side effects of certain medicines Please correlate with clinical conditions."
-    }
+      "_report_layout": "panel"
+    },
+    "clinical_significance": "Liver function tests (LFTs), or liver panels, measure enzymes, proteins, and other substances in the blood to assess liver health. These tests help evaluate the overall functionality of the liver.",
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Liver-Kidney Microsome (Lkm) -1 Antibody",

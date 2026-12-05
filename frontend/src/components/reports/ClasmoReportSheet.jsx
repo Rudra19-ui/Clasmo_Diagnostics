@@ -30,10 +30,27 @@ function rowIsQualitative(row) {
   return fields.every((value) => !(value || '').trim());
 }
 
+/** Panel reports (e.g. GFR) — letterhead + single title bar + full results table. */
+export function usePanelTableLayout(title, reportExtraSections) {
+  const layout = reportExtraSections?._report_layout || reportExtraSections?.report_layout;
+  if (layout === 'panel') return true;
+  const label = String(title || '');
+  if (/\bgfr\b/i.test(label) && /glomerular\s+filtration/i.test(label)) return true;
+  if (/liver\s+function\s+test/i.test(label)) return true;
+  if (/thyroid\s+profile\s*-?\s*3/i.test(label)) return true;
+  if (/^lipid\s+profile$/i.test(label.trim())) return true;
+  if (/testosterone\s*-\s*total/i.test(label)) return true;
+  return false;
+}
+
+export function isThyroidProfile3(title = '') {
+  return /thyroid\s+profile\s*-?\s*3/i.test(String(title || ''));
+}
+
 /** Qualitative panels (e.g. SPUTUM AFB) — official letterhead + TEST DESCRIPTION / RESULT table. */
 export function useQualitativeLetterheadTable(title, rows, reportExtraSections) {
   const layout = reportExtraSections?._report_layout || reportExtraSections?.report_layout;
-  if (layout === 'narrative' || layout === 'table') return false;
+  if (layout === 'narrative' || layout === 'table' || layout === 'panel') return false;
   if (/\bfnac\b|fine needle aspiration/i.test(title || '')) return false;
   if (!rows?.length) return false;
   return rows.every((row) => rowIsQualitative(row));
@@ -169,7 +186,8 @@ function isSpuriousParameterRow(row) {
 }
 
 function isReferenceRangeSectionKey(key = '') {
-  return /^reference\s*range$/i.test(String(key).trim());
+  const raw = String(key).trim();
+  return /^reference\s*range$/i.test(raw) || /^reference$/i.test(raw);
 }
 
 function referenceRangeExtraText(reportExtraSections) {
@@ -208,6 +226,11 @@ function normalizeReferenceLines(text) {
       .replace(/\s*(Adults)/gi, '\n$1')
       .replace(/\s*(·\s*Males)/gi, '\n$1')
       .replace(/\s*(·\s*Females)/gi, '\n$1');
+  }
+  if (!body.includes('\n') && /Mild Decrease|Moderate to Severe Decrease/i.test(body)) {
+    body = body
+      .replace(/\s*(\>=\s*\d+\s*:)/gi, '\n$1')
+      .replace(/\s*(\d+\s*-\s*\d+\s*:)/gi, '\n$1');
   }
   if (!body.includes('\n') && /Menstruation period|Pregnancy/i.test(body)) {
     body = body
@@ -427,6 +450,62 @@ function ReferenceRangeTables({ rows, rangeHeading = 'RANGE', category = null })
   );
 }
 
+function ThyroidProfile3ReferenceTables() {
+  return (
+    <div className="clasmo-report-ref-blocks clasmo-report-thyroid-refs">
+      <div className="clasmo-report-thyroid-ref-panel">
+        <p className="clasmo-report-thyroid-ref-title">
+          <strong>Thyroid hormone status during pregnancy:</strong>
+        </p>
+        <table className="clasmo-report-dual-ref clasmo-report-dual-ref--half">
+          <thead>
+            <tr>
+              <th>Pregnancy</th>
+              <th>T3</th>
+              <th>T4</th>
+              <th>TSH</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1st Trimester</td>
+              <td>0.70-1.80</td>
+              <td>6-16.5</td>
+              <td>0.37 - 3.6</td>
+            </tr>
+            <tr>
+              <td>2nd &amp; 3rd Trimester</td>
+              <td>0.80-2.00</td>
+              <td>6-18.5</td>
+              <td>0.38 - 4.04</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div className="clasmo-report-thyroid-ref-panel">
+        <p className="clasmo-report-thyroid-ref-title">
+          <strong>Reference ranges by Age</strong>
+        </p>
+        <table className="clasmo-report-dual-ref clasmo-report-dual-ref--half">
+          <thead>
+            <tr>
+              <th>Age</th>
+              <th>Reference Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0-5 days</td><td>0.7-15.2</td></tr>
+            <tr><td>6 days-2 months</td><td>0.7-11.0</td></tr>
+            <tr><td>3-11 months</td><td>0.7-8.4</td></tr>
+            <tr><td>1-5 years</td><td>0.7-6.0</td></tr>
+            <tr><td>6-10 years</td><td>0.6-4.8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 function OhReferenceTables() {
   return (
     <div className="clasmo-report-ref-blocks">
@@ -494,6 +573,7 @@ export default function ClasmoReportSheet({
 }) {
   const displayTitle = formatReportTitle(title);
   const isOh = isOhProgesteroneTest(displayTitle);
+  const isThyroidProfile3Report = isThyroidProfile3(displayTitle);
   const rawSample = Array.isArray(sampleType) ? sampleType.join(', ') : (sampleType || '');
   const sampleLabel = (rawSample && rawSample !== 'General')
     ? rawSample
@@ -518,7 +598,9 @@ export default function ClasmoReportSheet({
 
   const clinicalCustom = (clinicalSignificance || '').trim();
   const clinicalParas = clinicalCustom
-    ? clinicalCustom.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    ? (isThyroidProfile3Report
+      ? clinicalCustom.split(/\n/).map((p) => p.trim()).filter(Boolean)
+      : clinicalCustom.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean))
     : (isOh ? OH_CLINICAL_PARAS : []);
 
   const preparedRows = rows.filter((row) => {
@@ -547,7 +629,14 @@ export default function ClasmoReportSheet({
     ));
 
   const referenceDetailText = detailedReferenceBlockText(sheetRows, reportExtraSections);
+  const referenceExtraPlain = (() => {
+    const extra = referenceRangeExtraText(reportExtraSections);
+    if (!extra || extra === referenceDetailText) return '';
+    if (referenceDetailText) return '';
+    return extra;
+  })();
 
+  const isPanelTable = !isOh && usePanelTableLayout(displayTitle, reportExtraSections);
   const isQualitativeTable = !isOh && useQualitativeLetterheadTable(
     displayTitle,
     sheetRows,
@@ -622,7 +711,11 @@ export default function ClasmoReportSheet({
           </div>
         </div>
 
-        {!isNarrative && !isQualitativeTable ? (
+        {!isNarrative && !isQualitativeTable && isPanelTable ? (
+          <h3 className="clasmo-report-test-title">{displayTitle}</h3>
+        ) : null}
+
+        {!isNarrative && !isQualitativeTable && !isPanelTable ? (
           <>
             <h3 className="clasmo-report-test-title">{displayTitle}</h3>
             <div className="clasmo-report-result-bar">TEST RESULT</div>
@@ -753,7 +846,9 @@ export default function ClasmoReportSheet({
           </table>
         ) : null}
 
-        {isOh ? <OhReferenceTables /> : (
+        {isOh ? <OhReferenceTables /> : null}
+        {!isOh && isThyroidProfile3Report ? <ThyroidProfile3ReferenceTables /> : null}
+        {!isOh && !isThyroidProfile3Report && (
           !isQualitativeTable && !showReferenceColumn && (
             <ReferenceRangeTables
               rows={sheetRows}
@@ -763,8 +858,8 @@ export default function ClasmoReportSheet({
           )
         )}
 
-        {!isOh && referenceDetailText ? (
-          <ReferenceRangeDetailBlock text={referenceDetailText} />
+        {!isOh && !isThyroidProfile3Report && (referenceDetailText || referenceExtraPlain) ? (
+          <ReferenceRangeDetailBlock text={referenceDetailText || referenceExtraPlain} />
         ) : null}
 
         {reportNote ? (
@@ -788,7 +883,16 @@ export default function ClasmoReportSheet({
           </div>
         ))}
 
-        {clinicalParas.length > 0 ? (
+        {clinicalParas.length > 0 && isThyroidProfile3Report ? (
+          <div className="clasmo-report-clinical clasmo-report-thyroid-notes">
+            <ul className="clasmo-report-thyroid-note-list">
+              {clinicalParas.map((para) => (
+                <li key={para.slice(0, 48)}>{para}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        {clinicalParas.length > 0 && !isThyroidProfile3Report ? (
           <div className="clasmo-report-clinical">
             <h4>Clinical significance :</h4>
             {clinicalParas.map((para) => (

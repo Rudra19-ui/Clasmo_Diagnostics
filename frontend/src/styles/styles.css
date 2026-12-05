@@ -8778,6 +8778,15 @@ input, select, textarea, button {
   line-height: 1.5;
 }
 
+.clasmo-report-testosterone-notes {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.clasmo-report-testosterone-notes p {
+  text-align: left;
+}
+
 .clasmo-report-thyroid-note-list {
   margin: 0;
   padding-left: 1.15em;

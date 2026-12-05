@@ -55,6 +55,60 @@ export function isGlycatedHbA1cReport(title = '') {
   return false;
 }
 
+export function isTestosteroneTotalReport(title = '') {
+  return /testosterone\s*-\s*total/i.test(String(title || '').trim());
+}
+
+function TestosteroneClinicalNotes({ text = '' }) {
+  const lines = String(text || '').split('\n').map((line) => line.trim()).filter(Boolean);
+  if (!lines.length) return null;
+
+  const blocks = [];
+  let bulletRun = [];
+  const flushBullets = () => {
+    if (!bulletRun.length) return;
+    blocks.push({ type: 'ul', lines: [...bulletRun] });
+    bulletRun = [];
+  };
+
+  lines.forEach((line) => {
+    if (/^-/.test(line)) {
+      bulletRun.push(line.replace(/^-\s*/, ''));
+      return;
+    }
+    flushBullets();
+    if (/^in .+ patients:$/i.test(line)) {
+      blocks.push({ type: 'heading', line });
+      return;
+    }
+    blocks.push({ type: 'p', line });
+  });
+  flushBullets();
+
+  return (
+    <div className="clasmo-report-clinical clasmo-report-testosterone-notes">
+      <h4>Clinical significance :</h4>
+      {blocks.map((block) => {
+        if (block.type === 'heading') {
+          return <p key={block.line}><strong>{block.line}</strong></p>;
+        }
+        if (block.type === 'ul') {
+          return (
+            <ul key={block.lines[0]} className="clasmo-report-thyroid-note-list">
+              {block.lines.map((item) => (
+                <li key={item.slice(0, 48)}>{item}</li>
+              ))}
+            </ul>
+          );
+        }
+        return (
+          <p key={block.line.slice(0, 48)} style={{ whiteSpace: 'pre-wrap' }}>{block.line}</p>
+        );
+      })}
+    </div>
+  );
+}
+
 const HBA1C_ADA_LINES = [
   'Below 5.7% : Normal',
   '5.7% - 6.4% : Prediabetic',
@@ -663,6 +717,7 @@ export default function ClasmoReportSheet({
   const isOh = isOhProgesteroneTest(displayTitle);
   const isThyroidProfile3Report = isThyroidProfile3(displayTitle);
   const isHbA1cReport = isGlycatedHbA1cReport(displayTitle);
+  const isTestosteroneTotal = isTestosteroneTotalReport(displayTitle);
   const rawSample = Array.isArray(sampleType) ? sampleType.join(', ') : (sampleType || '');
   const sampleLabel = (rawSample && rawSample !== 'General')
     ? rawSample
@@ -984,7 +1039,10 @@ export default function ClasmoReportSheet({
             </ul>
           </div>
         ) : null}
-        {clinicalParas.length > 0 && !isThyroidProfile3Report ? (
+        {clinicalCustom && isTestosteroneTotal ? (
+          <TestosteroneClinicalNotes text={clinicalCustom} />
+        ) : null}
+        {clinicalParas.length > 0 && !isThyroidProfile3Report && !isTestosteroneTotal ? (
           <div className="clasmo-report-clinical">
             <h4>Clinical significance :</h4>
             {clinicalParas.map((para) => (

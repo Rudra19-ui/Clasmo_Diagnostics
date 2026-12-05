@@ -8970,6 +8970,34 @@ input, select, textarea, button {
   margin-bottom: 0;
 }
 
+.clasmo-report-hba1c-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+.clasmo-report-hba1c-dual-col {
+  padding: 10px 12px;
+}
+
+.clasmo-report-hba1c-dual-col--bordered {
+  border-left: 1px solid #d5e4f2;
+}
+
+.clasmo-report-hba1c-dual-col h4 {
+  text-align: center;
+}
+
+.clasmo-report-hba1c-line {
+  margin: 0 0 6px !important;
+  text-align: left !important;
+}
+
+.clasmo-report-hba1c-line:last-child {
+  margin-bottom: 0 !important;
+}
+
 /* Legacy text footer (unused when image footer is present) */
 .clasmo-report-footer-band {
   display: none;

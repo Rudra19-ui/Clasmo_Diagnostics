@@ -463,17 +463,30 @@
         "unit": "%",
         "method": "Fully Automated H.P.L.C.",
         "reference_range_male": "0 - 6.5",
+        "reference_range_female": "0 - 6.5",
+        "reference_range_child": "",
+        "reference_range_display": "0 - 6.5",
+        "sample_value": "",
+        "sort_order": 1
+      },
+      {
+        "parameter_name": "Estimated Average Glucose",
+        "unit": "",
+        "method": "CALCULATED",
+        "reference_range_male": "",
         "reference_range_female": "",
         "reference_range_child": "",
-        "sample_value": "5.4",
-        "sort_order": 1
+        "sample_value": "",
+        "sort_order": 2
       }
     ],
-    "clinical_significance": "Hemoglobin A1c (HbA1c) is a result of the nonenzymatic attachment of a hexose molecule to the N-terminal amino acid of the hemoglobin molecule. The attachment of the hexose molecule occurs continually over the entire life span of the erythrocyte and is dependent on blood glucose concentration and the duration of exposure of the erythrocyte to blood glucose. Therefore, the HbA1c level reflects the mean glucose concentration over the previous period (approximately 8-12 weeks, depending on the individual) and provides a much better indication of long-term glycemic control than blood and urinary glucose determinations. Diabetic patients with very high blood concentrations of glucose have from 2 to 3 times more HbA1c than normal individuals. Please correlate with clinical conditions",
+    "clinical_significance": "HbA1c is what's known as glycated haemoglobin. This is something that's made when the glucose (sugar) in your body sticks to your red blood cells. Your body can't use the sugar properly, so more of it sticks to your blood cells and builds up in your blood. Red blood cells are active for around 2-3 months, which is why the reading is taken quarterly.\nA high HbA1c means you have too much sugar in your blood. This means you're more likely to develop serious problems with your eyes and feet. Knowing your HbA1c level will help you reduce your risk of devastating complications. This means getting your HbA1c checked regularly. It's a vital check, and you're entitled to get this test at least once a year. But if your HbA1c is high or needs more attention, it'll be done every three to six months.",
     "report_extra_sections": {
-      "Reference Range": "As per ADA Guidelines 90 - 120 mg/dl : Good Control 121 - 150 mg/dl : Fair Control 151 - 180 mg/dl : Unsatisfactory Control > 180 mg/dl : Poor Control",
-      "Guidance For Known Diabetics": "Below 5.7% : Normal 5.7% - 6.4% : Prediabetic >=6.5% : Diabetic Below 6.5% : Good Control 6.5% - 7% : Fair Control 7.0% - 8% : Unsatisfactory Control >8% : Poor Control Estimated Average Glucose : Method: CALCULATED 108.28 mg/dl . - ."
-    }
+      "Reference Range: As per ADA Guidelines": "Below 5.7% : Normal\n5.7% - 6.4% : Prediabetic\n>=6.5% : Diabetic",
+      "Guidance For Known Diabetics": "Below 6.5% : Good Control\n6.5% - 7% : Fair Control\n7.0% - 8% : Unsatisfactory Control\n>8% : Poor Control",
+      "Average glucose (mg/dl)": "90 - 120 mg/dl : Good Control\n121 - 150 mg/dl : Fair Control\n151 - 180 mg/dl : Unsatisfactory Control\n> 180 mg/dl : Poor Control"
+    },
+    "report_comments": "~~End of report~~"
   },
   {
     "test_name": "Glucose F (Blood Sugar Fasting)",

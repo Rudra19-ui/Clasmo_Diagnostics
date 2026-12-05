@@ -1149,6 +1149,7 @@ def import_report_details(
         report_note = (row.get('report_note') or '').strip()
         report_comments = (row.get('report_comments') or '').strip()
         clinical_significance = (row.get('clinical_significance') or '').strip()
+        extra_provided = 'report_extra_sections' in row
         extra = row.get('report_extra_sections') or {}
         if not isinstance(extra, dict):
             extra = {}
@@ -1186,7 +1187,7 @@ def import_report_details(
                     if clinical_significance and clinical_significance != (test.clinical_significance or ''):
                         test.clinical_significance = clinical_significance
                         dirty.append('clinical_significance')
-                    if extra and extra != (test.report_extra_sections or {}):
+                    if extra_provided and extra != (test.report_extra_sections or {}):
                         test.report_extra_sections = extra
                         dirty.append('report_extra_sections')
                     if dirty:

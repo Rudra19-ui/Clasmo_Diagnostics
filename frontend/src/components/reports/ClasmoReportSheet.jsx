@@ -47,6 +47,94 @@ export function isThyroidProfile3(title = '') {
   return /thyroid\s+profile\s*-?\s*3/i.test(String(title || ''));
 }
 
+/** Glycated HbA1c letterhead (dual guidance tables + average glucose box). */
+export function isGlycatedHbA1cReport(title = '') {
+  const label = String(title || '').trim();
+  if (/glycated\s+haemoglobin|glycated\s+hemoglobin/i.test(label)) return true;
+  if (/^hba1c\s+with\s+graph$/i.test(label)) return true;
+  return false;
+}
+
+const HBA1C_ADA_LINES = [
+  'Below 5.7% : Normal',
+  '5.7% - 6.4% : Prediabetic',
+  '>=6.5% : Diabetic',
+];
+
+const HBA1C_DIABETIC_GUIDANCE_LINES = [
+  'Below 6.5% : Good Control',
+  '6.5% - 7% : Fair Control',
+  '7.0% - 8% : Unsatisfactory Control',
+  '>8% : Poor Control',
+];
+
+const HBA1C_AVERAGE_GLUCOSE_LINES = [
+  '90 - 120 mg/dl : Good Control',
+  '121 - 150 mg/dl : Fair Control',
+  '151 - 180 mg/dl : Unsatisfactory Control',
+  '> 180 mg/dl : Poor Control',
+];
+
+function isHbA1cGuidanceSectionKey(key = '') {
+  const raw = String(key).trim();
+  return /^reference range:\s*as per ada/i.test(raw)
+    || /^guidance for known diabetics/i.test(raw)
+    || /^average glucose/i.test(raw);
+}
+
+function hba1cSectionLines(reportExtraSections, heading, fallback) {
+  if (!reportExtraSections || typeof reportExtraSections !== 'object') return fallback;
+  const entry = Object.entries(reportExtraSections).find(
+    ([key]) => String(key).trim().toLowerCase() === heading.toLowerCase(),
+  );
+  const body = entry ? String(entry[1] || '').trim() : '';
+  if (!body) return fallback;
+  return body.split(/\n/).map((line) => line.trim()).filter(Boolean);
+}
+
+function HbA1cGuidanceSections({ reportExtraSections }) {
+  const adaLines = hba1cSectionLines(
+    reportExtraSections,
+    'Reference Range: As per ADA Guidelines',
+    HBA1C_ADA_LINES,
+  );
+  const guidanceLines = hba1cSectionLines(
+    reportExtraSections,
+    'Guidance For Known Diabetics',
+    HBA1C_DIABETIC_GUIDANCE_LINES,
+  );
+  const averageGlucoseLines = hba1cSectionLines(
+    reportExtraSections,
+    'Average glucose (mg/dl)',
+    HBA1C_AVERAGE_GLUCOSE_LINES,
+  );
+
+  return (
+    <>
+      <div className="clasmo-report-clinical clasmo-report-hba1c-dual">
+        <div className="clasmo-report-hba1c-dual-col">
+          <h4>Reference Range: As per ADA Guidelines</h4>
+          {adaLines.map((line) => (
+            <p key={line} className="clasmo-report-hba1c-line">{line}</p>
+          ))}
+        </div>
+        <div className="clasmo-report-hba1c-dual-col clasmo-report-hba1c-dual-col--bordered">
+          <h4>Guidance For Known Diabetics</h4>
+          {guidanceLines.map((line) => (
+            <p key={line} className="clasmo-report-hba1c-line">{line}</p>
+          ))}
+        </div>
+      </div>
+      <div className="clasmo-report-clinical">
+        <h4>Average glucose (mg/dl)</h4>
+        {averageGlucoseLines.map((line) => (
+          <p key={line} className="clasmo-report-hba1c-line">{line}</p>
+        ))}
+      </div>
+    </>
+  );
+}
+
 /** Qualitative panels (e.g. SPUTUM AFB) — official letterhead + TEST DESCRIPTION / RESULT table. */
 export function useQualitativeLetterheadTable(title, rows, reportExtraSections) {
   const layout = reportExtraSections?._report_layout || reportExtraSections?.report_layout;
@@ -574,6 +662,7 @@ export default function ClasmoReportSheet({
   const displayTitle = formatReportTitle(title);
   const isOh = isOhProgesteroneTest(displayTitle);
   const isThyroidProfile3Report = isThyroidProfile3(displayTitle);
+  const isHbA1cReport = isGlycatedHbA1cReport(displayTitle);
   const rawSample = Array.isArray(sampleType) ? sampleType.join(', ') : (sampleType || '');
   const sampleLabel = (rawSample && rawSample !== 'General')
     ? rawSample
@@ -591,6 +680,7 @@ export default function ClasmoReportSheet({
     ? Object.entries(reportExtraSections).filter(
       ([heading, text]) => !String(heading).startsWith('_')
         && !isReferenceRangeSectionKey(heading)
+        && !(isHbA1cReport && isHbA1cGuidanceSectionKey(heading))
         && !(interpretationGradingRows && isInterpretationSectionKey(heading))
         && String(text || '').trim(),
     )
@@ -858,9 +948,11 @@ export default function ClasmoReportSheet({
           )
         )}
 
-        {!isOh && !isThyroidProfile3Report && (referenceDetailText || referenceExtraPlain) ? (
+        {!isOh && !isThyroidProfile3Report && !isHbA1cReport && (referenceDetailText || referenceExtraPlain) ? (
           <ReferenceRangeDetailBlock text={referenceDetailText || referenceExtraPlain} />
         ) : null}
+
+        {isHbA1cReport ? <HbA1cGuidanceSections reportExtraSections={reportExtraSections} /> : null}
 
         {reportNote ? (
           <div className="clasmo-report-clinical">

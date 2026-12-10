@@ -956,7 +956,7 @@ export default function ClasmoReportSheet({
                 return (
                   <tr key={key}>
                     <td>
-                      <span className="clasmo-report-param-name">{row.parameter_name}</span>
+                      <strong className="clasmo-report-param-name">{row.parameter_name}</strong>
                     </td>
                     <td className="clasmo-report-result-cell">
                       {resultDisplay(row, editable, values, onValueChange, {
@@ -1009,7 +1009,7 @@ export default function ClasmoReportSheet({
                 return (
                   <tr key={key}>
                     <td>
-                      <span className="clasmo-report-param-name">{row.parameter_name}</span>
+                      <strong className="clasmo-report-param-name">{row.parameter_name}</strong>
                       {row.method ? <div className="clasmo-report-method">Method: {row.method}</div> : null}
                     </td>
                     <td className="clasmo-report-result-cell">
@@ -1189,6 +1189,9 @@ function cloneReportSheet(sheet) {
     const src = img.getAttribute('src');
     if (src) img.setAttribute('src', new URL(src, window.location.href).href);
   });
+  applyReportTitleBarStyles(clone);
+  applyReportTableHeaderStyles(clone);
+  applyReportParameterNameStyles(clone);
   return clone;
 }
 
@@ -1212,6 +1215,31 @@ async function collectClasmoReportSheetClones({ inlineImages = false } = {}) {
     clones.push(clone.outerHTML);
   }
   return clones;
+}
+
+const CLASMO_REPORT_TITLE_BAR_BG = '#d6eef7';
+const CLASMO_REPORT_TITLE_BAR_BORDER = '#9ebed0';
+
+function applyReportTitleBarStyles(root) {
+  root.querySelectorAll('.clasmo-report-test-title').forEach((node) => {
+    node.style.background = CLASMO_REPORT_TITLE_BAR_BG;
+    node.style.border = `1px solid ${CLASMO_REPORT_TITLE_BAR_BORDER}`;
+    node.style.webkitPrintColorAdjust = 'exact';
+    node.style.printColorAdjust = 'exact';
+  });
+}
+
+function applyReportTableHeaderStyles(root) {
+  root.querySelectorAll('.clasmo-report-table th').forEach((node) => {
+    node.style.fontWeight = '800';
+  });
+}
+
+function applyReportParameterNameStyles(root) {
+  root.querySelectorAll('.clasmo-report-param-name').forEach((node) => {
+    node.style.fontWeight = '800';
+    node.style.color = '#000';
+  });
 }
 
 const CLASMO_REPORT_PRINT_CSS = `
@@ -1341,10 +1369,15 @@ const CLASMO_REPORT_PRINT_CSS = `
     }
     .clasmo-report-test-title {
       margin: 3.5mm 10mm 2mm 12mm !important;
+      padding: 2mm 2.5mm !important;
       font-size: 18px !important;
       color: #000 !important;
       text-align: center !important;
       font-weight: 800 !important;
+      background: ${CLASMO_REPORT_TITLE_BAR_BG} !important;
+      border: 1px solid ${CLASMO_REPORT_TITLE_BAR_BORDER} !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
     .clasmo-report-test-title:has(+ .clasmo-report-department) {
       margin-bottom: 2mm !important;
@@ -1399,9 +1432,9 @@ const CLASMO_REPORT_PRINT_CSS = `
     .clasmo-report-table th {
       background: #fff !important;
       color: #000 !important;
-      font-weight: 400 !important;
-      font-size: 13px !important;
-      padding: 2.6mm 2.5mm !important;
+      font-weight: 800 !important;
+      font-size: 12.5px !important;
+      padding: 2.4mm 2.5mm !important;
       text-align: left !important;
       border-top: 1px solid #000 !important;
       border-bottom: 1px solid #000 !important;
@@ -1432,7 +1465,7 @@ const CLASMO_REPORT_PRINT_CSS = `
       text-align: center !important;
     }
     .clasmo-report-dual-ref td:last-child { text-align: right !important; font-weight: 600 !important; }
-    .clasmo-report-param-name { color: #000 !important; font-weight: 700 !important; font-size: 11px !important; }
+    .clasmo-report-param-name { color: #000 !important; font-weight: 800 !important; font-size: 11px !important; }
     .clasmo-report-result-abnormal,
     .clasmo-report-result-input.clasmo-report-result-abnormal,
     .clasmo-report-result-cell .clasmo-report-result-abnormal {

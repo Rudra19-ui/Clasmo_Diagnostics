@@ -8637,10 +8637,10 @@ input, select, textarea, button {
 .clasmo-report-table th {
   background: #fff;
   color: #000;
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: 0.04em;
-  font-weight: 400;
-  padding: 12px 12px;
+  font-weight: 800;
+  padding: 11.5px 12px;
   border-top: 1px solid #000;
   border-bottom: 1px solid #000;
 }
@@ -8682,8 +8682,8 @@ input, select, textarea, button {
 }
 
 .clasmo-report-param-name {
-  color: var(--clasmo-blue);
-  font-weight: 700;
+  color: #000;
+  font-weight: 800;
   font-size: 11.5px;
 }
 
@@ -9235,6 +9235,10 @@ input, select, textarea, button {
     margin: 3mm 4mm 1.5mm 5mm !important;
     font-size: 16px !important;
     color: #000 !important;
+    background: #d6eef7 !important;
+    border: 1px solid #9ebed0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   body.printing-clasmo-report .clasmo-report-test-title:has(+ .clasmo-report-department) {
@@ -9271,9 +9275,9 @@ input, select, textarea, button {
   body.printing-clasmo-report .clasmo-report-table th {
     background: #fff !important;
     color: #000 !important;
-    font-weight: 400 !important;
-    font-size: 12px !important;
-    padding: 2.4mm 2.5mm !important;
+    font-weight: 800 !important;
+    font-size: 11.5px !important;
+    padding: 2.2mm 2.5mm !important;
     border-top: 1px solid #000 !important;
     border-bottom: 1px solid #000 !important;
     -webkit-print-color-adjust: exact !important;
@@ -9309,6 +9313,7 @@ input, select, textarea, button {
 
   body.printing-clasmo-report .clasmo-report-param-name {
     font-size: 10px !important;
+    font-weight: 800 !important;
   }
 
   body.printing-clasmo-report .clasmo-report-method {

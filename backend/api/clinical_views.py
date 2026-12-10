@@ -264,8 +264,11 @@ class ReportDetailView(APIView):
         }
         for parameter_id, calculated in calculated_value_updates(ordered_parameters, stored_values).items():
             parameter = next(item for item in ordered_parameters if item.id == parameter_id)
+            # The entry screen already submitted the calculated result. Replacing
+            # it here is what made the printed report disagree with that screen.
+            if str(stored_values.get(parameter_id) or '').strip():
+                continue
             if not calculated:
-                ReportValue.objects.filter(report=report, parameter=parameter).delete()
                 continue
             flag = calculate_flag(calculated, parameter, patient)
             ReportValue.objects.update_or_create(

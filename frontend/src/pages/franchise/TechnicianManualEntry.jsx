@@ -94,7 +94,7 @@ export default function TechnicianManualEntry() {
       .then((data) => {
         if (cancelled) return;
         setReport(data);
-        setValues(mergeReportValues(data));
+        setValues(mergeReportValues(data, { preserveCalculated: false }));
         const nextLocked = {};
         (data.values || []).forEach((item) => {
           if (item.locked) nextLocked[item.parameter] = true;

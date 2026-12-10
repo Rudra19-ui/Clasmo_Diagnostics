@@ -16,5 +16,6 @@ class SampleTypeUtilsTests(TestCase):
         self.assertEqual(canonical_sample_type_label('Edta'), 'EDTA Blood')
         self.assertEqual(canonical_sample_type_label('EDTA Blood'), 'EDTA Blood')
 
-    def test_fluoride_plasma_variants_share_key(self):
-        self.assertEqual(sample_type_key('Fluoride Plasma-01'), sample_type_key('Fluoride Plasma-05'))
+    def test_numbered_fluoride_tubes_stay_separate(self):
+        self.assertNotEqual(sample_type_key('Fluoride Plasma-01'), sample_type_key('Fluoride Plasma-05'))
+        self.assertEqual(canonical_sample_type_label('Fluoride Plasma-01'), 'Fluoride Plasma-01')

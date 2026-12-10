@@ -51,7 +51,10 @@ export default function ResultEntry() {
       (data.parameters || []).forEach((p) => {
         if (initial[p.id] === undefined) initial[p.id] = '';
       });
-      setValues(mergeReportValues({ ...data, parameters: data.parameters || [] }));
+      setValues(mergeReportValues(
+        { ...data, parameters: data.parameters || [] },
+        { preserveCalculated: false },
+      ));
       setSearchParams({ registrationId: String(registrationId) }, { replace: true });
     } catch (err) {
       setError(err.message);

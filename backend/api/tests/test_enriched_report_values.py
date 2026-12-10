@@ -67,3 +67,14 @@ class EnrichedReportValuesTests(TestCase):
         self.assertEqual(by_name['TOTAL PROTEIN'], '7.00')
         self.assertEqual(by_name['ALBUMIN'], '4.00')
         self.assertEqual(by_name['GLOBULIN'], '3.00')
+
+    def test_enriched_values_keep_saved_calculated_result(self):
+        ReportValue.objects.create(
+            report=self.report,
+            parameter=self.globulin,
+            value='3.20',
+        )
+        parameters = [self.total_protein, self.albumin, self.globulin]
+        rows = enriched_report_values(self.report, parameters, self.patient)
+        by_name = {row['parameter_name']: row['value'] for row in rows}
+        self.assertEqual(by_name['GLOBULIN'], '3.20')

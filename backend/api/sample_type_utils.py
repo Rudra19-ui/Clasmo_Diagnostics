@@ -69,9 +69,6 @@ SAMPLE_TYPE_CANONICAL_LABELS = {
     'general': 'General',
 }
 
-_FLUORIDE_PLASMA_RE = re.compile(r'^fluoride plasma[- ]?\d+$', re.IGNORECASE)
-
-
 def clean_sample_type_token(value):
     raw = unicodedata.normalize('NFKC', value or '')
     raw = re.sub(r'[\u200b-\u200d\ufeff]', '', raw, flags=re.IGNORECASE)
@@ -89,8 +86,6 @@ def sample_type_key(value):
         return 'general'
     if folded in SAMPLE_TYPE_ALIASES:
         return SAMPLE_TYPE_ALIASES[folded]
-    if _FLUORIDE_PLASMA_RE.match(folded):
-        return 'fluoride_plasma'
     return folded.replace(' ', '_')
 
 

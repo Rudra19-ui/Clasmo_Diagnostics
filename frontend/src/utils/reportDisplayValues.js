@@ -1,8 +1,12 @@
 import { applyCalculatedParameterValues, isCalculatedParameter } from './calculatedParameters';
 import { calculateResultFlag, buildReportContext } from './resultFlags';
 
-/** Merge stored report values with client-side calculated parameters. */
-export function mergeReportValues(report) {
+/**
+ * Merge stored report values with calculated parameters.
+ * Print and preview keep a saved calculated result so the formula is not run again.
+ * Entry screens pass preserveCalculated: false so the live formula stays on screen.
+ */
+export function mergeReportValues(report, { preserveCalculated = true } = {}) {
   const parameters = report?.parameters || [];
   const stored = {};
   (report?.values || []).forEach((v) => {
@@ -12,7 +16,20 @@ export function mergeReportValues(report) {
     if (stored[p.id] === undefined) stored[p.id] = '';
   });
   if (!parameters.length) return stored;
-  return applyCalculatedParameterValues(parameters, stored);
+  const inputs = { ...stored };
+  if (!preserveCalculated) {
+    parameters.forEach((p) => {
+      if (isCalculatedParameter(p)) inputs[p.id] = '';
+    });
+  }
+  const calculated = applyCalculatedParameterValues(parameters, inputs);
+  if (!preserveCalculated) return calculated;
+  parameters.forEach((p) => {
+    if (!isCalculatedParameter(p)) return;
+    const saved = stored[p.id];
+    if (String(saved ?? '').trim() !== '') calculated[p.id] = saved;
+  });
+  return calculated;
 }
 
 function legacyValueGroups(values) {

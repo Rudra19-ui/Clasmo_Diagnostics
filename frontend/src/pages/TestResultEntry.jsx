@@ -4,7 +4,8 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { canVerifyReports } from '../utils/roles';
 import { applyCalculatedParameterValues, isCalculatedParameter } from '../utils/calculatedParameters';
-import { buildSubmitValuesPayload } from '../utils/reportDisplayValues';
+import { buildSubmitValuesPayload, mergeReportValues } from '../utils/reportDisplayValues';
+import { syncPrintableFieldValues } from '../components/reports/ClasmoReportSheet';
 import { calculateResultFlag, groupParameters, isAbnormalFlag, selectReferenceRange } from '../utils/resultFlags';
 import { printBillReceipt } from '../utils/printBillReceipt';
 import '../styles/test-result-entry.css';
@@ -45,14 +46,7 @@ export default function TestResultEntry() {
       setReport(data);
       setBarcode(data.lab_code || '');
 
-      const initialValues = {};
-      (data.values || []).forEach((item) => {
-        initialValues[item.parameter] = item.value;
-      });
-      (data.parameters || []).forEach((param) => {
-        if (initialValues[param.id] === undefined) initialValues[param.id] = '';
-      });
-      setValues(applyCalculatedParameterValues(data.parameters || [], initialValues));
+      setValues(mergeReportValues(data, { preserveCalculated: false }));
 
       const tests = {};
       (data.ordered_tests || []).forEach((test) => {
@@ -119,6 +113,7 @@ export default function TestResultEntry() {
     try {
       const data = await api.submitReport(registrationId, { ...payload, verify });
       setReport(data);
+      setValues(mergeReportValues(data));
       setMessage(verify ? 'Results saved and report released.' : 'Results saved successfully.');
     } catch (err) {
       setError(err.message || 'Failed to save results.');
@@ -167,6 +162,7 @@ export default function TestResultEntry() {
   };
 
   const handlePrint = () => {
+    syncPrintableFieldValues(document);
     window.print();
   };
 

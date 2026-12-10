@@ -65,8 +65,6 @@ const SAMPLE_TYPE_CANONICAL_LABELS = {
   general: 'General',
 };
 
-const FLUORIDE_PLASMA_RE = /^fluoride plasma[- ]?\d+$/i;
-
 /** Strip invisible chars and collapse whitespace before comparing sample types. */
 export function normalizeSampleTypeRaw(sampleType) {
   return String(sampleType ?? '')
@@ -86,7 +84,6 @@ export function sampleTypeKey(sampleType) {
   const folded = foldSampleTypeToken(sampleType);
   if (!folded || folded === 'general') return 'general';
   if (SAMPLE_TYPE_ALIASES[folded]) return SAMPLE_TYPE_ALIASES[folded];
-  if (FLUORIDE_PLASMA_RE.test(folded)) return 'fluoride_plasma';
   return folded.replace(/ /g, '_');
 }
 

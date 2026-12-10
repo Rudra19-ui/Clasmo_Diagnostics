@@ -24,6 +24,10 @@ def enriched_report_values(report, parameters, patient):
     updates = calculated_value_updates(param_list, stored)
     merged = dict(stored)
     for param_id, calculated in updates.items():
+        # Keep the result saved from the entry screen. A second pass can round
+        # differently and change the printed number.
+        if str(stored.get(param_id) or '').strip():
+            continue
         if calculated:
             merged[param_id] = calculated
         elif param_id in updates:

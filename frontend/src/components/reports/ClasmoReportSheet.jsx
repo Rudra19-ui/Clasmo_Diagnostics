@@ -511,6 +511,13 @@ function demoValue(value) {
   return { text: '', blank: true };
 }
 
+/** Department line between the test title and the TEST DESCRIPTION row. */
+export function reportDepartmentLabel(title = '') {
+  const text = String(title || '');
+  if (/complete blood count|\bcbc\b|haemogram|hemogram/i.test(text)) return 'Haematology';
+  return '';
+}
+
 /** Clean test/INV titles so print wrap does not orphan ")" after a stray space. */
 export function formatReportTitle(name = '') {
   return String(name || '')
@@ -744,6 +751,7 @@ export default function ClasmoReportSheet({
   reportExtraSections = null,
 }) {
   const displayTitle = formatReportTitle(title);
+  const departmentLabel = reportDepartmentLabel(displayTitle);
   const isOh = isOhProgesteroneTest(displayTitle);
   const isThyroidProfile3Report = isThyroidProfile3(displayTitle);
   const isHbA1cReport = isGlycatedHbA1cReport(displayTitle);
@@ -891,14 +899,15 @@ export default function ClasmoReportSheet({
         ) : null}
 
         {!isNarrative && !isQualitativeTable && !isPanelTable ? (
-          <>
-            <h3 className="clasmo-report-test-title">{displayTitle}</h3>
-            <div className="clasmo-report-result-bar">TEST RESULT</div>
-          </>
+          <h3 className="clasmo-report-test-title">{displayTitle}</h3>
         ) : null}
 
         {isQualitativeTable ? (
           <h3 className="clasmo-report-test-title">{displayTitle}</h3>
+        ) : null}
+
+        {departmentLabel && !isNarrative ? (
+          <div className="clasmo-report-department">{departmentLabel}</div>
         ) : null}
 
         {loading && <p className="clasmo-report-loading">Loading parameters…</p>}
@@ -1156,15 +1165,29 @@ async function inlineImagesInClone(clone) {
   }));
 }
 
+/** Copy live input/textarea values onto the DOM so print uses the numbers on screen. */
+export function syncPrintableFieldValues(root = document) {
+  root.querySelectorAll('input, textarea').forEach((field) => {
+    if (field.tagName === 'TEXTAREA') {
+      field.textContent = field.value || '';
+      return;
+    }
+    if (field.type === 'checkbox' || field.type === 'radio') {
+      if (field.checked) field.setAttribute('checked', 'checked');
+      else field.removeAttribute('checked');
+      return;
+    }
+    field.setAttribute('value', field.value ?? '');
+  });
+}
+
 function cloneReportSheet(sheet) {
+  syncPrintableFieldValues(sheet);
   const clone = sheet.cloneNode(true);
   clone.querySelectorAll('.no-print').forEach((node) => node.remove());
   clone.querySelectorAll('img').forEach((img) => {
     const src = img.getAttribute('src');
     if (src) img.setAttribute('src', new URL(src, window.location.href).href);
-  });
-  clone.querySelectorAll('input').forEach((input) => {
-    input.setAttribute('value', input.value || '');
   });
   return clone;
 }
@@ -1291,8 +1314,8 @@ const CLASMO_REPORT_PRINT_CSS = `
       gap: 3px 10px !important;
       margin: 2mm 10mm 0 12mm !important;
       padding: 2.2mm 3mm !important;
-      border: 1px solid #7ec8e0 !important;
-      background: #eef8fc !important;
+      border: 1px solid #000 !important;
+      background: #fff !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
       page-break-before: avoid !important;
@@ -1323,15 +1346,17 @@ const CLASMO_REPORT_PRINT_CSS = `
       text-align: center !important;
       font-weight: 800 !important;
     }
-    .clasmo-report-result-bar {
-      margin: 0 10mm 0 12mm !important;
-      padding: 2.5px 6px !important;
-      font-size: 11px !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.08em !important;
+    .clasmo-report-test-title:has(+ .clasmo-report-department) {
+      margin-bottom: 2mm !important;
+    }
+    .clasmo-report-department {
+      margin: 0 10mm 2mm 12mm !important;
+      padding: 2.8mm 3mm !important;
       text-align: center !important;
-      background: #fff !important;
+      font-size: 15px !important;
+      font-weight: 800 !important;
       color: #000 !important;
+      background: #fff !important;
       border: 1px solid #000 !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -1361,13 +1386,25 @@ const CLASMO_REPORT_PRINT_CSS = `
       width: calc(100% - 22mm) !important;
       margin: 0 10mm 2.5mm 12mm !important;
     }
-    .clasmo-report-table th, .clasmo-report-table td,
+    .clasmo-report-table th, .clasmo-report-table td {
+      padding: 3px 6px !important;
+      border: none !important;
+      vertical-align: top !important;
+    }
     .clasmo-report-dual-ref th, .clasmo-report-dual-ref td {
       padding: 3px 6px !important;
       border: 1px solid #9ebed0 !important;
       vertical-align: top !important;
     }
-    .clasmo-report-table th, .clasmo-report-dual-ref th {
+    .clasmo-report-table th {
+      background: #fff !important;
+      color: #000 !important;
+      font-weight: 800 !important;
+      text-align: left !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .clasmo-report-dual-ref th {
       background: #d6eef7 !important;
       color: #000 !important;
       font-weight: 800 !important;
@@ -1398,6 +1435,7 @@ const CLASMO_REPORT_PRINT_CSS = `
       margin-top: 2px !important;
       font-size: 9px !important;
       color: #000 !important;
+      opacity: 0.35 !important;
       text-transform: uppercase !important;
       font-weight: 600 !important;
     }

@@ -8535,8 +8535,8 @@ input, select, textarea, button {
   gap: 4px 14px;
   margin: 0 16px 0 20px;
   padding: 8px 10px;
-  border: 1px solid #7ec8e0;
-  background: #eef8fc;
+  border: 1px solid #000;
+  background: #fff;
   border-radius: 0;
 }
 
@@ -8604,16 +8604,19 @@ input, select, textarea, button {
   padding: 8px 10px;
 }
 
-.clasmo-report-result-bar {
-  margin: 0 18px 0 22px;
-  background: #fff;
-  color: #000;
-  border: 1px solid #000;
+.clasmo-report-test-title:has(+ .clasmo-report-department) {
+  margin-bottom: 8px;
+}
+
+.clasmo-report-department {
+  margin: 0 18px 8px 22px;
+  padding: 11px 12px;
   text-align: center;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  padding: 6px 10px;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
 }
 
 .clasmo-report-table {
@@ -8625,14 +8628,14 @@ input, select, textarea, button {
 
 .clasmo-report-table th,
 .clasmo-report-table td {
-  border: 1px solid #9ebed0;
+  border: none;
   padding: 8px 10px;
   text-align: left;
   vertical-align: top;
 }
 
 .clasmo-report-table th {
-  background: var(--clasmo-light);
+  background: #fff;
   color: #000;
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -8682,6 +8685,7 @@ input, select, textarea, button {
   margin-top: 3px;
   font-size: 10px;
   color: #000;
+  opacity: 0.35;
   text-transform: none;
   font-weight: 600;
 }
@@ -9077,7 +9081,7 @@ input, select, textarea, button {
 .clasmo-report-sheet table.data-table-responsive td {
   display: table-cell !important;
   padding: 6px 8px !important;
-  border: 1px solid #9ebed0 !important;
+  border: none !important;
   width: auto !important;
 }
 
@@ -9099,10 +9103,6 @@ input, select, textarea, button {
 .clasmo-report-sheet--ohpg .clasmo-report-test-title {
   margin: 10px 18px 6px 22px;
   font-size: 20px;
-}
-
-.clasmo-report-sheet--ohpg .clasmo-report-result-bar {
-  padding: 5px 8px;
 }
 
 .clasmo-report-sheet--ohpg .clasmo-report-table {
@@ -9207,8 +9207,8 @@ input, select, textarea, button {
   body.printing-clasmo-report .clasmo-report-patient-block {
     margin: 2.5mm 4mm 0 5mm !important;
     padding: 2mm 2.5mm !important;
-    border: 1px solid #7ec8e0 !important;
-    background: #eef8fc !important;
+    border: 1px solid #000 !important;
+    background: #fff !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     page-break-before: avoid !important;
@@ -9225,12 +9225,18 @@ input, select, textarea, button {
     color: #000 !important;
   }
 
-  body.printing-clasmo-report .clasmo-report-result-bar {
-    margin: 0 4mm 0 5mm !important;
-    padding: 2.5px 6px !important;
-    font-size: 11px !important;
-    background: #fff !important;
+  body.printing-clasmo-report .clasmo-report-test-title:has(+ .clasmo-report-department) {
+    margin-bottom: 2mm !important;
+  }
+
+  body.printing-clasmo-report .clasmo-report-department {
+    margin: 0 4mm 2mm 5mm !important;
+    padding: 2.6mm 2mm !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
     color: #000 !important;
+    background: #fff !important;
     border: 1px solid #000 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -9250,7 +9256,13 @@ input, select, textarea, button {
     padding: 3px 6px !important;
   }
 
-  body.printing-clasmo-report .clasmo-report-table th,
+  body.printing-clasmo-report .clasmo-report-table th {
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   body.printing-clasmo-report .clasmo-report-dual-ref th {
     background: #d6eef7 !important;
     color: #000 !important;

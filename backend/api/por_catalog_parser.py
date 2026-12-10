@@ -165,6 +165,115 @@ def merge_por_catalog(price_by_sl: dict[int, dict], sample_by_sl: dict[int, dict
     return merged
 
 
+# Sample-type phrases from the Clasmo test portfolio PDF (longest match first).
+PORTFOLIO_SAMPLE_TYPES = tuple(sorted({
+    'Fluoride Plasma-01', 'Fluoride Plasma-02', 'Fluoride Plasma-03',
+    'Fluoride Plasma-04', 'Fluoride Plasma-05',
+    'Blood culture bottle', 'Blood ccfDNA Tube', 'Citrated Plasma',
+    'EDTA Blood', 'EDTA_PLASMA', 'Body Fluid', 'THROAT SWAB',
+    'Bronchoalveolar SWAB', 'Cervical Swab', 'Nasal Swab', 'EAR SWAB',
+    'EYE SWAB', 'VAGINAL SWAB', 'VAGINAL FLUID', 'OT Swabs',
+    'SKIN SCRAPPINGS', 'BREAST DISCHARGE', 'Menstruation blood',
+    'MOTHER MILK', 'COW MILK', 'Tracheal Tube', 'Heparin', 'Serum',
+    'Urine', 'CSF', 'PUS', 'Tissue', 'SPUTUM', 'STOOL', 'SEMEN', 'SWAB',
+    'SLIDE', 'MILK', 'Stone', 'block', 'liquid', 'INSTRUMENTS', 'Drain Fluid',
+}, key=len, reverse=True))
+
+
+def _match_sample_suffix(text: str) -> tuple[str | None, str]:
+    cleaned = _normalize_name(text)
+    for phrase in PORTFOLIO_SAMPLE_TYPES:
+        if cleaned.casefold() == phrase.casefold():
+            return phrase, ''
+        suffix = f' {phrase}'
+        if cleaned.casefold().endswith(suffix.casefold()):
+            return phrase, cleaned[: -len(suffix)].strip()
+    return None, cleaned
+
+
+def _peel_samples_from_name_line(line: str) -> tuple[str, list[str]]:
+    """Split one portfolio line into test name plus trailing sample types."""
+    text = line.strip().rstrip(',')
+    samples: list[str] = []
+    while ',' in text:
+        head, tail = text.rsplit(',', 1)
+        phrase, leftover = _match_sample_suffix(tail.strip())
+        if phrase and not leftover:
+            samples.append(phrase)
+            text = head.strip()
+            continue
+        break
+    phrase, leftover = _match_sample_suffix(text)
+    if phrase and leftover:
+        samples.append(phrase)
+        text = leftover.strip().rstrip(',')
+    samples.reverse()
+    return _normalize_name(text), samples
+
+
+def parse_portfolio_sample_pdf(path: str | Path) -> list[dict]:
+    """Parse SL / test name / sample type rows. Identical name+sample rows are dropped."""
+    groups: list[tuple[int, list[str]]] = []
+    pending_sl: int | None = None
+    content_lines: list[str] = []
+
+    def flush() -> None:
+        nonlocal pending_sl, content_lines
+        if pending_sl is None:
+            return
+        groups.append((pending_sl, content_lines))
+        pending_sl = None
+        content_lines = []
+
+    for raw in _extract_pdf_lines(path):
+        line = (raw or '').strip()
+        if not line or SAMPLE_PAGE_MARKER.match(line):
+            continue
+        sl_match = SL_LINE.match(line)
+        if sl_match:
+            flush()
+            pending_sl = int(sl_match.group(1))
+            content_lines = [sl_match.group(2).strip()]
+            continue
+        if pending_sl is not None:
+            content_lines.append(line)
+    flush()
+
+    rows: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for sl, parts in groups:
+        lines = []
+        for part in parts:
+            if part.strip() == 'gm)' and lines:
+                lines[-1] = f'{lines[-1]} gm)'
+            else:
+                lines.append(part)
+        name, samples = _peel_samples_from_name_line(lines[0])
+        for extra in lines[1:]:
+            token = extra.strip().rstrip(',').strip()
+            phrase, leftover = _match_sample_suffix(token)
+            samples.append(phrase if phrase and not leftover else token)
+        ordered: list[str] = []
+        seen_samples: set[str] = set()
+        for sample in samples:
+            key = sample.casefold()
+            if not key or key in seen_samples:
+                continue
+            seen_samples.add(key)
+            ordered.append(sample)
+        sample_type = ', '.join(ordered)
+        identity = (name.casefold(), sample_type.casefold())
+        if not name or not sample_type or identity in seen:
+            continue
+        seen.add(identity)
+        rows.append({
+            'sl': sl,
+            'name': name,
+            'sample_type': sample_type,
+        })
+    return rows
+
+
 def parse_por_catalog(sample_pdf: str | Path, price_pdf: str | Path) -> list[dict]:
     price_by_sl = parse_por_price_lines(_extract_pdf_lines(price_pdf))
     sample_by_sl = parse_por_sample_lines(_extract_pdf_lines(sample_pdf), price_by_sl)

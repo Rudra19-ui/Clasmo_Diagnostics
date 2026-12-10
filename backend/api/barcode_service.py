@@ -1,10 +1,14 @@
 from django.db import transaction
 import re
-import unicodedata
 
 from django.utils import timezone
 
 from .models import Patient, PatientSampleBarcode, Registration, Test
+from .sample_type_utils import (
+    canonical_sample_type_label,
+    sample_type_key,
+    split_sample_types,
+)
 
 
 class BarcodeLinkError(Exception):
@@ -34,48 +38,6 @@ def validate_barcode_pair(barcode, confirm_barcode, *, sample_type=''):
     if barcode != confirm:
         raise BarcodeLinkError(f'{label}: barcode and confirmation do not match.', field='confirm_barcode')
     return barcode
-
-
-def clean_sample_type_token(value):
-    raw = unicodedata.normalize('NFKC', value or '')
-    raw = re.sub(r'[\u200b-\u200d\ufeff]', '', raw, flags=re.IGNORECASE)
-    return ' '.join(raw.strip().split())
-
-
-SAMPLE_TYPE_CANONICAL_KEYS = {
-    'serum': 'serum',
-}
-
-SAMPLE_TYPE_CANONICAL_LABELS = {
-    'serum': 'Serum',
-    'general': 'General',
-}
-
-
-def canonical_sample_type_label(sample_type):
-    key = sample_type_key(sample_type)
-    if key in SAMPLE_TYPE_CANONICAL_LABELS:
-        return SAMPLE_TYPE_CANONICAL_LABELS[key]
-    cleaned = clean_sample_type_token(sample_type)
-    if not cleaned:
-        return 'General'
-    return cleaned.title()
-
-
-def split_sample_types(sample_type):
-    raw = clean_sample_type_token(sample_type)
-    if not raw:
-        return ['General']
-    parts = [part.strip() for part in re.split(r'[,/|]', raw) if part.strip()]
-    return parts if parts else ['General']
-
-
-def sample_type_key(value):
-    cleaned = clean_sample_type_token(value)
-    if not cleaned or cleaned.casefold() == 'general':
-        return 'general'
-    folded = cleaned.casefold()
-    return SAMPLE_TYPE_CANONICAL_KEYS.get(folded, folded)
 
 
 def sample_types_for_test_ids(test_ids):
@@ -361,28 +323,17 @@ def format_patient_age(patient):
     return ' '.join(parts) if parts else f'{years} Y'
 
 
-def _parse_sample_types(sample_type_str):
-    raw = (sample_type_str or '').strip()
-    if not raw:
-        return []
-    return [part.strip() for part in re.split(r'[,/|]', raw) if part.strip()]
-
-
-def _normalize_sample_token(value):
-    return clean_sample_type_token(value).upper()
-
-
 def test_matches_sample_type(test, target_sample_type):
-    target = _normalize_sample_token(target_sample_type)
-    if not target:
+    target_key = sample_type_key(target_sample_type)
+    if not target_key or target_key == 'general':
         return False
 
-    catalog_types = [_normalize_sample_token(part) for part in _parse_sample_types(test.sample_type)]
-    if catalog_types:
-        return any(token == target for token in catalog_types)
+    catalog_parts = split_sample_types(test.sample_type)
+    if catalog_parts and catalog_parts != ['General']:
+        return any(sample_type_key(part) == target_key for part in catalog_parts)
 
-    group_name = _normalize_sample_token(sample_group_for_test(test))
-    return group_name == target
+    group_name = sample_group_for_test(test)
+    return sample_type_key(group_name) == target_key
 
 
 def _tests_for_link(registration, link):

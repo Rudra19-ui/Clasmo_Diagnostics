@@ -202,3 +202,36 @@ class SampleBarcodeFilterTests(TestCase):
                 'test_ids': [serum_a.id, serum_b.id],
             }],
         )
+
+    def test_assert_required_accepts_one_barcode_for_edta_variants(self):
+        edta_cbc = Test.objects.create(
+            name='Complete Blood Count (CBC)',
+            price=Decimal('100'),
+            sample_type='Edta',
+            category=self.category,
+        )
+        edta_esr = Test.objects.create(
+            name='Erythrocyte Sedimentation Rate (ESR)',
+            price=Decimal('80'),
+            sample_type='EDTA Blood',
+            category=self.category,
+        )
+        assert_required_sample_barcodes(
+            test_ids=[edta_cbc.id, edta_esr.id],
+            barcodes_data=[{
+                'sample_type': 'EDTA Blood',
+                'barcode': 'EDTA-SHARED-001',
+                'confirm_barcode': 'EDTA-SHARED-001',
+                'test_ids': [edta_cbc.id, edta_esr.id],
+            }],
+        )
+
+    def test_edta_variants_match_same_sample_type(self):
+        cbc_test = Test.objects.create(
+            name='CBC',
+            price=Decimal('100'),
+            sample_type='Edta',
+            category=self.category,
+        )
+        self.assertTrue(test_matches_sample_type(cbc_test, 'EDTA Blood'))
+        self.assertTrue(test_matches_sample_type(cbc_test, 'Edta'))

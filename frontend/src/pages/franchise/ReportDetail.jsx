@@ -6,12 +6,7 @@ import Layout from '../../components/Layout';
 import { api } from '../../services/api';
 import { getEntrySectionPaths } from '../../utils/entrySection';
 import { getReportSectionPaths } from '../../utils/reportSection';
-
-function getSampleTypes(sampleType) {
-  const raw = (sampleType || 'General').trim();
-  const parts = raw.split(/[,/|]/).map((part) => part.trim()).filter(Boolean);
-  return parts.length ? parts : ['General'];
-}
+import { parseSampleTypes, sampleTypeKey } from '../../utils/sampleTypeUtils';
 
 function formatBookingDate(value) {
   if (!value) return '—';
@@ -28,11 +23,12 @@ function formatBookingDate(value) {
 }
 
 function barcodeForTest(test, linkedBarcodes) {
-  const sampleTypes = getSampleTypes(test?.sample_type);
+  const sampleTypes = parseSampleTypes(test?.sample_type);
   for (const sampleType of sampleTypes) {
+    const key = sampleTypeKey(sampleType);
     const match = linkedBarcodes.find(
       (row) => row.is_active !== false
-        && String(row.sample_type || '').toLowerCase() === sampleType.toLowerCase(),
+        && sampleTypeKey(row.sample_type) === key,
     );
     if (match?.barcode) return match.barcode;
   }

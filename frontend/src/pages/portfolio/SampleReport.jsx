@@ -10,14 +10,8 @@ import { isFranchiseRole } from '../../utils/franchiseNav';
 import { applyCalculatedSampleValues } from '../../utils/calculatedParameters';
 import { filterPorCatalogPdfs } from '../../utils/porCatalog';
 import { ADMIN_ROLES } from '../../utils/roles';
+import { parseSampleTypes } from '../../utils/sampleTypeUtils';
 import '../../styles/clinical.css';
-
-function splitSampleTypes(sampleType) {
-  const raw = (sampleType || '').trim();
-  if (!raw) return ['General'];
-  const parts = raw.split(/[,/|]/).map((part) => part.trim()).filter(Boolean);
-  return parts.length ? parts : ['General'];
-}
 
 function testIdFromQuery(list, preferredName = '') {
   const queryName = String(preferredName || '').trim();
@@ -242,7 +236,7 @@ export default function SampleReport() {
 
   const sampleTypes = patientReport?.sample_types?.length
     ? patientReport.sample_types
-    : (selectedTest ? splitSampleTypes(selectedTest.sample_type) : ['General']);
+    : (selectedTest ? parseSampleTypes(selectedTest.sample_type) : ['General']);
 
   async function loadPatientReport(barcode) {
     const value = (barcode || '').trim();
@@ -512,7 +506,7 @@ export default function SampleReport() {
                 <ClasmoReportSheet
                   key={report.test_id || index}
                   title={report.test_name}
-                  sampleType={splitSampleTypes(report.sample_type)}
+                  sampleType={parseSampleTypes(report.sample_type)}
                   demographics={PLACEHOLDER_DEMOGRAPHICS}
                   rows={(report.parameters || []).map((param) => ({
                     ...param,

@@ -1,4 +1,4 @@
-import { sampleTypeKey } from './sampleTypeUtils';
+import { getSampleBarcodeEntry, sampleTypeKey } from './sampleTypeUtils';
 
 /** Strip scanner control characters but keep HIBC/GS1 printable symbols (+ / $ etc.). */
 export function sanitizeBarcodeScannedValue(value) {
@@ -8,10 +8,7 @@ export function sanitizeBarcodeScannedValue(value) {
 }
 
 function getBarcodeEntry(sampleBarcodes, sampleType) {
-  if (sampleBarcodes[sampleType]) return sampleBarcodes[sampleType];
-  const key = sampleTypeKey(sampleType);
-  const alias = Object.keys(sampleBarcodes).find((label) => sampleTypeKey(label) === key);
-  return alias ? sampleBarcodes[alias] : undefined;
+  return getSampleBarcodeEntry(sampleBarcodes, sampleType);
 }
 
 export function buildSampleBarcodePayload(sampleGroups, sampleBarcodes) {

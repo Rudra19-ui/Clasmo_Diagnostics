@@ -7,6 +7,7 @@ import {
   validateBarcodePayload,
   validateSampleBarcodes,
 } from '../utils/barcodeScan';
+import { getSampleBarcodeEntry, sampleTypeKey } from '../utils/sampleTypeUtils';
 
 export {
   buildSampleBarcodePayload,
@@ -223,7 +224,7 @@ export default function BarcodeLinkForm({
                 </tr>
               ) : (
                 rows.map(({ sampleType, tests = [] }, index) => (
-                  <tr key={sampleType}>
+                  <tr key={`${sampleTypeKey(sampleType)}-${index}`}>
                     {registrationLayout && <td className="reg-sketch-sample-index">{index + 1}</td>}
                     <td className="reg-sketch-sample-type-cell">
                       {registrationLayout ? (
@@ -242,8 +243,8 @@ export default function BarcodeLinkForm({
                     <td className="reg-sketch-barcode-cell">
                       <BarcodeScanRow
                         sampleType={sampleType}
-                        enterValue={sampleBarcodes[sampleType]?.enter || ''}
-                        confirmValue={sampleBarcodes[sampleType]?.confirm || ''}
+                        enterValue={getSampleBarcodeEntry(sampleBarcodes, sampleType)?.enter || ''}
+                        confirmValue={getSampleBarcodeEntry(sampleBarcodes, sampleType)?.confirm || ''}
                         onBarcodeChange={onBarcodeChange}
                         autoFocus={index === 0 && !singleScanMode}
                         singleScanMode={singleScanMode}

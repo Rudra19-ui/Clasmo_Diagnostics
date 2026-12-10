@@ -1,5 +1,6 @@
 from django.db import transaction
 import re
+import unicodedata
 
 from django.utils import timezone
 
@@ -35,8 +36,34 @@ def validate_barcode_pair(barcode, confirm_barcode, *, sample_type=''):
     return barcode
 
 
+def clean_sample_type_token(value):
+    raw = unicodedata.normalize('NFKC', value or '')
+    raw = re.sub(r'[\u200b-\u200d\ufeff]', '', raw, flags=re.IGNORECASE)
+    return ' '.join(raw.strip().split())
+
+
+SAMPLE_TYPE_CANONICAL_KEYS = {
+    'serum': 'serum',
+}
+
+SAMPLE_TYPE_CANONICAL_LABELS = {
+    'serum': 'Serum',
+    'general': 'General',
+}
+
+
+def canonical_sample_type_label(sample_type):
+    key = sample_type_key(sample_type)
+    if key in SAMPLE_TYPE_CANONICAL_LABELS:
+        return SAMPLE_TYPE_CANONICAL_LABELS[key]
+    cleaned = clean_sample_type_token(sample_type)
+    if not cleaned:
+        return 'General'
+    return cleaned.title()
+
+
 def split_sample_types(sample_type):
-    raw = (sample_type or '').strip()
+    raw = clean_sample_type_token(sample_type)
     if not raw:
         return ['General']
     parts = [part.strip() for part in re.split(r'[,/|]', raw) if part.strip()]
@@ -44,8 +71,11 @@ def split_sample_types(sample_type):
 
 
 def sample_type_key(value):
-    cleaned = (value or '').strip()
-    return cleaned.casefold() if cleaned else 'general'
+    cleaned = clean_sample_type_token(value)
+    if not cleaned or cleaned.casefold() == 'general':
+        return 'general'
+    folded = cleaned.casefold()
+    return SAMPLE_TYPE_CANONICAL_KEYS.get(folded, folded)
 
 
 def sample_types_for_test_ids(test_ids):
@@ -57,7 +87,7 @@ def sample_types_for_test_ids(test_ids):
         for sample_type in split_sample_types(row.sample_type):
             key = sample_type_key(sample_type)
             if key not in required:
-                required[key] = sample_type
+                required[key] = canonical_sample_type_label(sample_type)
     return required
 
 
@@ -339,7 +369,7 @@ def _parse_sample_types(sample_type_str):
 
 
 def _normalize_sample_token(value):
-    return ' '.join((value or '').upper().split())
+    return clean_sample_type_token(value).upper()
 
 
 def test_matches_sample_type(test, target_sample_type):

@@ -6,6 +6,7 @@ import GenderRadioGroup from '../components/GenderRadioGroup';
 import BarcodeLinkForm, { validateSampleBarcodes } from '../components/BarcodeLinkForm';
 import TestDualListPicker from '../components/TestDualListPicker';
 import { buildSampleBarcodePayload } from '../utils/barcodeScan';
+import { groupTestsBySampleType, sampleTypeKey } from '../utils/sampleTypeUtils';
 import { getEntrySectionPaths } from '../utils/entrySection';
 import { useSystemDateTime } from '../hooks/useSystemDateTime';
 import { useAuth } from '../context/AuthContext';
@@ -35,12 +36,6 @@ const emptyPatient = () => ({
 });
 
 const formatTestOption = (test) => test.name;
-
-function getSampleTypes(sampleType) {
-  const raw = (sampleType || 'General').trim();
-  const parts = raw.split(/[,/|]/).map((part) => part.trim()).filter(Boolean);
-  return parts.length ? parts : ['General'];
-}
 
 function calculateDiscountAmounts(total, discountTest, discountRegn, discountType) {
   const testValue = Number(discountTest || 0);
@@ -166,16 +161,10 @@ export default function Registration({
     return tests.filter((t) => !chosenIds.has(t.id) && (!q || t.name.toLowerCase().includes(q)));
   }, [tests, testSearch, selected]);
 
-  const sampleGroups = useMemo(() => {
-    const groups = new Map();
-    selected.forEach((test) => {
-      getSampleTypes(test.sample_type).forEach((sampleType) => {
-        if (!groups.has(sampleType)) groups.set(sampleType, []);
-        groups.get(sampleType).push(test);
-      });
-    });
-    return [...groups.entries()].map(([sampleType, groupTests]) => ({ sampleType, tests: groupTests }));
-  }, [selected]);
+  const sampleGroups = useMemo(
+    () => groupTestsBySampleType(selected),
+    [selected],
+  );
 
   const total = selected.reduce((sum, t) => sum + Number(t.price), 0);
   const { testAmount, regnAmount } = calculateDiscountAmounts(
@@ -201,14 +190,19 @@ export default function Registration({
   };
 
   const updateBarcode = (sampleType, field, value) => {
-    setSampleBarcodes((prev) => ({
-      ...prev,
-      [sampleType]: {
-        enter: prev[sampleType]?.enter || '',
-        confirm: prev[sampleType]?.confirm || '',
-        [field]: value,
-      },
-    }));
+    const key = sampleTypeKey(sampleType);
+    setSampleBarcodes((prev) => {
+      const existingKey = Object.keys(prev).find((label) => sampleTypeKey(label) === key);
+      const storageKey = existingKey || sampleType;
+      return {
+        ...prev,
+        [storageKey]: {
+          enter: prev[storageKey]?.enter || '',
+          confirm: prev[storageKey]?.confirm || '',
+          [field]: value,
+        },
+      };
+    });
   };
 
   const handleSave = async () => {
@@ -530,7 +524,7 @@ export default function Registration({
 
             <div className="reg-sketch-sample-panel">
               <p className="reg-sketch-barcode-help">
-                Enter or scan a barcode for each sample type before Submit. Saving without barcodes is not allowed.
+                Enter one barcode per sample type (e.g. one Serum barcode for all Serum tests). Saving without barcodes is not allowed.
               </p>
               <BarcodeLinkForm
                 sampleGroups={sampleGroups}

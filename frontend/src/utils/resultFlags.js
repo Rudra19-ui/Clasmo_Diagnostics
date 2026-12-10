@@ -48,6 +48,28 @@ export function isAbnormalFlag(flag) {
   return flag === 'High' || flag === 'Low' || flag === 'Critical';
 }
 
+export function buildReportContext(demographics = {}) {
+  return {
+    patient_age: demographics.patient_age ?? demographics.age_years ?? null,
+    patient_gender: demographics.gender || demographics.patient_gender || '',
+    patient_details: demographics,
+  };
+}
+
+export function resolveResultFlag(row, value, reportContext) {
+  const parameter = {
+    reference_range: row.reference_range,
+    reference_range_male: row.reference_range_male,
+    reference_range_female: row.reference_range_female,
+    reference_range_child: row.reference_range_child,
+    critical_low: row.critical_low,
+    critical_high: row.critical_high,
+  };
+  const computed = calculateResultFlag(value, parameter, reportContext);
+  if (parseNumeric(value) != null) return computed;
+  return row.flag || computed;
+}
+
 export function groupParameters(parameters = []) {
   const groups = {};
   parameters.forEach((param) => {

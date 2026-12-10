@@ -4,6 +4,7 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { canVerifyReports } from '../utils/roles';
 import { applyCalculatedParameterValues, isCalculatedParameter } from '../utils/calculatedParameters';
+import { buildSubmitValuesPayload } from '../utils/reportDisplayValues';
 import { calculateResultFlag, groupParameters, isAbnormalFlag, selectReferenceRange } from '../utils/resultFlags';
 import { printBillReceipt } from '../utils/printBillReceipt';
 import '../styles/test-result-entry.css';
@@ -102,12 +103,7 @@ export default function TestResultEntry() {
   };
 
   const buildPayload = () => ({
-    values: Object.entries(values)
-      .filter(([, value]) => value !== '')
-      .map(([parameter_id, value]) => ({
-        parameter_id: Number(parameter_id),
-        value: String(value),
-      })),
+    values: buildSubmitValuesPayload(report?.parameters || [], values),
   });
 
   const handleSave = async (verify = false) => {

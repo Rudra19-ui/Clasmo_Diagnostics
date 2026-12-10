@@ -11,6 +11,7 @@ import {
   validateSampleBarcodes,
 } from '../../utils/barcodeScan';
 import { getEntrySectionPaths } from '../../utils/entrySection';
+import { groupTestsBySampleType, sampleTypeKey } from '../../utils/sampleTypeUtils';
 import { getEffectiveTestPrice, withEffectivePrice } from '../../utils/testPricing';
 
 import { resolveFranchiseBooking } from './resolveBooking';
@@ -29,12 +30,6 @@ function formatRegistrationTime(registration) {
   });
 }
 
-function getSampleTypes(sampleType) {
-  const raw = (sampleType || 'General').trim();
-  const parts = raw.split(/[,/|]/).map((part) => part.trim()).filter(Boolean);
-  return parts.length ? parts : ['General'];
-}
-
 function getFranchiseBillAmount(test) {
   return getEffectiveTestPrice(test);
 }
@@ -49,20 +44,6 @@ function calculateDiscountAmounts(total, discountTest, discountRegn, discountTyp
     };
   }
   return { testAmount: testValue, regnAmount: regnValue };
-}
-
-function buildSampleGroups(tests) {
-  const groups = new Map();
-  tests.forEach((test) => {
-    getSampleTypes(test.sample_type).forEach((sampleType) => {
-      if (!groups.has(sampleType)) groups.set(sampleType, []);
-      groups.get(sampleType).push(test);
-    });
-  });
-  return [...groups.entries()].map(([sampleType, groupTests]) => ({
-    sampleType,
-    tests: groupTests,
-  }));
 }
 
 export default function TestAddition() {
@@ -129,27 +110,27 @@ export default function TestAddition() {
     linkedBarcodes.forEach((row) => {
       const sampleType = String(row.sample_type || '').trim();
       if (sampleType && row.is_active !== false) {
-        map.set(sampleType.toLowerCase(), row.barcode);
+        map.set(sampleTypeKey(sampleType), row.barcode);
       }
     });
     return map;
   }, [linkedBarcodes]);
 
   const sampleGroups = useMemo(
-    () => buildSampleGroups(selectedExtra),
+    () => groupTestsBySampleType(selectedExtra),
     [selectedExtra],
   );
 
   const sampleGroupsNeedingBarcode = useMemo(
     () => sampleGroups.filter(
-      (group) => !linkedSampleTypes.has(group.sampleType.toLowerCase()),
+      (group) => !linkedSampleTypes.has(sampleTypeKey(group.sampleType)),
     ),
     [sampleGroups, linkedSampleTypes],
   );
 
   const sampleGroupsAlreadyLinked = useMemo(
     () => sampleGroups.filter(
-      (group) => linkedSampleTypes.has(group.sampleType.toLowerCase()),
+      (group) => linkedSampleTypes.has(sampleTypeKey(group.sampleType)),
     ),
     [sampleGroups, linkedSampleTypes],
   );

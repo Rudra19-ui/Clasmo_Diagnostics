@@ -5,6 +5,7 @@ import Layout from '../../components/Layout';
 import { api } from '../../services/api';
 import { getReportSectionPaths } from '../../utils/reportSection';
 import { applyCalculatedParameterValues, isCalculatedParameter } from '../../utils/calculatedParameters';
+import { buildSubmitValuesPayload, mergeReportValues } from '../../utils/reportDisplayValues';
 import { calculateResultFlag, isAbnormalFlag } from '../../utils/resultFlags';
 
 function referenceFor(parameter, patient) {
@@ -93,13 +94,11 @@ export default function TechnicianManualEntry() {
       .then((data) => {
         if (cancelled) return;
         setReport(data);
-        const next = {};
+        setValues(mergeReportValues(data));
         const nextLocked = {};
         (data.values || []).forEach((item) => {
-          next[item.parameter] = item.value || '';
           if (item.locked) nextLocked[item.parameter] = true;
         });
-        setValues(applyCalculatedParameterValues(data.parameters || [], next));
         setLocked(nextLocked);
         const ordered = testsFromRegistration(current);
         if (ordered.length === 1) setSelectedTestId(ordered[0].id);
@@ -212,12 +211,7 @@ export default function TechnicianManualEntry() {
   async function handleSubmit(event) {
     event.preventDefault();
     if (!registration || verified || !parameters.length) return;
-    const payloadValues = parameters
-      .map((parameter) => ({
-        parameter_id: parameter.id,
-        value: String(values[parameter.id] ?? '').trim(),
-      }))
-      .filter((item) => item.value !== '');
+    const payloadValues = buildSubmitValuesPayload(parameters, values);
     if (!payloadValues.length) {
       setError('Enter at least one result before submitting.');
       return;
@@ -231,10 +225,9 @@ export default function TechnicianManualEntry() {
         verify: false,
       });
       setReport(saved);
-      const next = {};
+      const next = mergeReportValues(saved);
       const nextLocked = {};
       (saved.values || []).forEach((item) => {
-        next[item.parameter] = item.value || '';
         if (item.locked) nextLocked[item.parameter] = true;
       });
       setValues(next);

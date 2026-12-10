@@ -2,21 +2,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
-import ClasmoReportSheet, { printClasmoReport } from '../../components/reports/ClasmoReportSheet';
+import ClasmoReportSheet, {
+  downloadClasmoReport,
+  printClasmoReport,
+  sanitizeDownloadFilename,
+} from '../../components/reports/ClasmoReportSheet';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
+import { groupReportParameters, mergeReportValues } from '../../utils/reportDisplayValues';
 import { FRANCHISE_ROLES, canVerifyReports, flagClass } from '../../utils/roles';
 import '../../styles/clinical.css';
-
-function groupValues(values) {
-  const groups = {};
-  (values || []).forEach((v) => {
-    const key = v.test_name || 'General';
-    if (!groups[key]) groups[key] = [];
-    groups[key].push(v);
-  });
-  return groups;
-}
 
 function narrativeForTest(report, testName, sampleItem) {
   const ordered = (report?.ordered_tests || []).find(
@@ -39,6 +34,7 @@ export default function ReportPreview() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [printing, setPrinting] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
 
@@ -89,7 +85,12 @@ export default function ReportPreview() {
     if (id) loadByRegistrationId(Number(id));
   }, [searchParams, loadByRegistrationId]);
 
-  const valueGroups = useMemo(() => groupValues(report?.values), [report]);
+  const valueGroups = useMemo(() => groupReportParameters(report), [report]);
+  const hasReportResults = useMemo(() => {
+    if (!report) return false;
+    const merged = mergeReportValues(report);
+    return Object.values(merged).some((value) => String(value).trim() !== '');
+  }, [report]);
   const isVerified = report?.status === 'verified';
   const isEntered = report?.status === 'entered';
   const franchiseBlocked = isFranchise && report && !isVerified;
@@ -154,17 +155,33 @@ export default function ReportPreview() {
     }
   }, [registrationId, isVerified]);
 
+  const handleDownload = useCallback(async () => {
+    setDownloading(true);
+    setError('');
+    setMessage('');
+    try {
+      const lab = demographics.lab_code || report?.lab_code || 'report';
+      const filename = `${sanitizeDownloadFilename(`Clasmo-Report-${lab}`)}.html`;
+      await downloadClasmoReport({ filename });
+      setMessage('Report downloaded. Open the file and use Print → Save as PDF for a PDF copy.');
+    } catch (err) {
+      setError(err.message || 'Download failed.');
+    } finally {
+      setDownloading(false);
+    }
+  }, [demographics.lab_code, report?.lab_code]);
+
   useEffect(() => {
     if (!autoDownload || autoPrintedRef.current || loading || !report) return;
-    if (franchiseBlocked || !report.values?.length) return;
+    if (franchiseBlocked || !hasReportResults) return;
     autoPrintedRef.current = true;
     const timer = window.setTimeout(() => {
-      handlePrint({ markPrinted: false }).catch(() => {
+      handleDownload().catch(() => {
         autoPrintedRef.current = false;
       });
     }, 500);
     return () => window.clearTimeout(timer);
-  }, [autoDownload, loading, report, franchiseBlocked, handlePrint]);
+  }, [autoDownload, loading, report, franchiseBlocked, hasReportResults, handleDownload]);
 
   return (
     <Layout activePage="clinical">
@@ -222,7 +239,7 @@ export default function ReportPreview() {
               )}
             </div>
 
-            {!report.values?.length ? (
+            {!hasReportResults ? (
               <p className="empty-msg no-print">
                 No results entered yet.
               </p>
@@ -236,19 +253,7 @@ export default function ReportPreview() {
                         title={testName}
                         sampleType={narrative.sampleType}
                         demographics={demographics}
-                        rows={items.map((v) => ({
-                          id: v.id || v.parameter,
-                          parameter_name: v.parameter_name,
-                          result: v.value,
-                          unit: v.unit,
-                          reference_range: v.reference_range,
-                          reference_range_male: v.reference_range_male,
-                          reference_range_female: v.reference_range_female,
-                          reference_range_child: v.reference_range_child,
-                          method: v.method,
-                          flag: v.flag,
-                          source: v.source,
-                        }))}
+                        rows={items}
                         isLive
                         isSample={false}
                         showReferenceColumn
@@ -261,8 +266,8 @@ export default function ReportPreview() {
                         actions={null}
                       />
                       <div className="no-print" style={{ marginTop: 8, fontSize: 12, color: '#667' }}>
-                        {items.map((v) => (
-                          <span key={v.id || v.parameter} style={{ marginRight: 10 }}>
+                        {items.filter((v) => String(v.result ?? v.value ?? '').trim()).map((v) => (
+                          <span key={v.id || v.parameter_id || v.parameter} style={{ marginRight: 10 }}>
                             {v.parameter_name}: <span className={`flag-badge ${flagClass(v.flag)}`}>{v.flag}</span>
                           </span>
                         ))}
@@ -283,20 +288,30 @@ export default function ReportPreview() {
                 <button
                   type="button"
                   className="btn-blue"
-                  disabled={printing}
+                  disabled={printing || downloading}
                   onClick={() => handlePrint({ markPrinted: true })}
                 >
                   {printing ? 'Printing…' : 'Print Final Report'}
                 </button>
               )}
-              {!isVerified && report.values?.length > 0 && (
+              {!isVerified && hasReportResults && (
                 <button
                   type="button"
                   className="btn-outline"
-                  disabled={printing}
+                  disabled={printing || downloading}
                   onClick={() => handlePrint({ markPrinted: false })}
                 >
                   Print Draft
+                </button>
+              )}
+              {hasReportResults && (
+                <button
+                  type="button"
+                  className="btn-outline"
+                  disabled={printing || downloading}
+                  onClick={handleDownload}
+                >
+                  {downloading ? 'Downloading…' : isVerified ? 'Download Report' : 'Download Draft'}
                 </button>
               )}
               {canVerify && (

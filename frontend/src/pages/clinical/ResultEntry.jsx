@@ -6,6 +6,7 @@ import ClasmoReportSheet from '../../components/reports/ClasmoReportSheet';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 import { applyCalculatedParameterValues, isCalculatedParameter } from '../../utils/calculatedParameters';
+import { buildSubmitValuesPayload, mergeReportValues } from '../../utils/reportDisplayValues';
 import { canEnterResults, canVerifyReports } from '../../utils/roles';
 import '../../styles/clinical.css';
 
@@ -50,7 +51,7 @@ export default function ResultEntry() {
       (data.parameters || []).forEach((p) => {
         if (initial[p.id] === undefined) initial[p.id] = '';
       });
-      setValues(applyCalculatedParameterValues(data.parameters || [], initial));
+      setValues(mergeReportValues({ ...data, parameters: data.parameters || [] }));
       setSearchParams({ registrationId: String(registrationId) }, { replace: true });
     } catch (err) {
       setError(err.message);
@@ -95,18 +96,18 @@ export default function ResultEntry() {
   const isVerified = report?.status === 'verified';
   const isEntered = report?.status === 'entered';
 
+  const syncValuesFromReport = useCallback((data) => {
+    const merged = mergeReportValues(data);
+    setValues(merged);
+  }, []);
+
   const handleSave = async () => {
     if (!selectedId || !(canEnter || canVerify)) return;
     setSaving(true);
     setError('');
     setMessage('');
     const payload = {
-      values: Object.entries(values)
-        .filter(([, v]) => String(v).trim() !== '')
-        .map(([parameter_id, value]) => ({
-          parameter_id: Number(parameter_id),
-          value: String(value),
-        })),
+      values: buildSubmitValuesPayload(report?.parameters || [], values),
       verify: false,
     };
     if (!payload.values.length) {
@@ -117,6 +118,7 @@ export default function ResultEntry() {
     try {
       const data = await api.submitReport(selectedId, payload);
       setReport(data);
+      syncValuesFromReport(data);
       setMessage('Machine readings saved. Report sent for pathologist cross-verification.');
     } catch (err) {
       setError(err.message);
@@ -134,20 +136,18 @@ export default function ResultEntry() {
       // Persist any edits pathologist made before approve
       if (canEnter || canVerify) {
         const payload = {
-          values: Object.entries(values)
-            .filter(([, v]) => String(v).trim() !== '')
-            .map(([parameter_id, value]) => ({
-              parameter_id: Number(parameter_id),
-              value: String(value),
-            })),
+          values: buildSubmitValuesPayload(report?.parameters || [], values),
           verify: false,
         };
         if (payload.values.length && report?.status !== 'verified') {
-          await api.submitReport(selectedId, payload);
+          const saved = await api.submitReport(selectedId, payload);
+          setReport(saved);
+          syncValuesFromReport(saved);
         }
       }
       const data = await api.verifyReport(selectedId);
       setReport(data);
+      syncValuesFromReport(data);
       setMessage('Report approved. Final report is now available to the franchisee.');
     } catch (err) {
       setError(err.message);

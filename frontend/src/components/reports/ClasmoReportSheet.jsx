@@ -1,5 +1,10 @@
 import letterheadBanner from '../../assets/clasmo-report-letterhead.png';
 import footerBanner from '../../assets/clasmo-report-footer.png';
+import {
+  buildReportContext,
+  isAbnormalFlag,
+  resolveResultFlag,
+} from '../../utils/resultFlags';
 
 export const CLASMO_LETTERHEAD = {
   phones: ['+91 9272173712', '+91 8446844726'],
@@ -538,26 +543,49 @@ function narrativeSectionText(row, editable, values, onValueChange, { showSample
   return '';
 }
 
-function resultDisplay(row, editable, values, onValueChange, { showSampleValues = false } = {}) {
+function abnormalResultClass(flag) {
+  return isAbnormalFlag(flag) ? 'clasmo-report-result-abnormal' : '';
+}
+
+function resultDisplay(row, editable, values, onValueChange, {
+  showSampleValues = false,
+  demographics = {},
+} = {}) {
+  const reportContext = buildReportContext(demographics);
+
   if (editable) {
+    const fieldId = row.id ?? row.parameter_id;
+    const currentValue = values[fieldId] ?? '';
+    const flag = resolveResultFlag(row, currentValue, reportContext);
     return (
       <input
         type="text"
-        className="clasmo-report-result-input"
-        value={values[row.id] ?? values[row.parameter_id] ?? ''}
-        onChange={(e) => onValueChange?.(row.id ?? row.parameter_id, e.target.value)}
+        className={`clasmo-report-result-input ${abnormalResultClass(flag)}`.trim()}
+        value={currentValue}
+        onChange={(e) => onValueChange?.(fieldId, e.target.value)}
         readOnly={Boolean(row.calculated)}
         aria-label={`Result for ${row.parameter_name}`}
       />
     );
   }
   if (row.result != null && String(row.result).trim() !== '') {
-    return <strong>{row.result}</strong>;
+    const text = String(row.result).trim();
+    const flag = resolveResultFlag(row, text, reportContext);
+    return (
+      <strong className={abnormalResultClass(flag) || undefined}>
+        {row.result}
+      </strong>
+    );
   }
   if (showSampleValues && row.sample_value) {
     const text = String(row.sample_value).trim();
+    const flag = resolveResultFlag(row, text, reportContext);
+    const multiline = text.includes('\n') ? 'clasmo-report-result-multiline' : '';
     return (
-      <strong className={text.includes('\n') ? 'clasmo-report-result-multiline' : ''} title="Example sample value">
+      <strong
+        className={`${multiline} ${abnormalResultClass(flag)}`.trim()}
+        title="Example sample value"
+      >
         {text}
       </strong>
     );
@@ -924,6 +952,7 @@ export default function ClasmoReportSheet({
                     <td className="clasmo-report-result-cell">
                       {resultDisplay(row, editable, values, onValueChange, {
                         showSampleValues: isSample && !isLive,
+                        demographics,
                       })}
                     </td>
                   </tr>
@@ -973,11 +1002,11 @@ export default function ClasmoReportSheet({
                     <td>
                       <span className="clasmo-report-param-name">{row.parameter_name}</span>
                       {row.method ? <div className="clasmo-report-method">Method: {row.method}</div> : null}
-                      {row.flag ? <div className="clasmo-report-method">{row.flag}{row.source === 'machine' ? ' · Machine' : ''}</div> : null}
                     </td>
                     <td className="clasmo-report-result-cell">
                       {resultDisplay(row, editable, values, onValueChange, {
                         showSampleValues: isSample && !isLive,
+                        demographics,
                       })}
                     </td>
                     <td>{row.unit || ''}</td>
@@ -1105,38 +1134,65 @@ function printClasmoReportInPlace() {
   window.setTimeout(cleanup, 1500);
 }
 
-/** Print / Save as PDF — official A4 Clasmo letterhead for every test. */
-export async function printClasmoReport() {
+async function inlineImagesInClone(clone) {
+  const imgs = Array.from(clone.querySelectorAll('img'));
+  await Promise.all(imgs.map(async (img) => {
+    const src = img.getAttribute('src');
+    if (!src || src.startsWith('data:')) return;
+    try {
+      const absolute = new URL(src, window.location.href).href;
+      const response = await fetch(absolute);
+      const blob = await response.blob();
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+      img.setAttribute('src', dataUrl);
+    } catch {
+      img.setAttribute('src', new URL(src, window.location.href).href);
+    }
+  }));
+}
+
+function cloneReportSheet(sheet) {
+  const clone = sheet.cloneNode(true);
+  clone.querySelectorAll('.no-print').forEach((node) => node.remove());
+  clone.querySelectorAll('img').forEach((img) => {
+    const src = img.getAttribute('src');
+    if (src) img.setAttribute('src', new URL(src, window.location.href).href);
+  });
+  clone.querySelectorAll('input').forEach((input) => {
+    input.setAttribute('value', input.value || '');
+  });
+  return clone;
+}
+
+async function collectClasmoReportSheetClones({ inlineImages = false } = {}) {
   const root = document.querySelector('.print-clasmo-reports-root');
   const sheets = root
     ? Array.from(root.querySelectorAll('.print-clasmo-report'))
     : Array.from(document.querySelectorAll('.print-clasmo-report'));
   if (!sheets.length) {
-    window.alert('No report sheet is ready to print.');
-    return;
+    throw new Error('No report sheet is ready to print.');
   }
 
   await Promise.all(sheets.map((sheet) => waitForImages(sheet)));
 
-  const clones = sheets.map((sheet) => {
-    const clone = sheet.cloneNode(true);
-    clone.querySelectorAll('.no-print').forEach((node) => node.remove());
-    clone.querySelectorAll('img').forEach((img) => {
-      const src = img.getAttribute('src');
-      if (src) img.setAttribute('src', new URL(src, window.location.href).href);
-    });
-    clone.querySelectorAll('input').forEach((input) => {
-      input.setAttribute('value', input.value || '');
-    });
-    return clone.outerHTML;
-  });
+  const clones = [];
+  for (const sheet of sheets) {
+    const clone = cloneReportSheet(sheet);
+    if (inlineImages) {
+      await inlineImagesInClone(clone);
+    }
+    clones.push(clone.outerHTML);
+  }
+  return clones;
+}
 
-  const stylesheets = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
-    .map((node) => `<link rel="stylesheet" href="${node.href}">`)
-    .join('\n');
-
-  const printCss = `
-    @page { size: A4 portrait; margin: 0; }
+const CLASMO_REPORT_PRINT_CSS = `
+    @page { size: 210mm 297mm; margin: 0; }
     html, body {
       margin: 0 !important;
       padding: 0 !important;
@@ -1145,38 +1201,43 @@ export async function printClasmoReport() {
       print-color-adjust: exact;
       font-family: Arial, Helvetica, sans-serif;
       color: #111;
-      width: 210mm;
+      width: 210mm !important;
     }
     .no-print { display: none !important; }
-    /* Block flow (not flex): Chrome orphans the letterhead when flex + break-inside:avoid. */
+    /* One A4 sheet per report — same flex layout as screen preview (210 × 297 mm). */
     .clasmo-report-sheet,
     .clasmo-report-sheet--a4 {
       width: 210mm !important;
+      height: 297mm !important;
       min-height: 297mm !important;
-      height: auto !important;
+      max-height: 297mm !important;
       max-width: 210mm !important;
       margin: 0 !important;
       border: none !important;
       box-shadow: none !important;
       border-radius: 0 !important;
-      overflow: visible !important;
+      overflow: hidden !important;
       page-break-after: always !important;
       break-after: page !important;
-      page-break-inside: auto !important;
-      break-inside: auto !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid-page !important;
       background: #fff !important;
-      display: block !important;
+      display: flex !important;
+      flex-direction: column !important;
       position: relative !important;
       box-sizing: border-box !important;
     }
     .clasmo-report-sheet:last-child {
-      page-break-after: auto !important;
-      break-after: auto !important;
+      page-break-after: avoid !important;
+      break-after: avoid-page !important;
     }
     .clasmo-report-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
       display: block !important;
       margin: 0 !important;
-      padding: 0 0 28mm !important;
+      padding: 0 !important;
+      overflow: hidden !important;
     }
     .clasmo-report-letterhead {
       margin: 0 !important;
@@ -1201,13 +1262,12 @@ export async function printClasmoReport() {
       object-fit: contain !important;
       object-position: bottom center !important;
     }
-    /* Keep footer anchored to the bottom of each sheet. */
+    /* Footer pinned to sheet bottom (in-flow flex, matches preview). */
     .clasmo-report-sheet > .clasmo-report-footer {
-      position: absolute !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
-      margin: 0 !important;
+      position: static !important;
+      flex-shrink: 0 !important;
+      margin-top: auto !important;
+      margin-bottom: 0 !important;
       padding: 0 !important;
       page-break-inside: avoid !important;
       break-inside: avoid !important;
@@ -1326,6 +1386,14 @@ export async function printClasmoReport() {
     }
     .clasmo-report-dual-ref td:last-child { text-align: right !important; font-weight: 600 !important; }
     .clasmo-report-param-name { color: #000 !important; font-weight: 700 !important; }
+    .clasmo-report-result-abnormal,
+    .clasmo-report-result-input.clasmo-report-result-abnormal,
+    .clasmo-report-result-cell .clasmo-report-result-abnormal {
+      color: #c62828 !important;
+      font-weight: 800 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
     .clasmo-report-method {
       margin-top: 2px !important;
       font-size: 9px !important;
@@ -1371,21 +1439,33 @@ export async function printClasmoReport() {
       width: 100%;
       text-align: center !important;
     }
+    .clasmo-report-download-hint {
+      margin: 0;
+      padding: 10px 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      background: #fff8e6;
+      border-bottom: 1px solid #e6d9a8;
+      color: #333;
+    }
+    @media print {
+      .clasmo-report-download-hint { display: none !important; }
+    }
   `;
 
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <base href="${window.location.origin}/" />
-  <title>Clasmo Diagnostics — Report</title>
-  ${stylesheets}
-  <style>${printCss}</style>
-</head>
-<body>
-${clones.join('\n')}
-<script>
+function buildClasmoReportDocument(clones, { autoPrint = false, includeStylesheets = true, downloadHint = false } = {}) {
+  const stylesheets = includeStylesheets
+    ? Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+      .map((node) => `<link rel="stylesheet" href="${node.href}">`)
+      .join('\n')
+    : '';
+
+  const hintHtml = downloadHint
+    ? '<p class="clasmo-report-download-hint no-print">Open this file and press <strong>Ctrl+P</strong> (or <strong>Cmd+P</strong>) → choose <strong>Save as PDF</strong> to export a PDF.</p>'
+    : '';
+
+  const printScript = autoPrint
+    ? `<script>
 (function () {
   function waitImages() {
     var imgs = Array.prototype.slice.call(document.images || []);
@@ -1411,10 +1491,70 @@ ${clones.join('\n')}
   if (document.readyState === 'complete') runPrint();
   else window.addEventListener('load', runPrint);
 })();
-</script>
+</script>`
+    : '';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="${window.location.origin}/" />
+  <title>Clasmo Diagnostics — Report</title>
+  ${stylesheets}
+  <style>${CLASMO_REPORT_PRINT_CSS}</style>
+</head>
+<body class="clasmo-print-doc">
+${hintHtml}
+${clones.join('\n')}
+${printScript}
 </body>
 </html>`;
+}
 
+function sanitizeDownloadFilename(value) {
+  return String(value || 'Clasmo-Report')
+    .trim()
+    .replace(/[^\w.-]+/g, '_')
+    .replace(/_+/g, '_')
+    .slice(0, 120) || 'Clasmo-Report';
+}
+
+/** Download report as a self-contained HTML file (open → Print → Save as PDF). */
+export async function downloadClasmoReport({ filename = 'Clasmo-Report.html' } = {}) {
+  const clones = await collectClasmoReportSheetClones({ inlineImages: true });
+  const html = buildClasmoReportDocument(clones, {
+    autoPrint: false,
+    includeStylesheets: false,
+    downloadHint: true,
+  });
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename.endsWith('.html') ? filename : `${filename}.html`;
+  link.rel = 'noopener';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => {
+    try { URL.revokeObjectURL(url); } catch { /* ignore */ }
+  }, 1000);
+}
+
+export { sanitizeDownloadFilename };
+
+/** Print / Save as PDF — official A4 Clasmo letterhead for every test. */
+export async function printClasmoReport() {
+  let clones;
+  try {
+    clones = await collectClasmoReportSheetClones({ inlineImages: false });
+  } catch (err) {
+    window.alert(err.message || 'No report sheet is ready to print.');
+    return;
+  }
+
+  const html = buildClasmoReportDocument(clones, { autoPrint: true, includeStylesheets: true });
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const win = window.open(url, '_blank');

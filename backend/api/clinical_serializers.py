@@ -1,7 +1,85 @@
 from rest_framework import serializers
 
+from .calculated_parameters import calculated_value_updates
 from .clinical_utils import calculate_flag, select_reference_range
 from .models import Patient, Registration, Report, ReportValue, Test, TestParameter
+
+
+def enriched_report_values(report, parameters, patient):
+    """Merge stored values with calculated parameters for display / print / download."""
+    param_list = list(parameters or [])
+    if not param_list:
+        return ReportValueSerializer(
+            report.values.select_related('parameter__test').all(),
+            many=True,
+            context={'patient': patient},
+        ).data
+
+    stored = {
+        row.parameter_id: row.value
+        for row in report.values.select_related('parameter__test').filter(
+            parameter_id__in=[parameter.id for parameter in param_list],
+        )
+    }
+    updates = calculated_value_updates(param_list, stored)
+    merged = dict(stored)
+    for param_id, calculated in updates.items():
+        if calculated:
+            merged[param_id] = calculated
+        elif param_id in updates:
+            merged.pop(param_id, None)
+
+    param_by_id = {parameter.id: parameter for parameter in param_list}
+    existing_by_param = {
+        row.parameter_id: row
+        for row in report.values.select_related('parameter__test').filter(
+            parameter_id__in=merged.keys(),
+        )
+    }
+
+    payload = []
+    for param_id, value in merged.items():
+        if not str(value or '').strip():
+            continue
+        parameter = param_by_id.get(param_id)
+        if parameter is None:
+            continue
+        existing = existing_by_param.get(param_id)
+        flag = calculate_flag(value, parameter, patient)
+        payload.append({
+            'id': existing.id if existing else None,
+            'parameter': param_id,
+            'parameter_name': parameter.parameter_name,
+            'unit': parameter.unit or '',
+            'method': parameter.method or '',
+            'sample_type': parameter.test.sample_type or '',
+            'test_id': parameter.test_id,
+            'test_name': parameter.test.name,
+            'value': value,
+            'locked': existing.locked if existing else False,
+            'flag': flag,
+            'source': existing.source if existing else 'manual',
+            'reference_range': select_reference_range(parameter, patient),
+            'reference_range_male': parameter.reference_range_male,
+            'reference_range_female': parameter.reference_range_female,
+            'reference_range_child': parameter.reference_range_child,
+            'reference_range_display': parameter.reference_range_display,
+            'critical_low': parameter.critical_low,
+            'critical_high': parameter.critical_high,
+            'report_note': parameter.test.report_note or '',
+            'report_comments': parameter.test.report_comments or '',
+            'clinical_significance': parameter.test.clinical_significance or '',
+            'report_extra_sections': parameter.test.report_extra_sections or {},
+        })
+
+    payload.sort(
+        key=lambda row: (
+            row.get('test_name') or '',
+            param_by_id[row['parameter']].sort_order,
+            row.get('parameter_name') or '',
+        ),
+    )
+    return payload
 
 
 class TestParameterSerializer(serializers.ModelSerializer):
@@ -36,6 +114,15 @@ class ReportValueSerializer(serializers.ModelSerializer):
     reference_range_male = serializers.CharField(source='parameter.reference_range_male', read_only=True)
     reference_range_female = serializers.CharField(source='parameter.reference_range_female', read_only=True)
     reference_range_child = serializers.CharField(source='parameter.reference_range_child', read_only=True)
+    reference_range_display = serializers.CharField(source='parameter.reference_range_display', read_only=True)
+    critical_low = serializers.DecimalField(
+        source='parameter.critical_low', max_digits=12, decimal_places=4,
+        read_only=True, allow_null=True,
+    )
+    critical_high = serializers.DecimalField(
+        source='parameter.critical_high', max_digits=12, decimal_places=4,
+        read_only=True, allow_null=True,
+    )
     report_note = serializers.CharField(source='parameter.test.report_note', read_only=True)
     report_comments = serializers.CharField(source='parameter.test.report_comments', read_only=True)
     clinical_significance = serializers.CharField(source='parameter.test.clinical_significance', read_only=True)
@@ -47,6 +134,7 @@ class ReportValueSerializer(serializers.ModelSerializer):
             'id', 'parameter', 'parameter_name', 'unit', 'method', 'sample_type',
             'test_id', 'test_name', 'value', 'locked', 'flag', 'source', 'reference_range',
             'reference_range_male', 'reference_range_female', 'reference_range_child',
+            'reference_range_display', 'critical_low', 'critical_high',
             'report_note', 'report_comments', 'clinical_significance', 'report_extra_sections',
         ]
 
@@ -96,11 +184,15 @@ class ReportSerializer(serializers.ModelSerializer):
 
     def get_values(self, obj):
         patient = self.context.get('patient') or obj.registration.patient
-        return ReportValueSerializer(
-            obj.values.select_related('parameter__test').all(),
-            many=True,
-            context={'patient': patient},
-        ).data
+        parameters = self.context.get('parameters')
+        if parameters is None:
+            parameters = list(
+                TestParameter.objects.filter(
+                    test_id__in=obj.registration.tests.values_list('test_id', flat=True),
+                    is_active=True,
+                ).select_related('test'),
+            )
+        return enriched_report_values(obj, parameters, patient)
 
 
 class ReportValueInputSerializer(serializers.Serializer):

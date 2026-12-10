@@ -1,4 +1,4 @@
-/** Report preview + browser Save as PDF (print dialog). */
+/** Report preview with automatic HTML download (`download=1`). */
 export function reportPreviewUrl(registrationId, { letterhead = true, download = true } = {}) {
   const params = new URLSearchParams({ id: String(registrationId) });
   if (!letterhead) params.set('letterhead', '0');

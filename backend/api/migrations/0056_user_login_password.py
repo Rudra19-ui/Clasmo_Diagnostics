@@ -8,9 +8,15 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.AddField(
-            model_name='user',
-            name='login_password',
-            field=models.CharField(blank=True, default='', max_length=128),
+        # Column added in 0045 before seed helpers that set login_password.
+        migrations.SeparateDatabaseAndState(
+            state_operations=[
+                migrations.AddField(
+                    model_name='user',
+                    name='login_password',
+                    field=models.CharField(blank=True, default='', max_length=128),
+                ),
+            ],
+            database_operations=[],
         ),
     ]

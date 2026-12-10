@@ -11,6 +11,7 @@ import {
   validateSampleBarcodes,
 } from '../../utils/barcodeScan';
 import { getEntrySectionPaths } from '../../utils/entrySection';
+import { groupTestsBySampleType, sampleTypeKey } from '../../utils/sampleTypeUtils';
 import { withEffectivePrice } from '../../utils/testPricing';
 
 function formatHoursLeft(hours) {
@@ -23,30 +24,10 @@ function formatHoursLeft(hours) {
   return `${h}h ${m}m left`;
 }
 
-function getSampleTypes(sampleType) {
-  const raw = (sampleType || 'General').trim();
-  const parts = raw.split(/[,/|]/).map((part) => part.trim()).filter(Boolean);
-  return parts.length ? parts : ['General'];
-}
-
 function getFranchiseBillAmount(test) {
   const mrp = Number(test.mrp || 0);
   if (mrp > 0) return mrp;
   return Number(test.price || 0);
-}
-
-function buildSampleGroups(tests) {
-  const groups = new Map();
-  tests.forEach((test) => {
-    getSampleTypes(test.sample_type).forEach((sampleType) => {
-      if (!groups.has(sampleType)) groups.set(sampleType, []);
-      groups.get(sampleType).push(test);
-    });
-  });
-  return [...groups.entries()].map(([sampleType, groupTests]) => ({
-    sampleType,
-    tests: groupTests,
-  }));
 }
 
 function patientFromRegistration(registration) {
@@ -191,27 +172,27 @@ export default function EditEntry() {
     linkedBarcodes.forEach((row) => {
       const sampleType = String(row.sample_type || '').trim();
       if (sampleType && row.is_active !== false) {
-        map.set(sampleType.toLowerCase(), row.barcode);
+        map.set(sampleTypeKey(sampleType), row.barcode);
       }
     });
     return map;
   }, [linkedBarcodes]);
 
   const newSampleGroups = useMemo(
-    () => buildSampleGroups(newlyAddedTests),
+    () => groupTestsBySampleType(newlyAddedTests),
     [newlyAddedTests],
   );
 
   const sampleGroupsNeedingBarcode = useMemo(
     () => newSampleGroups.filter(
-      (group) => !linkedSampleTypes.has(group.sampleType.toLowerCase()),
+      (group) => !linkedSampleTypes.has(sampleTypeKey(group.sampleType)),
     ),
     [newSampleGroups, linkedSampleTypes],
   );
 
   const sampleGroupsAlreadyLinked = useMemo(
     () => newSampleGroups.filter(
-      (group) => linkedSampleTypes.has(group.sampleType.toLowerCase()),
+      (group) => linkedSampleTypes.has(sampleTypeKey(group.sampleType)),
     ),
     [newSampleGroups, linkedSampleTypes],
   );
@@ -562,7 +543,7 @@ export default function EditEntry() {
                             <li key={sampleType}>
                               {sampleType}
                               {' — '}
-                              {linkedSampleTypes.get(sampleType.toLowerCase())}
+                              {linkedSampleTypes.get(sampleTypeKey(sampleType))}
                             </li>
                           ))}
                         </ul>

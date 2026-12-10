@@ -1,0 +1,91 @@
+import { applyCalculatedParameterValues, isCalculatedParameter } from './calculatedParameters';
+import { calculateResultFlag, buildReportContext } from './resultFlags';
+
+/** Merge stored report values with client-side calculated parameters. */
+export function mergeReportValues(report) {
+  const parameters = report?.parameters || [];
+  const stored = {};
+  (report?.values || []).forEach((v) => {
+    stored[v.parameter] = v.value;
+  });
+  parameters.forEach((p) => {
+    if (stored[p.id] === undefined) stored[p.id] = '';
+  });
+  if (!parameters.length) return stored;
+  return applyCalculatedParameterValues(parameters, stored);
+}
+
+function legacyValueGroups(values) {
+  const groups = {};
+  (values || []).forEach((v) => {
+    const key = v.test_name || 'General';
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(v);
+  });
+  return groups;
+}
+
+/**
+ * Build report sheet rows grouped by test — includes calculated results for preview / print / download.
+ */
+export function groupReportParameters(report) {
+  const parameters = report?.parameters || [];
+  if (!parameters.length) {
+    return legacyValueGroups(report?.values);
+  }
+
+  const merged = mergeReportValues(report);
+  const patient = buildReportContext({
+    patient_age: report?.patient_age,
+    age_years: report?.patient_age,
+    gender: report?.patient_gender,
+    patient_gender: report?.patient_gender,
+    patient_details: report?.patient_details,
+  });
+
+  const groups = {};
+  parameters.forEach((p) => {
+    const key = p.test_name || 'General';
+    if (!groups[key]) groups[key] = [];
+    const existing = (report.values || []).find((v) => v.parameter === p.id);
+    const result = merged[p.id] ?? existing?.value ?? '';
+    const row = {
+      id: p.id,
+      parameter_id: p.id,
+      parameter_name: p.parameter_name,
+      sort_order: p.sort_order ?? 0,
+      result,
+      unit: p.unit || existing?.unit || '',
+      reference_range: existing?.reference_range,
+      reference_range_male: p.reference_range_male,
+      reference_range_female: p.reference_range_female,
+      reference_range_child: p.reference_range_child,
+      reference_range_display: p.reference_range_display,
+      critical_low: p.critical_low ?? existing?.critical_low,
+      critical_high: p.critical_high ?? existing?.critical_high,
+      method: p.method || existing?.method || '',
+      flag: existing?.flag || calculateResultFlag(result, {
+        ...p,
+        reference_range: existing?.reference_range,
+      }, patient),
+      source: existing?.source || (isCalculatedParameter(p) ? 'calculated' : ''),
+      calculated: isCalculatedParameter(p),
+    };
+    groups[key].push(row);
+  });
+
+  Object.values(groups).forEach((rows) => {
+    rows.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+  });
+  return groups;
+}
+
+export function buildSubmitValuesPayload(parameters, values) {
+  const merged = applyCalculatedParameterValues(parameters || [], values || {});
+  return Object.entries(merged)
+    .filter(([, v]) => String(v).trim() !== '')
+    .map(([parameter_id, value]) => ({
+      parameter_id: Number(parameter_id),
+      value: String(value),
+    }));
+}

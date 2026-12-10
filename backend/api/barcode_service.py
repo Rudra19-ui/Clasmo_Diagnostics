@@ -43,13 +43,21 @@ def split_sample_types(sample_type):
     return parts if parts else ['General']
 
 
+def sample_type_key(value):
+    cleaned = (value or '').strip()
+    return cleaned.casefold() if cleaned else 'general'
+
+
 def sample_types_for_test_ids(test_ids):
-    required = set()
+    """Map normalized sample-type key -> display label (one barcode per physical sample)."""
+    required = {}
     if not test_ids:
         return required
     for row in Test.objects.filter(id__in=test_ids).only('sample_type'):
         for sample_type in split_sample_types(row.sample_type):
-            required.add(sample_type)
+            key = sample_type_key(sample_type)
+            if key not in required:
+                required[key] = sample_type
     return required
 
 
@@ -73,13 +81,12 @@ def assert_required_sample_barcodes(*, test_ids, barcodes_data):
                 f'{sample_type}: barcode and confirmation do not match.',
                 field='sample_barcodes',
             )
-        provided[sample_type] = barcode
+        provided[sample_type_key(sample_type)] = barcode
 
-    for sample_type in sorted(required_types, key=str.casefold):
-        barcode = provided.get(sample_type)
-        if not barcode:
+    for key, label in sorted(required_types.items(), key=lambda item: item[0]):
+        if not provided.get(key):
             raise BarcodeLinkError(
-                f'{sample_type}: enter the barcode number.',
+                f'{label}: enter the barcode number.',
                 field='sample_barcodes',
             )
 
@@ -160,7 +167,7 @@ def link_sample_barcodes(*, patient, registration=None, barcodes_data, user=None
         if registration and sample_type:
             PatientSampleBarcode.objects.filter(
                 registration=registration,
-                sample_type=sample_type,
+                sample_type__iexact=sample_type,
                 is_active=True,
             ).exclude(barcode=barcode).update(is_active=False)
 

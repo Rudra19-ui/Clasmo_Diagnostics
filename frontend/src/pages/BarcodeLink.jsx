@@ -3,11 +3,7 @@ import Footer from '../components/Footer';
 import Layout from '../components/Layout';
 import BarcodeLinkForm, { validateBarcodePayload } from '../components/BarcodeLinkForm';
 import { api } from '../services/api';
-
-function getPrimarySampleType(sampleType) {
-  const raw = (sampleType || 'General').trim();
-  return raw.split(/[,/|]/)[0].trim() || 'General';
-}
+import { groupTestsBySampleType, sampleTypeKey } from '../utils/sampleTypeUtils';
 
 export default function BarcodeLink() {
   const [patientId, setPatientId] = useState('');
@@ -24,14 +20,19 @@ export default function BarcodeLink() {
   const [linkedBarcodes, setLinkedBarcodes] = useState([]);
 
   const updateBarcode = (sampleType, field, value) => {
-    setSampleBarcodes((prev) => ({
-      ...prev,
-      [sampleType]: {
-        enter: prev[sampleType]?.enter || '',
-        confirm: prev[sampleType]?.confirm || '',
-        [field]: value,
-      },
-    }));
+    const key = sampleTypeKey(sampleType);
+    setSampleBarcodes((prev) => {
+      const existingKey = Object.keys(prev).find((label) => sampleTypeKey(label) === key);
+      const storageKey = existingKey || sampleType;
+      return {
+        ...prev,
+        [storageKey]: {
+          enter: prev[storageKey]?.enter || '',
+          confirm: prev[storageKey]?.confirm || '',
+          [field]: value,
+        },
+      };
+    });
   };
 
   const handleLookup = async () => {
@@ -71,15 +72,12 @@ export default function BarcodeLink() {
       setPatientId(patient.patient_id || pid);
       setLabCode(registration.lab_code || code);
 
-      const groups = new Map();
-      (registration.tests || []).forEach((item) => {
-        const sampleType = getPrimarySampleType(item.sample_type || item.test?.sample_type);
-        if (!groups.has(sampleType)) groups.set(sampleType, []);
-        groups.get(sampleType).push({
-          name: item.test_name || item.test?.name || 'Test',
-        });
-      });
-      const nextGroups = [...groups.entries()].map(([sampleType, tests]) => ({ sampleType, tests }));
+      const catalogTests = (registration.tests || []).map((item) => ({
+        id: (typeof item.test === 'object' ? item.test?.id : item.test) || item.test_id,
+        name: item.test_name || item.test?.name || 'Test',
+        sample_type: item.sample_type || item.test?.sample_type,
+      }));
+      const nextGroups = groupTestsBySampleType(catalogTests);
       setSampleGroups(nextGroups.length ? nextGroups : [{ sampleType: 'General', tests: [] }]);
 
       const existing = await api.getPatientBarcodes({

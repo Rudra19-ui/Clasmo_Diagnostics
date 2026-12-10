@@ -1,3 +1,5 @@
+import { sampleTypeKey } from './sampleTypeUtils';
+
 /** Strip scanner control characters but keep HIBC/GS1 printable symbols (+ / $ etc.). */
 export function sanitizeBarcodeScannedValue(value) {
   return String(value ?? '')
@@ -5,10 +7,17 @@ export function sanitizeBarcodeScannedValue(value) {
     .trim();
 }
 
+function getBarcodeEntry(sampleBarcodes, sampleType) {
+  if (sampleBarcodes[sampleType]) return sampleBarcodes[sampleType];
+  const key = sampleTypeKey(sampleType);
+  const alias = Object.keys(sampleBarcodes).find((label) => sampleTypeKey(label) === key);
+  return alias ? sampleBarcodes[alias] : undefined;
+}
+
 export function buildSampleBarcodePayload(sampleGroups, sampleBarcodes) {
   return sampleGroups
     .map(({ sampleType, tests = [] }) => {
-      const entry = sampleBarcodes[sampleType];
+      const entry = getBarcodeEntry(sampleBarcodes, sampleType);
       const barcode = sanitizeBarcodeScannedValue(entry?.enter);
       if (!barcode) return null;
       const confirm = sanitizeBarcodeScannedValue(entry?.confirm);
@@ -50,7 +59,7 @@ export function validateSampleBarcodes(sampleGroups, sampleBarcodes, { required 
   const seenByBarcode = new Map();
 
   for (const { sampleType } of sampleGroups) {
-    const entry = sampleBarcodes[sampleType];
+    const entry = getBarcodeEntry(sampleBarcodes, sampleType);
     const barcode = sanitizeBarcodeScannedValue(entry?.enter);
     const confirm = sanitizeBarcodeScannedValue(entry?.confirm);
 
@@ -71,15 +80,15 @@ export function validateSampleBarcodes(sampleGroups, sampleBarcodes, { required 
       return `${sampleType}: barcode and confirmation do not match.`;
     }
 
-    const key = barcode.toUpperCase();
-    const previousType = seenByBarcode.get(key);
-    if (previousType && previousType !== sampleType) {
+    const barcodeKey = barcode.toUpperCase();
+    const previousType = seenByBarcode.get(barcodeKey);
+    if (previousType && sampleTypeKey(previousType) !== sampleTypeKey(sampleType)) {
       return (
         `Barcode ${barcode} cannot be used for both ${previousType} and ${sampleType}. `
         + 'Use a different barcode for each sample type.'
       );
     }
-    seenByBarcode.set(key, sampleType);
+    seenByBarcode.set(barcodeKey, sampleType);
   }
   return '';
 }
@@ -98,15 +107,15 @@ export function validateBarcodePayload(barcodesPayload) {
     if (!barcode) return `${label}: scan or enter the preprinted barcode.`;
     if (barcode !== confirm) return `${label}: barcode and confirmation do not match.`;
 
-    const key = barcode.toUpperCase();
-    const previousType = seenByBarcode.get(key);
-    if (previousType && previousType !== label) {
+    const barcodeKey = barcode.toUpperCase();
+    const previousType = seenByBarcode.get(barcodeKey);
+    if (previousType && sampleTypeKey(previousType) !== sampleTypeKey(label)) {
       return (
         `Barcode ${barcode} cannot be used for both ${previousType} and ${label}. `
         + 'Use a different barcode for each sample type.'
       );
     }
-    seenByBarcode.set(key, label);
+    seenByBarcode.set(barcodeKey, label);
   }
   return '';
 }

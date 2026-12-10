@@ -5,6 +5,7 @@ from django.test import TestCase
 
 from api.barcode_service import (
     BarcodeLinkError,
+    assert_required_sample_barcodes,
     link_sample_barcodes,
     mark_registration_sample_scanned,
     mark_sample_barcode_scanned,
@@ -178,3 +179,26 @@ class SampleBarcodeFilterTests(TestCase):
         self.assertIsNotNone(link.sample_scanned_at)
         self.assertEqual(self.registration.status, Registration.STATUS_COLLECTION)
         self.assertTrue(registration_reception_scanned(self.registration))
+
+    def test_assert_required_accepts_one_barcode_for_same_sample_type_variants(self):
+        serum_a = Test.objects.create(
+            name='Serum Test A',
+            price=Decimal('100'),
+            sample_type='Serum',
+            category=self.category,
+        )
+        serum_b = Test.objects.create(
+            name='Serum Test B',
+            price=Decimal('120'),
+            sample_type='SERUM',
+            category=self.category,
+        )
+        assert_required_sample_barcodes(
+            test_ids=[serum_a.id, serum_b.id],
+            barcodes_data=[{
+                'sample_type': 'Serum',
+                'barcode': 'SERUM-SHARED-001',
+                'confirm_barcode': 'SERUM-SHARED-001',
+                'test_ids': [serum_a.id, serum_b.id],
+            }],
+        )

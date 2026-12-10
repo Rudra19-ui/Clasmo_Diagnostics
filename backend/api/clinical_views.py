@@ -155,11 +155,15 @@ class ReportDetailView(APIView):
                 ).data,
             })
 
-        serializer = ReportSerializer(report, context={'patient': registration.patient})
+        parameters = list(self._parameters_for_registration(registration))
+        serializer = ReportSerializer(
+            report,
+            context={'patient': registration.patient, 'parameters': parameters},
+        )
         data = serializer.data
         data['patient_details'] = _patient_details_payload(registration)
         data['parameters'] = TestParameterSerializer(
-            self._parameters_for_registration(registration),
+            parameters,
             many=True,
         ).data
         # Franchise accounts only receive result values after pathologist approval.
@@ -294,9 +298,14 @@ class ReportDetailView(APIView):
             registration.save(update_fields=['status'])
 
         report.refresh_from_db()
-        serializer = ReportSerializer(report, context={'patient': patient})
+        parameters = list(self._parameters_for_registration(registration))
+        serializer = ReportSerializer(
+            report,
+            context={'patient': patient, 'parameters': parameters},
+        )
         data = serializer.data
         data['patient_details'] = _patient_details_payload(registration)
+        data['parameters'] = TestParameterSerializer(parameters, many=True).data
         data['parameters'] = TestParameterSerializer(
             self._parameters_for_registration(registration),
             many=True,

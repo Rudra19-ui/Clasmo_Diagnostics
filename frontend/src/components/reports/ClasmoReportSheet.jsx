@@ -514,7 +514,7 @@ function demoValue(value) {
 /** Department line between the test title and the TEST DESCRIPTION row. */
 export function reportDepartmentLabel(title = '') {
   const text = String(title || '');
-  if (/complete blood count|\bcbc\b|haemogram|hemogram/i.test(text)) return 'Haematology';
+  if (/complete blood count|\bcbc\b|haemogram|hemogram/i.test(text)) return 'Hematology';
   return '';
 }
 
@@ -1356,8 +1356,8 @@ const CLASMO_REPORT_PRINT_CSS = `
       font-size: 15px !important;
       font-weight: 800 !important;
       color: #000 !important;
-      background: #fff !important;
-      border: 1px solid #000 !important;
+      background: transparent !important;
+      border: none !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -1399,10 +1399,20 @@ const CLASMO_REPORT_PRINT_CSS = `
     .clasmo-report-table th {
       background: #fff !important;
       color: #000 !important;
-      font-weight: 800 !important;
+      font-weight: 400 !important;
+      font-size: 13px !important;
+      padding: 2.6mm 2.5mm !important;
       text-align: left !important;
+      border-top: 1px solid #000 !important;
+      border-bottom: 1px solid #000 !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
+    }
+    .clasmo-report-table th:first-child {
+      border-left: 1px solid #000 !important;
+    }
+    .clasmo-report-table th:last-child {
+      border-right: 1px solid #000 !important;
     }
     .clasmo-report-dual-ref th {
       background: #d6eef7 !important;
@@ -1422,7 +1432,7 @@ const CLASMO_REPORT_PRINT_CSS = `
       text-align: center !important;
     }
     .clasmo-report-dual-ref td:last-child { text-align: right !important; font-weight: 600 !important; }
-    .clasmo-report-param-name { color: #000 !important; font-weight: 700 !important; }
+    .clasmo-report-param-name { color: #000 !important; font-weight: 700 !important; font-size: 11px !important; }
     .clasmo-report-result-abnormal,
     .clasmo-report-result-input.clasmo-report-result-abnormal,
     .clasmo-report-result-cell .clasmo-report-result-abnormal {
@@ -1433,7 +1443,7 @@ const CLASMO_REPORT_PRINT_CSS = `
     }
     .clasmo-report-method {
       margin-top: 2px !important;
-      font-size: 9px !important;
+      font-size: 8px !important;
       color: #000 !important;
       opacity: 0.35 !important;
       text-transform: uppercase !important;

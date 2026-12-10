@@ -2,7 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Footer from '../../components/Footer';
 import Layout from '../../components/Layout';
-import ClasmoReportSheet, { printClasmoReport } from '../../components/reports/ClasmoReportSheet';
+import ClasmoReportSheet, {
+  downloadClasmoReport,
+  printClasmoReport,
+  sanitizeDownloadFilename,
+} from '../../components/reports/ClasmoReportSheet';
 import ReportFormatEditor from './ReportFormatEditor';
 import { api } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -56,6 +60,7 @@ export default function SampleReport() {
   const [packageReports, setPackageReports] = useState([]);
   const [packageLoading, setPackageLoading] = useState(false);
   const [packageError, setPackageError] = useState('');
+  const [downloading, setDownloading] = useState(false);
   const [editorMode, setEditorMode] = useState('');
   const [formatRevision, setFormatRevision] = useState(0);
 
@@ -316,6 +321,20 @@ export default function SampleReport() {
     ? (patientReport?.demographics || PLACEHOLDER_DEMOGRAPHICS)
     : PLACEHOLDER_DEMOGRAPHICS;
   const title = patientReport?.test_name || selectedTest?.name || '';
+
+  const handleDownloadPdf = useCallback(async () => {
+    setDownloading(true);
+    setReportError('');
+    try {
+      const label = demographics.lab_code || title || packageInfo?.name || 'sample-report';
+      const filename = `${sanitizeDownloadFilename(`Clasmo-Report-${label}`)}.html`;
+      await downloadClasmoReport({ filename });
+    } catch (err) {
+      setReportError(err.message || 'Download failed.');
+    } finally {
+      setDownloading(false);
+    }
+  }, [demographics.lab_code, title, packageInfo?.name]);
   const liveRows = (patientReport?.rows || []).map((row) => ({
     ...row,
     id: row.parameter_id,
@@ -452,11 +471,19 @@ export default function SampleReport() {
               </Link>
               <button
                 type="button"
-                className="sample-report-btn"
+                className="sample-report-btn sample-report-btn--secondary"
                 onClick={() => { printClasmoReport(); }}
                 disabled={packageLoading || !packageReports.length}
               >
-                Print / PDF ({packageReports.length || 0} sheets)
+                Print ({packageReports.length || 0} sheets)
+              </button>
+              <button
+                type="button"
+                className="sample-report-btn"
+                onClick={handleDownloadPdf}
+                disabled={downloading || packageLoading || !packageReports.length}
+              >
+                {downloading ? 'Downloading…' : 'Download PDF'}
               </button>
             </div>
           ) : (
@@ -482,12 +509,18 @@ export default function SampleReport() {
                 type="button"
                 className="sample-report-btn sample-report-btn--secondary"
                 onClick={() => { printClasmoReport(); }}
+                disabled={!isLive && !selectedTest}
               >
                 Print / PDF
               </button>
-              <Link to="/device/test-result-batch" className="sample-report-btn sample-report-btn--secondary">
-                Capture machine results
-              </Link>
+              <button
+                type="button"
+                className="sample-report-btn"
+                onClick={handleDownloadPdf}
+                disabled={downloading || (!isLive && !selectedTest)}
+              >
+                {downloading ? 'Downloading…' : 'Download PDF'}
+              </button>
             </form>
           )}
           {reportError && <p className="change-password-message error">{reportError}</p>}

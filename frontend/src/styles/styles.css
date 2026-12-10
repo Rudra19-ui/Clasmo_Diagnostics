@@ -8863,6 +8863,8 @@ input, select, textarea, button {
 }
 
 .clasmo-report-end-marker {
+  display: block;
+  width: 100%;
   text-align: center;
   margin: 18px 0 8px;
   font-size: 13px;
@@ -8998,6 +9000,36 @@ input, select, textarea, button {
 }
 
 .clasmo-report-clinical p:last-child {
+  margin-bottom: 0;
+}
+
+.clasmo-report-clinical-box {
+  margin: 0 18px 12px 22px;
+  padding: 10px 12px;
+  border: 1px solid #000;
+  background: #fff;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--clasmo-ink);
+  box-sizing: border-box;
+}
+
+.clasmo-report-clinical-box h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #000;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.clasmo-report-clinical-box p {
+  margin: 0 0 8px;
+  text-align: justify;
+}
+
+.clasmo-report-clinical-box p:last-child {
   margin-bottom: 0;
 }
 
@@ -9302,8 +9334,37 @@ input, select, textarea, button {
   body.printing-clasmo-report .clasmo-report-clinical {
     margin: 0 4mm 2mm 5mm !important;
     padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
     font-size: 9px !important;
     line-height: 1.32 !important;
+  }
+
+  body.printing-clasmo-report .clasmo-report-clinical-box {
+    margin: 0 4mm 2mm 5mm !important;
+    padding: 2.5mm 3mm !important;
+    border: 1px solid #000 !important;
+    background: #fff !important;
+    font-size: 9px !important;
+    line-height: 1.32 !important;
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.printing-clasmo-report .clasmo-report-clinical-box h4 {
+    margin: 0 0 3px !important;
+    font-size: 10.5px !important;
+    color: #000 !important;
+  }
+
+  body.printing-clasmo-report .clasmo-report-end-marker {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 3mm 0 2mm !important;
+    font-size: 10px !important;
+    color: #000 !important;
   }
 
   body.printing-clasmo-report .clasmo-report-clinical h4,

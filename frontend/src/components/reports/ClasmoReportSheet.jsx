@@ -65,6 +65,32 @@ export function isTestosteroneTotalReport(title = '') {
   return /testosterone\s*-\s*total/i.test(String(title || '').trim());
 }
 
+const CLINICAL_BOX_INLINE_STYLE = {
+  border: '1px solid #000',
+  background: '#fff',
+  padding: '10px 12px',
+  boxSizing: 'border-box',
+};
+
+const END_MARKER_INLINE_STYLE = {
+  display: 'block',
+  width: '100%',
+  textAlign: 'center',
+  margin: '18px 0 8px',
+};
+
+function ClinicalBoxSection({ title, className = '', children }) {
+  return (
+    <div
+      className={`clasmo-report-clinical-box${className ? ` ${className}` : ''}`}
+      style={CLINICAL_BOX_INLINE_STYLE}
+    >
+      {title ? <h4>{title}</h4> : null}
+      {children}
+    </div>
+  );
+}
+
 function TestosteroneClinicalNotes({ text = '' }) {
   const lines = String(text || '').split('\n').map((line) => line.trim()).filter(Boolean);
   if (!lines.length) return null;
@@ -92,8 +118,7 @@ function TestosteroneClinicalNotes({ text = '' }) {
   flushBullets();
 
   return (
-    <div className="clasmo-report-clinical clasmo-report-testosterone-notes">
-      <h4>Clinical significance :</h4>
+    <ClinicalBoxSection title="Clinical significance :" className="clasmo-report-testosterone-notes">
       {blocks.map((block) => {
         if (block.type === 'heading') {
           return <p key={block.line}><strong>{block.line}</strong></p>;
@@ -111,7 +136,7 @@ function TestosteroneClinicalNotes({ text = '' }) {
           <p key={block.line.slice(0, 48)} style={{ whiteSpace: 'pre-wrap' }}>{block.line}</p>
         );
       })}
-    </div>
+    </ClinicalBoxSection>
   );
 }
 
@@ -937,7 +962,7 @@ export default function ClasmoReportSheet({
               );
             })}
             {endOfReport ? (
-              <p className="clasmo-report-end-marker">{endOfReport}</p>
+              <p className="clasmo-report-end-marker" style={END_MARKER_INLINE_STYLE}>{endOfReport}</p>
             ) : null}
           </div>
         ) : null}
@@ -1050,10 +1075,9 @@ export default function ClasmoReportSheet({
         {isHbA1cReport ? <HbA1cGuidanceSections reportExtraSections={reportExtraSections} /> : null}
 
         {reportNote ? (
-          <div className="clasmo-report-clinical">
-            <h4>Note :</h4>
+          <ClinicalBoxSection title="Note :">
             <p style={{ whiteSpace: 'pre-wrap' }}>{reportNote}</p>
-          </div>
+          </ClinicalBoxSection>
         ) : null}
 
         {showCommentsBlock ? (
@@ -1083,16 +1107,15 @@ export default function ClasmoReportSheet({
           <TestosteroneClinicalNotes text={clinicalCustom} />
         ) : null}
         {clinicalParas.length > 0 && !isThyroidProfile3Report && !isTestosteroneTotal ? (
-          <div className="clasmo-report-clinical">
-            <h4>Clinical significance :</h4>
+          <ClinicalBoxSection title="Clinical significance :">
             {clinicalParas.map((para) => (
               <p key={para.slice(0, 48)} style={{ whiteSpace: 'pre-wrap' }}>{para}</p>
             ))}
-          </div>
+          </ClinicalBoxSection>
         ) : null}
 
         {!isNarrative && isEndMarker ? (
-          <p className="clasmo-report-end-marker">{endOfReport}</p>
+          <p className="clasmo-report-end-marker" style={END_MARKER_INLINE_STYLE}>{endOfReport}</p>
         ) : null}
       </div>
 
@@ -1192,6 +1215,8 @@ function cloneReportSheet(sheet) {
   applyReportTitleBarStyles(clone);
   applyReportTableHeaderStyles(clone);
   applyReportParameterNameStyles(clone);
+  applyReportClinicalBoxStyles(clone);
+  applyReportEndMarkerStyles(clone);
   return clone;
 }
 
@@ -1239,6 +1264,24 @@ function applyReportParameterNameStyles(root) {
   root.querySelectorAll('.clasmo-report-param-name').forEach((node) => {
     node.style.fontWeight = '800';
     node.style.color = '#000';
+  });
+}
+
+function applyReportClinicalBoxStyles(root) {
+  root.querySelectorAll('.clasmo-report-clinical-box').forEach((node) => {
+    node.style.setProperty('border', '1px solid #000', 'important');
+    node.style.setProperty('background', '#fff', 'important');
+    node.style.setProperty('padding', '10px 12px', 'important');
+    node.style.setProperty('box-sizing', 'border-box', 'important');
+  });
+}
+
+function applyReportEndMarkerStyles(root) {
+  root.querySelectorAll('.clasmo-report-end-marker').forEach((node) => {
+    node.style.setProperty('display', 'block', 'important');
+    node.style.setProperty('width', '100%', 'important');
+    node.style.setProperty('text-align', 'center', 'important');
+    node.style.setProperty('margin', '18px 0 8px', 'important');
   });
 }
 
@@ -1490,6 +1533,40 @@ const CLASMO_REPORT_PRINT_CSS = `
       font-size: 9px !important;
       line-height: 1.35 !important;
     }
+    .clasmo-report-clinical-box {
+      margin: 0 10mm 2mm 12mm !important;
+      padding: 2.5mm 3mm !important;
+      border: 1px solid #000 !important;
+      background: #fff !important;
+      font-size: 9px !important;
+      line-height: 1.35 !important;
+      box-sizing: border-box !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .clasmo-report-clinical-box h4 {
+      margin: 0 0 3px !important;
+      font-size: 10.5px !important;
+      color: #000 !important;
+      text-decoration: underline !important;
+      text-underline-offset: 2px !important;
+      font-weight: 800 !important;
+    }
+    .clasmo-report-clinical-box p {
+      margin: 0 0 2mm !important;
+      text-align: justify !important;
+    }
+    .clasmo-report-clinical-box p:last-child {
+      margin-bottom: 0 !important;
+    }
+    .clasmo-report-end-marker {
+      display: block !important;
+      width: 100% !important;
+      margin: 3mm 0 2mm !important;
+      text-align: center !important;
+      font-size: 10px !important;
+      color: #000 !important;
+    }
     .clasmo-report-clinical h4 {
       margin: 0 0 3px !important;
       font-size: 10.5px !important;
@@ -1531,6 +1608,16 @@ const CLASMO_REPORT_PRINT_CSS = `
     }
     @media print {
       .clasmo-report-download-hint { display: none !important; }
+      .clasmo-report-clinical-box {
+        border: 1px solid #000 !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .clasmo-report-end-marker {
+        text-align: center !important;
+        width: 100% !important;
+      }
     }
   `;
 

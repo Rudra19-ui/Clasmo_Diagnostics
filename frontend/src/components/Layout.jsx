@@ -38,7 +38,6 @@ export default function Layout({ activePage, children }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { navOpen, openMenu, setOpenMenu, closeNav, toggleNav, rememberSidebarScroll, getSidebarScroll } = useNav();
-  const [globalQuery, setGlobalQuery] = useState('');
   const [language, setLanguage] = useState(readStoredLanguage);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -100,13 +99,6 @@ export default function Layout({ activePage, children }) {
   const showUtilityNote = (message) => {
     setUtilityNote(message);
     window.setTimeout(() => setUtilityNote(''), 2500);
-  };
-
-  const handleGlobalSearch = (event) => {
-    event.preventDefault();
-    const query = globalQuery.trim();
-    if (!query) return;
-    navigate(`/search?q=${encodeURIComponent(query)}`);
   };
 
   const handlePayments = () => {
@@ -236,18 +228,6 @@ export default function Layout({ activePage, children }) {
             </button>
             <LandingBrandTitle showLogo compact className="app-brand-header app-brand-header-compact" />
           </div>
-
-          {!isPathologist && (
-            <form className="global-search" onSubmit={handleGlobalSearch}>
-              <input
-                type="search"
-                value={globalQuery}
-                onChange={(event) => setGlobalQuery(event.target.value)}
-                placeholder="Search by Name, Labcode, Mobile Number, Adhar Number"
-                aria-label="Global search"
-              />
-            </form>
-          )}
 
           <div className="top-utility-end">
             {utilityNote && (

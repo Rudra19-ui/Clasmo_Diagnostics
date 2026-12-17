@@ -113,9 +113,6 @@ window.ClasmoLayout = (function () {
 
     shell.innerHTML =
       '<div class="top-utility">' +
-      '<div class="global-search">' +
-      '<input type="search" placeholder="Search by Name, Labcode, Mobile Number, Adhar Number" aria-label="Global search">' +
-      '</div>' +
       '<div class="brand-title">CLASMO DIAGNOSTICS PVT.LTD. <span class="brand-sub">(CLASMO Diagnostics pvt.ltd) — ' + session.labCode + '</span></div>' +
       '<ul class="utility-icons">' +
       '<li><span class="util-label">' + session.displayName + '</span></li>' +

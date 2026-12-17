@@ -17,6 +17,7 @@ urlpatterns = [
     path('report-formats/', views.ReportFormatListView.as_view(), name='report-formats'),
     path('registrations/', views.RegistrationSearchView.as_view(), name='registrations'),
     path('sample-accession/', views.SampleAccessionListView.as_view(), name='sample-accession'),
+    path('client-all-booking/', views.ClientAllBookingListView.as_view(), name='client-all-booking'),
     path('scan-logs/', views.ScanLogListView.as_view(), name='scan-logs'),
     path('registrations/worksheet/', views.WorksheetView.as_view(), name='registration-worksheet'),
     path('registrations/workflow/', views.WorkFlowHistoryView.as_view(), name='registration-workflow'),

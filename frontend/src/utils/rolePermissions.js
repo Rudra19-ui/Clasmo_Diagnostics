@@ -83,6 +83,10 @@ export function canViewMrp(user) {
 
 export function canAccessEntrySection(user) {
   if (!user) return false;
+  if (user.entry_section === true || user.registration === true) return true;
+  if (user.permissions && (user.permissions.entry_section === true || user.permissions.registration === true)) {
+    return true;
+  }
   if (typeof user.entry_section === 'boolean') return user.entry_section;
   return ENTRY_SECTION_DEFAULT_ROLES.includes(user.role);
 }

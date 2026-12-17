@@ -12,6 +12,13 @@ export const RECEPTION_NAV_ITEMS = [
     roles: RECEPTION_WORKFLOW_ROLES,
   },
   {
+    id: 'client-all-booking',
+    label: 'Client All Booking',
+    href: '/reception/client-all-booking',
+    icon: 'layers',
+    roles: [ROLES.TECHNICIAN],
+  },
+  {
     id: 'extra-sample',
     label: 'Extra Sample',
     href: '/reception/extra-sample',

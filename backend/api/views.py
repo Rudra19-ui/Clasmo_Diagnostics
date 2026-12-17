@@ -777,6 +777,113 @@ class SampleAccessionListView(generics.ListAPIView):
         return qs.order_by('-registration_date')
 
 
+class ClientAllBookingListView(APIView):
+    """Technician booking rows for the signed-in zone only, one row per sample barcode."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def _zone_registrations(self, user):
+        if getattr(user, 'role', '') != User.ROLE_TECHNICIAN:
+            return Registration.objects.none()
+        qs = registration_list_queryset().select_related('zone', 'created_by')
+        return scope_zone_registrations_for_accession(user, qs)
+
+    def get(self, request):
+        if request.user.role != User.ROLE_TECHNICIAN:
+            return Response({'detail': 'Only technicians can view client bookings.'}, status=403)
+
+        qs = self._zone_registrations(request.user)
+        params = request.query_params
+        start = RegistrationSearchView._parse_ddmmyyyy(params.get('from_date', '').strip())
+        if start:
+            qs = qs.filter(registration_date__date__gte=start)
+        end = RegistrationSearchView._parse_ddmmyyyy(params.get('to_date', '').strip())
+        if end:
+            qs = qs.filter(registration_date__date__lte=end)
+
+        rows = []
+        for registration in qs.order_by('-registration_date')[:400]:
+            rows.extend(_client_booking_rows(registration))
+        return Response(rows)
+
+    def post(self, request):
+        if request.user.role != User.ROLE_TECHNICIAN:
+            return Response({'detail': 'Only technicians can update client bookings.'}, status=403)
+
+        action = (request.data.get('action') or '').strip()
+        registration_id = request.data.get('registration_id')
+        barcode = (request.data.get('barcode') or '').strip()
+        registration = self._zone_registrations(request.user).filter(pk=registration_id).first()
+        if not registration:
+            return Response({'detail': 'Booking was not found in your zone.'}, status=404)
+
+        if action == 'comment':
+            note = (request.data.get('comment') or '').strip()
+            if not note:
+                return Response({'detail': 'Enter a comment.'}, status=400)
+            registration.comment = f'{registration.comment}\n{note}'.strip() if registration.comment else note
+            registration.save(update_fields=['comment'])
+            return Response({'ok': True, 'comment': registration.comment})
+
+        if action == 'receive':
+            from .barcode_service import mark_sample_barcode_scanned
+
+            link = None
+            if barcode:
+                link = registration.linked_barcodes.filter(is_active=True, barcode__iexact=barcode).first()
+                if not link:
+                    return Response({'detail': 'Barcode was not found on this booking.'}, status=404)
+            mark_sample_barcode_scanned(link, registration)
+            return Response({'ok': True})
+
+        return Response({'detail': 'Unknown action.'}, status=400)
+
+
+def _client_booking_rows(registration):
+    from .barcode_service import test_matches_sample_type
+
+    patient = registration.patient
+    gender = 'FEMALE' if patient.gender == 'female' else 'MALE' if patient.gender == 'male' else ''
+    age = patient.age_years or 0
+    name = f'{(patient.title or "").strip()} {(patient.patient_name or "").strip()}'.strip()
+    patient_line = f'{name} ({gender}/{age} Y)' if gender else f'{name} ({age} Y)'
+    booked_at = registration.registration_date
+    source_lab = (registration.zone.name if registration.zone_id else '') or ''
+    creator = registration.created_by
+    if creator:
+        label = (creator.display_name or creator.username or '').strip()
+        code = (creator.lab_code or '').strip()
+        client_code = f'{label} ({code})' if label and code else (label or code)
+    else:
+        client_code = (patient.affiliation or patient.collection_center or '').strip()
+    all_tests = [row for row in registration.tests.all() if row.test_id]
+    links = [item for item in registration.linked_barcodes.all() if item.is_active and item.barcode]
+    if not links:
+        links = [None]
+
+    rows = []
+    for link in links:
+        sample_type = (link.sample_type if link else '') or ''
+        if link and sample_type:
+            matched = [row.test.name for row in all_tests if test_matches_sample_type(row.test, sample_type)]
+        else:
+            matched = [row.test.name for row in all_tests]
+        rows.append({
+            'registration_id': registration.id,
+            'lab_code': registration.lab_code,
+            'booked_at': booked_at.isoformat() if booked_at else '',
+            'patient_name': patient_line,
+            'sample_type': sample_type or '—',
+            'barcode': link.barcode if link else '',
+            'barcode_id': link.id if link else None,
+            'received': bool(link and link.sample_scanned_at),
+            'tests': matched,
+            'source_lab': source_lab,
+            'client_code': client_code or '—',
+        })
+    return rows
+
+
 class ScanLogListView(APIView):
     """QR/barcode scan audit log grouped by zone."""
 

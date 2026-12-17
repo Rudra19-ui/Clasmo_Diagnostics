@@ -126,6 +126,12 @@ export const api = {
     const query = new URLSearchParams(params).toString();
     return request(`/sample-accession/${query ? `?${query}` : ''}`);
   },
+  listClientAllBookings: (params = {}) => {
+    const query = new URLSearchParams(params).toString();
+    return request(`/client-all-booking/${query ? `?${query}` : ''}`);
+  },
+  updateClientBooking: (payload) =>
+    request('/client-all-booking/', { method: 'POST', body: JSON.stringify(payload) }),
   listScanLogs: (params = {}) => {
     const query = new URLSearchParams(params).toString();
     return request(`/scan-logs/${query ? `?${query}` : ''}`);

@@ -11043,3 +11043,132 @@ input, select, textarea, button {
   }
 }
 
+.client-booking-note {
+  margin: 0 0 12px;
+  color: #546e7a;
+  font-size: 13px;
+}
+
+.client-booking-table-wrap {
+  overflow-x: auto;
+}
+
+.client-booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.client-booking-table th {
+  text-align: left;
+  background: #f4f8fb;
+  color: #455a64;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  padding: 10px 8px;
+  border-bottom: 1px solid #d7e2ea;
+  white-space: nowrap;
+}
+
+.client-booking-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #eef3f6;
+  vertical-align: top;
+}
+
+.client-booking-sub,
+.client-booking-barcode {
+  color: #607d8b;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.client-booking-sample {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.client-booking-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #90a4ae;
+}
+
+.client-booking-dot--serum { background: #e53935; }
+.client-booking-dot--edta { background: #ec407a; }
+.client-booking-dot--urine { background: #fbc02d; }
+.client-booking-dot--fluoride { background: #8d6e63; }
+
+.client-booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.client-booking-btn {
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.client-booking-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.client-booking-btn--receive-more { background: #1565c0; }
+.client-booking-btn--receive { background: #66bb6a; }
+
+.client-booking-menu-btn {
+  border: 1px solid #cfd8dc;
+  background: #fff;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.client-booking-menu {
+  position: absolute;
+  right: 0;
+  top: 34px;
+  z-index: 5;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #d7e2ea;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  min-width: 150px;
+}
+
+.client-booking-menu button {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.client-booking-menu button:hover {
+  background: #f4f8fb;
+}
+
+.client-booking-empty {
+  text-align: center;
+  color: #607d8b;
+  padding: 18px;
+}
+
+

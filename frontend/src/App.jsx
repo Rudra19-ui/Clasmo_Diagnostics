@@ -91,6 +91,7 @@ import ReceptionModule from './pages/reception/ReceptionModule';
 import OutSources from './pages/reception/OutSources';
 import OutReceived from './pages/reception/OutReceived';
 import SampleAccession from './pages/reception/SampleAccession';
+import ClientAllBooking from './pages/reception/ClientAllBooking';
 import ScanLog from './pages/reception/ScanLog';
 import Scan from './pages/Scan';
 import { ExtraSampleProvider } from './context/ExtraSampleContext';
@@ -193,6 +194,14 @@ export default function App() {
             element={(
               <ProtectedRoute allowedRoles={RECEPTION_WORKFLOW_ROLES}>
                 <SampleAccession />
+              </ProtectedRoute>
+            )}
+          />
+          <Route
+            path="/reception/client-all-booking"
+            element={(
+              <ProtectedRoute allowedRoles={[ROLES.TECHNICIAN]}>
+                <ClientAllBooking />
               </ProtectedRoute>
             )}
           />

@@ -88,10 +88,16 @@ def role_shows_amount(role_code: str, permissions: dict | None, key: str) -> boo
 
 
 def role_has_entry_section(role_code: str, permissions: dict | None) -> bool:
-    """Whether a role may open Entry Section (new/edit booking)."""
+    """Whether a role may open Entry Section (new/edit booking).
+
+    Test Registration and Entry Section both grant the booking menu. Technician
+    accounts often have Test Registration on while Entry Section was left off.
+    """
     stored = permissions or {}
-    if 'entry_section' in stored:
-        return bool(stored.get('entry_section'))
+    if stored.get('entry_section') or stored.get('registration'):
+        return True
+    if 'entry_section' in stored or 'registration' in stored:
+        return False
     return role_code in ENTRY_SECTION_DEFAULT_ROLES
 
 

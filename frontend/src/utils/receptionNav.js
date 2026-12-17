@@ -59,6 +59,23 @@ export const RECEPTION_NAV_ITEMS = [
 export const SAMPLE_WORKFLOW_PORTAL_NAV = [
   { id: 'dashboard', label: 'Dashboard', href: '/dashboard', icon: 'dashboard' },
   {
+    section: 'REGISTRATION SECTIONS',
+    items: [
+      {
+        id: 'registration-entry',
+        label: 'Entry Section',
+        href: '/entry/new',
+        icon: 'layers',
+        permission: 'entry_section',
+        children: [
+          { label: 'New Entry', href: '/entry/new' },
+          { label: 'Edit Entry', href: '/entry/list' },
+          { label: 'Test Addition', href: '/entry/test-addition' },
+        ],
+      },
+    ],
+  },
+  {
     section: 'SCAN',
     items: [
       {

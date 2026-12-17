@@ -52,12 +52,16 @@ export function groupReportParameters(report) {
   }
 
   const merged = mergeReportValues(report);
+  const details = report?.patient_details || {};
   const patient = buildReportContext({
-    patient_age: report?.patient_age,
-    age_years: report?.patient_age,
-    gender: report?.patient_gender,
-    patient_gender: report?.patient_gender,
-    patient_details: report?.patient_details,
+    patient_age: report?.patient_age ?? details.age_years,
+    age_years: report?.patient_age ?? details.age_years,
+    age_months: details.age_months ?? report?.age_months,
+    age_days: details.age_days ?? report?.age_days,
+    age_display: details.age_display,
+    gender: report?.patient_gender ?? details.gender,
+    patient_gender: report?.patient_gender ?? details.gender,
+    patient_details: details,
   });
 
   const groups = {};

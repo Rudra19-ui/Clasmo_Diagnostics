@@ -129,7 +129,12 @@ export const ADMIN_COLUMNS = [
       },
       { slug: 'test-details', label: 'Test Details' },
       { slug: 'test-category', label: 'Test Category' },
-      { slug: 'test-profile', label: 'Test Profile', href: '/portfolio/test-profile' },
+      {
+        slug: 'test-profile',
+        label: 'Test Profile',
+        href: '/portfolio/test-profile',
+        excludeRoles: [ROLES.SUPER_ADMIN],
+      },
       { slug: 'upload-special-offers', label: 'Upload Special Offers' },
       { slug: 'machine-interface', label: 'Machine Interface' },
       { slug: 'outsource-lab', label: 'OutSource Lab' },

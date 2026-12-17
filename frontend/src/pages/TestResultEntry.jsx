@@ -6,7 +6,13 @@ import { canVerifyReports } from '../utils/roles';
 import { applyCalculatedParameterValues, isCalculatedParameter } from '../utils/calculatedParameters';
 import { buildSubmitValuesPayload, mergeReportValues } from '../utils/reportDisplayValues';
 import { syncPrintableFieldValues } from '../components/reports/ClasmoReportSheet';
-import { calculateResultFlag, groupParameters, isAbnormalFlag, selectReferenceRange } from '../utils/resultFlags';
+import {
+  buildReportContext,
+  calculateResultFlag,
+  groupParameters,
+  isAbnormalFlag,
+  selectReferenceRange,
+} from '../utils/resultFlags';
 import { printBillReceipt } from '../utils/printBillReceipt';
 import '../styles/test-result-entry.css';
 
@@ -171,6 +177,20 @@ export default function TestResultEntry() {
   };
 
   const patient = report?.patient_details;
+  const reportContext = useMemo(() => {
+    if (!report) return {};
+    const details = report.patient_details || {};
+    return buildReportContext({
+      ...details,
+      patient_age: report.patient_age ?? details.age_years,
+      age_years: report.patient_age ?? details.age_years,
+      age_months: details.age_months,
+      age_days: details.age_days,
+      age_display: details.age_display,
+      gender: report.patient_gender ?? details.gender,
+      patient_gender: report.patient_gender ?? details.gender,
+    });
+  }, [report]);
   const isVerified = report?.status === 'verified';
 
   if (!registrationId) {
@@ -296,8 +316,8 @@ export default function TestResultEntry() {
                       </tr>
                       {params.map((param) => {
                         const value = values[param.id] ?? '';
-                        const flag = calculateResultFlag(value, param, report);
-                        const refRange = selectReferenceRange(param, report);
+                        const flag = calculateResultFlag(value, param, reportContext);
+                        const refRange = selectReferenceRange(param, reportContext);
                         return (
                           <tr key={param.id} className={isAbnormalFlag(flag) ? 'tre-row-abnormal' : ''}>
                             <td>{param.parameter_name}</td>

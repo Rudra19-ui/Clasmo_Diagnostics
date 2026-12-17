@@ -70,6 +70,7 @@ export const NAV = [
     label: 'Test Profile',
     href: '/portfolio/test-profile',
     permission: 'test_profile',
+    excludeRoles: [ROLES.SUPER_ADMIN],
   },
   {
     id: 'user-signup',
@@ -284,6 +285,7 @@ export const STANDARD_NAV = [
         href: '/portfolio/test-profile',
         icon: 'test-profile',
         permission: 'test_profile',
+        excludeRoles: [ROLES.SUPER_ADMIN],
       },
       {
         id: 'user-signup',

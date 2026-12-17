@@ -253,7 +253,7 @@ export default function FranchiseSidebar({
                             onNavigate={closeNav}
                           />
                           <ul className="submenu">
-                            {item.children.map((child) => {
+                            {item.children.filter((child) => canSeeNavItem(child, user)).map((child) => {
                               const childActive = hrefMatchesLocation(child.href, location);
                               return (
                                 <li key={child.label}>
@@ -310,7 +310,7 @@ export default function FranchiseSidebar({
                   onNavigate={closeNav}
                 />
                 <ul className="submenu">
-                  {entry.children.map((child) => {
+                  {entry.children.filter((child) => canSeeNavItem(child, user)).map((child) => {
                     const childActive = hrefMatchesLocation(child.href, location);
                     return (
                       <li key={child.label}>

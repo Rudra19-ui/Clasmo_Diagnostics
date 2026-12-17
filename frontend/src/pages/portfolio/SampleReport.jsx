@@ -54,8 +54,6 @@ export default function SampleReport() {
   const [patientReport, setPatientReport] = useState(null);
   const [reportLoading, setReportLoading] = useState(false);
   const [reportError, setReportError] = useState('');
-  const [coverage, setCoverage] = useState(null);
-  const [autoBusy, setAutoBusy] = useState(false);
   const [packageInfo, setPackageInfo] = useState(null);
   const [packageReports, setPackageReports] = useState([]);
   const [packageLoading, setPackageLoading] = useState(false);
@@ -83,13 +81,6 @@ export default function SampleReport() {
     if (changed) setSearchParams(next, { replace: true });
   }
 
-  const refreshCoverage = useCallback(() => {
-    if (!isAdmin) return;
-    api.getSampleReportCoverage()
-      .then(setCoverage)
-      .catch(() => setCoverage(null));
-  }, [isAdmin]);
-
   useEffect(() => {
     Promise.all([
       api.getTests(),
@@ -105,8 +96,6 @@ export default function SampleReport() {
       })
       .catch((err) => setError(err.message || 'Could not load tests.'))
       .finally(() => setLoading(false));
-    refreshCoverage();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -166,26 +155,6 @@ export default function SampleReport() {
     }, 700);
     return () => window.clearTimeout(timer);
   }, [packageMode, packageLoading, packageError, packageReports]);
-
-  const handleAutoGenerateMissing = async () => {
-    if (!window.confirm('Create default parameters for all tests missing a sample report?')) return;
-    setAutoBusy(true);
-    setError('');
-    try {
-      await api.autoGenerateSampleParameters({ only_missing: true });
-      refreshCoverage();
-      if (selectedId) {
-        const rows = await api.getTestParameters({ test_id: selectedId, active_only: 'true' });
-        const list = Array.isArray(rows) ? rows : [];
-        list.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0) || String(a.parameter_name).localeCompare(String(b.parameter_name)));
-        setParameters(applyCalculatedSampleValues(list));
-      }
-    } catch (err) {
-      setError(err.message || 'Auto-generate failed.');
-    } finally {
-      setAutoBusy(false);
-    }
-  };
 
   useEffect(() => {
     if (!selectedId || patientReport) {
@@ -280,7 +249,6 @@ export default function SampleReport() {
       }
       clearCreateQueryParam();
       setEditorMode('');
-      refreshCoverage();
       return true;
     } catch (err) {
       setError(err.message || 'Could not remove this test.');
@@ -301,7 +269,6 @@ export default function SampleReport() {
     }
     clearCreateQueryParam();
     setEditorMode('');
-    refreshCoverage();
   }
 
   function clearPatientReport() {
@@ -416,34 +383,9 @@ export default function SampleReport() {
               setFormatRevision((value) => value + 1);
               clearCreateQueryParam();
               setEditorMode('');
-              refreshCoverage();
             }}
             onRemoved={handleTestRemoved}
           />
-        )}
-        {isAdmin && coverage && (
-          <div className="sample-report-coverage-banner no-print">
-            <p>
-              Parameter coverage: <strong>{coverage.tests_with_parameters}</strong> / {coverage.total_tests}
-              {' '}({coverage.coverage_pct}%)
-              {coverage.tests_missing_parameters > 0
-                ? ` · ${coverage.tests_missing_parameters} tests still need parameters`
-                : ' · all tests ready'}
-            </p>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {coverage.tests_missing_parameters > 0 && (
-                <button
-                  type="button"
-                  className="btn-blue"
-                  disabled={autoBusy}
-                  onClick={handleAutoGenerateMissing}
-                >
-                  {autoBusy ? 'Generating…' : 'Auto-generate missing'}
-                </button>
-              )}
-              <Link to="/clinical/parameter-import" className="btn-outline">CSV Import</Link>
-            </div>
-          </div>
         )}
         {porPdfs.length > 0 && (
           <div className="all-tests-por-links">
@@ -617,7 +559,7 @@ export default function SampleReport() {
                     reportExtraSections={selectedTest?.report_extra_sections || null}
                     emptyMessage={
                       isAdmin
-                        ? 'No parameters for this test yet. Use Auto-generate missing or CSV Import.'
+                        ? 'No parameters for this test yet. Add parameters from Administration or Parameter Import.'
                         : 'No parameters for this test yet. Ask an admin to import parameters.'
                     }
                     linkedFiles={(

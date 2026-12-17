@@ -14,6 +14,12 @@ function canSeeColumn(column, role) {
   return true;
 }
 
+function canSeeAdminLink(link, role) {
+  if (link.excludeRoles?.includes(role)) return false;
+  if (link.roles?.length && !link.roles.includes(role)) return false;
+  return true;
+}
+
 function isLinkActive(path, pathname, search = '') {
   if (!path) return false;
   const [base, queryString] = path.split('?', 2);
@@ -40,17 +46,15 @@ export default function AdminSidebar() {
     [role],
   );
 
-  const [openSections, setOpenSections] = useState(() => {
-    const initial = Object.fromEntries(ADMIN_COLUMNS.map((column) => [column.id, false]));
+  const [openSectionId, setOpenSectionId] = useState(() => {
     const activeColumn = ADMIN_COLUMNS.find((column) =>
       column.links.some((link) => isLinkActive(linkPath(link), location.pathname, location.search)),
     );
-    if (activeColumn) initial[activeColumn.id] = true;
-    return initial;
+    return activeColumn?.id ?? null;
   });
 
   const toggleSection = (id) => {
-    setOpenSections((prev) => ({ ...prev, [id]: !prev[id] }));
+    setOpenSectionId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -62,7 +66,7 @@ export default function AdminSidebar() {
 
       <nav className="admin-sidebar-nav">
         {columns.map((column) => {
-          const isOpen = openSections[column.id];
+          const isOpen = openSectionId === column.id;
           const sectionHasActive = column.links.some(
             (link) => isLinkActive(linkPath(link), location.pathname, location.search),
           );
@@ -83,7 +87,7 @@ export default function AdminSidebar() {
               </button>
               {isOpen && (
                 <ul className="admin-sidebar-links">
-                  {column.links.map((link) => {
+                  {column.links.filter((link) => canSeeAdminLink(link, role)).map((link) => {
                     const path = linkPath(link);
                     const isActive = isLinkActive(path, location.pathname, location.search);
                     return (

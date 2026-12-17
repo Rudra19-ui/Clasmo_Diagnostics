@@ -3,7 +3,9 @@ import footerBanner from '../../assets/clasmo-report-footer.png';
 import {
   buildReportContext,
   isAbnormalFlag,
+  resolvePatientAgeBand,
   resolveResultFlag,
+  selectReferenceRange,
 } from '../../utils/resultFlags';
 
 export const CLASMO_LETTERHEAD = {
@@ -290,7 +292,14 @@ export function resolveReportCategory(demographics = {}) {
     || demographics.age_display,
   );
 
-  if (years != null && years > 0 && years < 18) return 'child';
+  const band = resolvePatientAgeBand(demographics);
+  if (band === 'newborn') return 'newborn';
+  if (band === 'child' || (years != null && years > 0 && years < 18)) return 'child';
+  if (band === 'adult' || (years != null && years >= 18)) {
+    if (gender === 'female') return 'female';
+    if (gender === 'male') return 'male';
+    return 'adult';
+  }
   if (gender === 'female') return 'female';
   if (gender === 'male') return 'male';
   return null;
@@ -301,8 +310,27 @@ function pickRangeForCategory(row, category) {
   const female = (row.reference_range_female || '').trim();
   const child = (row.reference_range_child || '').trim();
   const selected = (row.reference_range || '').trim();
+  const param = {
+    reference_range_male: male,
+    reference_range_female: female,
+    reference_range_child: child,
+    reference_range: selected,
+    reference_range_display: row.reference_range_display,
+  };
 
-  if (category === 'child') return child || selected || male || female;
+  if (category === 'newborn') {
+    const banded = selectReferenceRange(param, buildReportContext({ age_years: 0 }));
+    if (banded) return banded;
+  }
+  if (category === 'child') {
+    const banded = selectReferenceRange(param, buildReportContext({ age_years: 10 }));
+    if (banded) return banded;
+    return child || selected || male || female;
+  }
+  if (category === 'adult') {
+    const banded = selectReferenceRange(param, buildReportContext({ age_years: 30 }));
+    if (banded) return banded;
+  }
   if (category === 'female') return female || selected || male || child;
   if (category === 'male') return male || selected || female || child;
   return selected || male || female || child;
@@ -335,6 +363,12 @@ function useDetailedReferenceBlock(text = '') {
 
 /** Range text for the results table (panel-style refs render in a block below the table). */
 export function referenceInterval(param, demographics = {}) {
+  const ageBand = resolvePatientAgeBand(demographics);
+  if (ageBand) {
+    const ranged = selectReferenceRange(param, buildReportContext(demographics));
+    if (ranged) return ranged;
+  }
+
   const category = resolveReportCategory(demographics);
   if (category) return pickRangeForCategory(param, category);
 

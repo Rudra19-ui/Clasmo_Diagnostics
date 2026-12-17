@@ -1,3 +1,10 @@
+import {
+  hasAgeBandedDisplay,
+  parseAgeBandedRanges,
+  resolvePatientAgeBand,
+  selectBandedReferenceRange,
+} from './referenceRangeByAge';
+
 function parseNumeric(value) {
   if (value == null || value === '') return null;
   const match = String(value).replace(/,/g, '').match(/-?\d+\.?\d*/);
@@ -20,15 +27,49 @@ function parseRange(rangeStr) {
 }
 
 export function selectReferenceRange(parameter, report) {
-  const age = report?.patient_age ?? report?.patient_details?.age_years ?? 0;
-  const gender = report?.patient_gender ?? '';
+  const details = report?.patient_details || report || {};
+  const ageBand = resolvePatientAgeBand(report?.patient_details ? report : details);
+  const gender = (report?.patient_gender ?? details.gender ?? details.patient_gender ?? '').toLowerCase();
+  const display = (parameter.reference_range_display || '').trim();
+
+  if (ageBand) {
+    const bandedRange = selectBandedReferenceRange(parameter, ageBand);
+    if (bandedRange) return bandedRange;
+
+    if (ageBand === 'child' && parameter.reference_range_child) {
+      return parameter.reference_range_child;
+    }
+    if (ageBand === 'adult') {
+      if (gender === 'female' && parameter.reference_range_female) {
+        return parameter.reference_range_female;
+      }
+      if (parameter.reference_range_male) return parameter.reference_range_male;
+      if (parameter.reference_range_female) return parameter.reference_range_female;
+    }
+  }
+
+  const age = report?.patient_age ?? details.age_years ?? 0;
   if (age > 0 && age < 18 && parameter.reference_range_child) {
     return parameter.reference_range_child;
   }
   if (gender === 'female' && parameter.reference_range_female) {
     return parameter.reference_range_female;
   }
-  return parameter.reference_range_male || parameter.reference_range_female || parameter.reference_range_child || '';
+
+  const legacy = parameter.reference_range_male
+    || parameter.reference_range_female
+    || parameter.reference_range_child
+    || parameter.reference_range
+    || '';
+
+  if (legacy) return legacy;
+
+  if (display && hasAgeBandedDisplay(display)) {
+    const bands = parseAgeBandedRanges(display);
+    return bands.adult || bands.child || bands.newborn || '';
+  }
+
+  return '';
 }
 
 export function calculateResultFlag(value, parameter, report) {
@@ -52,6 +93,8 @@ export function buildReportContext(demographics = {}) {
   return {
     patient_age: demographics.patient_age ?? demographics.age_years ?? null,
     patient_gender: demographics.gender || demographics.patient_gender || '',
+    age_months: demographics.age_months ?? null,
+    age_days: demographics.age_days ?? null,
     patient_details: demographics,
   };
 }
@@ -62,6 +105,7 @@ export function resolveResultFlag(row, value, reportContext) {
     reference_range_male: row.reference_range_male,
     reference_range_female: row.reference_range_female,
     reference_range_child: row.reference_range_child,
+    reference_range_display: row.reference_range_display,
     critical_low: row.critical_low,
     critical_high: row.critical_high,
   };
@@ -79,3 +123,11 @@ export function groupParameters(parameters = []) {
   });
   return groups;
 }
+
+// Re-export for report sheet / clinical UI
+export {
+  hasAgeBandedDisplay,
+  parseAgeBandedRanges,
+  resolvePatientAgeBand,
+  selectBandedReferenceRange,
+} from './referenceRangeByAge';

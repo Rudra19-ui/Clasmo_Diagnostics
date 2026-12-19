@@ -81,6 +81,26 @@ const END_MARKER_INLINE_STYLE = {
   margin: '18px 0 8px',
 };
 
+const THYROID_BOX_INLINE_STYLE = {
+  border: '1px solid #000',
+  background: '#fff',
+  padding: '8px 10px',
+  boxSizing: 'border-box',
+};
+
+function formatEndMarker(text = '') {
+  const raw = String(text || '').trim();
+  const match = raw.match(/^~~(.+)~~$/);
+  return match ? `--${match[1].trim()}--` : raw;
+}
+
+function thyroidClinicalLines(text = '') {
+  return String(text || '')
+    .split('\n')
+    .map((line) => line.trim().replace(/^\d+\.\s*/, '').replace(/^[-•]\s*/, ''))
+    .filter(Boolean);
+}
+
 function ClinicalBoxSection({ title, className = '', children }) {
   return (
     <div
@@ -691,11 +711,11 @@ function ReferenceRangeTables({ rows, rangeHeading = 'RANGE', category = null })
 function ThyroidProfile3ReferenceTables() {
   return (
     <div className="clasmo-report-ref-blocks clasmo-report-thyroid-refs">
-      <div className="clasmo-report-thyroid-ref-panel">
+      <div className="clasmo-report-thyroid-ref-panel" style={THYROID_BOX_INLINE_STYLE}>
         <p className="clasmo-report-thyroid-ref-title">
           <strong>Thyroid hormone status during pregnancy:</strong>
         </p>
-        <table className="clasmo-report-dual-ref clasmo-report-dual-ref--half">
+        <table className="clasmo-report-dual-ref clasmo-report-dual-ref--half clasmo-report-thyroid-table">
           <thead>
             <tr>
               <th>Pregnancy</th>
@@ -720,11 +740,11 @@ function ThyroidProfile3ReferenceTables() {
           </tbody>
         </table>
       </div>
-      <div className="clasmo-report-thyroid-ref-panel">
+      <div className="clasmo-report-thyroid-ref-panel" style={THYROID_BOX_INLINE_STYLE}>
         <p className="clasmo-report-thyroid-ref-title">
           <strong>Reference ranges by Age</strong>
         </p>
-        <table className="clasmo-report-dual-ref clasmo-report-dual-ref--half">
+        <table className="clasmo-report-dual-ref clasmo-report-dual-ref--half clasmo-report-thyroid-table">
           <thead>
             <tr>
               <th>Age</th>
@@ -826,7 +846,9 @@ export default function ClasmoReportSheet({
       || reportExtraSections.interpretation
       || '')
     : '';
-  const interpretationGradingRows = parseInterpretationGradingRows(interpretationSource);
+  const interpretationGradingRows = isThyroidProfile3Report
+    ? null
+    : parseInterpretationGradingRows(interpretationSource);
 
   const extraSections = reportExtraSections && typeof reportExtraSections === 'object'
     ? Object.entries(reportExtraSections).filter(
@@ -834,6 +856,7 @@ export default function ClasmoReportSheet({
         && !isReferenceRangeSectionKey(heading)
         && !(isHbA1cReport && isHbA1cGuidanceSectionKey(heading))
         && !(interpretationGradingRows && isInterpretationSectionKey(heading))
+        && !(isThyroidProfile3Report && isInterpretationSectionKey(heading))
         && String(text || '').trim(),
     )
     : [];
@@ -841,7 +864,7 @@ export default function ClasmoReportSheet({
   const clinicalCustom = (clinicalSignificance || '').trim();
   const clinicalParas = clinicalCustom
     ? (isThyroidProfile3Report
-      ? clinicalCustom.split(/\n/).map((p) => p.trim()).filter(Boolean)
+      ? thyroidClinicalLines(clinicalCustom)
       : clinicalCustom.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean))
     : (isOh ? OH_CLINICAL_PARAS : []);
 
@@ -887,8 +910,9 @@ export default function ClasmoReportSheet({
   const isNarrative = !isOh && !isQualitativeTable
     && useNarrativeLayout(displayTitle, sheetRows, reportExtraSections);
 
-  const endOfReport = (reportComments || '').trim();
-  const isEndMarker = /^~~.+~~$/.test(endOfReport);
+  const endOfReport = formatEndMarker(reportComments);
+  const isEndMarker = /^~~.+~~$/.test((reportComments || '').trim())
+    || /^--.+--$/.test(endOfReport);
   const showCommentsBlock = Boolean(reportComments) && !isEndMarker;
 
   const ptName = demoValue(demographics.patient_name);
@@ -1129,13 +1153,13 @@ export default function ClasmoReportSheet({
         ))}
 
         {clinicalParas.length > 0 && isThyroidProfile3Report ? (
-          <div className="clasmo-report-clinical clasmo-report-thyroid-notes">
+          <ClinicalBoxSection className="clasmo-report-thyroid-notes">
             <ul className="clasmo-report-thyroid-note-list">
               {clinicalParas.map((para) => (
                 <li key={para.slice(0, 48)}>{para}</li>
               ))}
             </ul>
-          </div>
+          </ClinicalBoxSection>
         ) : null}
         {clinicalCustom && isTestosteroneTotal ? (
           <TestosteroneClinicalNotes text={clinicalCustom} />
@@ -1306,6 +1330,12 @@ function applyReportClinicalBoxStyles(root) {
     node.style.setProperty('border', '1px solid #000', 'important');
     node.style.setProperty('background', '#fff', 'important');
     node.style.setProperty('padding', '10px 12px', 'important');
+    node.style.setProperty('box-sizing', 'border-box', 'important');
+  });
+  root.querySelectorAll('.clasmo-report-thyroid-ref-panel').forEach((node) => {
+    node.style.setProperty('border', '1px solid #000', 'important');
+    node.style.setProperty('background', '#fff', 'important');
+    node.style.setProperty('padding', '8px 10px', 'important');
     node.style.setProperty('box-sizing', 'border-box', 'important');
   });
 }
@@ -1542,6 +1572,28 @@ const CLASMO_REPORT_PRINT_CSS = `
       text-align: center !important;
     }
     .clasmo-report-dual-ref td:last-child { text-align: right !important; font-weight: 600 !important; }
+    .clasmo-report-thyroid-ref-panel {
+      border: 1px solid #000 !important;
+      background: #fff !important;
+      padding: 2mm 2.5mm !important;
+      box-sizing: border-box !important;
+    }
+    .clasmo-report-thyroid-table th,
+    .clasmo-report-thyroid-table td {
+      border: 1px solid #000 !important;
+      text-align: center !important;
+    }
+    .clasmo-report-thyroid-table th:first-child,
+    .clasmo-report-thyroid-table td:first-child {
+      text-align: left !important;
+    }
+    .clasmo-report-thyroid-table td:last-child {
+      text-align: center !important;
+    }
+    .clasmo-report-thyroid-notes .clasmo-report-thyroid-note-list {
+      margin: 0 !important;
+      padding-left: 1.15em !important;
+    }
     .clasmo-report-param-name { color: #000 !important; font-weight: 800 !important; font-size: 11px !important; }
     .clasmo-report-result-abnormal,
     .clasmo-report-result-input.clasmo-report-result-abnormal,

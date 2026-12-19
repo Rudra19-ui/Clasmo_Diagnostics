@@ -8775,13 +8775,14 @@ input, select, textarea, button {
 }
 
 .clasmo-report-thyroid-refs {
-  align-items: start;
+  align-items: stretch;
 }
 
 .clasmo-report-thyroid-ref-panel {
-  border: 1px solid #9ebed0;
+  border: 1px solid #000;
   padding: 8px 10px;
   background: #fff;
+  box-sizing: border-box;
 }
 
 .clasmo-report-thyroid-ref-title {
@@ -8795,9 +8796,30 @@ input, select, textarea, button {
   margin: 0;
 }
 
+.clasmo-report-thyroid-table th,
+.clasmo-report-thyroid-table td {
+  border: 1px solid #000;
+  text-align: center;
+  font-weight: 600;
+}
+
+.clasmo-report-thyroid-table th:first-child,
+.clasmo-report-thyroid-table td:first-child {
+  text-align: left;
+}
+
+.clasmo-report-thyroid-table td:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
 .clasmo-report-thyroid-notes {
   font-size: 12.5px;
   line-height: 1.5;
+}
+
+.clasmo-report-thyroid-notes .clasmo-report-thyroid-note-list {
+  margin: 0;
 }
 
 .clasmo-report-testosterone-notes {
@@ -9450,6 +9472,24 @@ input, select, textarea, button {
     grid-template-columns: 1fr 1fr !important;
     gap: 3mm !important;
     margin: 0 10mm 2.5mm 12mm !important;
+  }
+
+  body.printing-clasmo-report .clasmo-report-thyroid-ref-panel {
+    border: 1px solid #000 !important;
+    background: #fff !important;
+    padding: 2mm 2.5mm !important;
+    box-sizing: border-box !important;
+  }
+
+  body.printing-clasmo-report .clasmo-report-thyroid-table th,
+  body.printing-clasmo-report .clasmo-report-thyroid-table td {
+    border: 1px solid #000 !important;
+    text-align: center !important;
+  }
+
+  body.printing-clasmo-report .clasmo-report-thyroid-table th:first-child,
+  body.printing-clasmo-report .clasmo-report-thyroid-table td:first-child {
+    text-align: left !important;
   }
 
   body.printing-clasmo-report .clasmo-report-ref-blocks--single {

@@ -5332,16 +5332,16 @@
         "parameter_name": "TOTAL TRIIODOTHYRONINE (T3)",
         "unit": "ng/ml",
         "method": "CLIA",
-        "reference_range_male": "0.6 - 1.81",
-        "reference_range_female": "0.6 - 1.81",
+        "reference_range_male": "0.8 - 1.81",
+        "reference_range_female": "0.8 - 1.81",
         "reference_range_child": "",
-        "reference_range_display": "0.6 - 1.81",
+        "reference_range_display": "0.8 - 1.81",
         "sample_value": "",
         "sort_order": 1
       },
       {
         "parameter_name": "TOTAL THYROXINE (T4)",
-        "unit": "μg/dl",
+        "unit": "µg/dl",
         "method": "CLIA",
         "reference_range_male": "4.5 - 10.9",
         "reference_range_female": "4.5 - 10.9",
@@ -5365,7 +5365,7 @@
     "report_extra_sections": {
       "_report_layout": "panel"
     },
-    "clinical_significance": "1. Patients with low T3 and T4 but high TSH suffer from primary hypothyroidism, cretinism, juvenile myxedema, or autoimmune disorders.\n2. Patients with high T3 and T4 but low TSH suffer from Grave's disease, toxic adenoma, or sub-acute thyroiditis.\n3. Patients with low/normal T3 and T4 but low TSH may have iodine deficiency or secondary hypothyroidism.\n4. Patients with high T3 and T4 but normal TSH may have toxic multinodular goiter, often asymptomatic with transient hyperthyroidism.\n5. Patients with high/normal T3 and T4 and low/normal TSH may suffer from T3 or T4 toxicosis.\n6. Abnormal test results in non-thyroidal illness may indicate adaptation to a catabolic state and normalize upon recovery.\n7. Drugs like glucocorticoids, dopamine, lithium, iodides, or oral radiographic dyes may affect thyroid function tests.\n8. Free T3 and Free T4 tests are recommended when total T3 and T4 results are inconclusive, along with TSH levels.",
+    "clinical_significance": "Patients with low T3 and T4 but high TSH suffer from primary hypothyroidism, cretinism, juvenile myxedema, or autoimmune disorders.\nPatients with high T3 and T4 but low TSH suffer from Grave's disease, toxic adenoma, or sub-acute thyroiditis.\nPatients with low/normal T3 and T4 but low TSH may have iodine deficiency or secondary hypothyroidism.\nPatients with high T3 and T4 but normal TSH may have toxic multinodular goiter, often asymptomatic with transient hyperthyroidism.\nPatients with high/normal T3 and T4 and low/normal TSH may suffer from T3 or T4 toxicosis.\nAbnormal test results in non-thyroidal illness may indicate adaptation to a catabolic state and normalize upon recovery.\nDrugs like glucocorticoids, dopamine, lithium, iodides, or oral radiographic dyes may affect thyroid function tests.\nFree T3 and Free T4 tests are recommended when total T3 and T4 results are inconclusive, along with TSH levels.",
     "report_comments": "~~End of report~~"
   },
   {
